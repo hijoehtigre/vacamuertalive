@@ -343,7 +343,8 @@ D.B.forEach(b=>{ const parts=b.g||[[b.p,[]]], rings=[], shapes=parts.map(([o,hs]
 // pozos (Venturo)
 const VENC={"Petróleo negro":[0.18,0.72,0.36],"Petróleo volátil":[0.62,0.92,0.42],"Gas y condensados":[0.96,0.84,0.3],"Gas húmedo":[0.98,0.6,0.24],"Gas seco":[0.95,0.3,0.3]};
 const wells=WD.W, hp=[], hc=[], lp=[], lc=[];
-wells.forEach(w=>{ const x=w[1], z=w[2], d=w[3], c=VENC[WD.ven[w[6]]]||[0.6,0.65,0.7]; hp.push(x,0.12,z); hc.push(...c); lp.push(x,0.1,z,x,-d,z); lc.push(...c,...c);
+const lr=[];
+wells.forEach(w=>{ const x=w[1], z=w[2], d=w[3], c=VENC[WD.ven[w[6]]]||[0.6,0.65,0.7]; hp.push(x,0.12,z); hc.push(...c); lr.push(lc.length); lp.push(x,0.1,z,x,-d,z); lc.push(...c,...c);
   if(w[16]){ let px=x, pz=z; w[16].forEach(q=>{ const nx=x+q[0], nz=z-q[1]; lp.push(px,-d,pz,nx,-d,nz); lc.push(...c,...c); px=nx; pz=nz }) } });
 const hg=new THREE.BufferGeometry(); hg.setAttribute("position",new THREE.Float32BufferAttribute(hp,3)); hg.setAttribute("color",new THREE.Float32BufferAttribute(hc,3));
 const heads=new THREE.Points(hg,new THREE.PointsMaterial({size:0.42,vertexColors:true,sizeAttenuation:true})); heads.visible=false; scene.add(heads);
@@ -359,7 +360,14 @@ function mkPts(n,color,size,op){ const g=new THREE.BufferGeometry(); g.setAttrib
 const actP=mkPts(aIdx.length,0x3dff8a,0.62,1), inaP=mkPts(iIdx.length,0x9aa7b3,0.42,0.85), bubP=mkPts(aIdx.length*2,0xb9ffd9,0.3,0.7);
 const bph=aIdx.map(()=>Math.random());
 const wSelP=mkPts(aIdx.length,0x7dffb0,1.15,1); wSelP.material.blending=THREE.AdditiveBlending; const wSelH=mkPts(aIdx.length,0x2dff7a,2.6,0.35); wSelH.material.blending=THREE.AdditiveBlending;
-function wellsSurf(){ const sub=hmode==="sub", near=pos.y<420; actP.visible=near&&LY.act; wSelP.visible=wSelH.visible=false; inaP.visible=near&&!sub&&LY.ina; bubP.visible=pos.y<260&&!reduce&&LY.act; if(!near) return;
+// subsuelo: con una o varias empresas elegidas, sus ramas brillan y el resto baja; con Todos vuelve a lo normal
+const lc0=Float32Array.from(lc), hc0=Float32Array.from(hc); let subKey="";
+function subHL(){ if(!wlines.visible) return; const on=blocks.some(b=>!b.anon&&b.dim); const key=on?blocks.map(b=>b.dim?0:1).join(""):""; if(key===subKey) return; subKey=key;
+  const L=wlines.geometry.attributes.color.array, H=heads.geometry.attributes.color.array;
+  wells.forEach((w,i)=>{ const st=lr[i], en=i+1<wells.length?lr[i+1]:L.length, b=wb[i], sel=on&&b&&!b.dim; const f=c=>!on?c:sel?Math.min(1,c*1.15+0.28):c*0.16;
+    for(let k=st;k<en;k++) L[k]=f(lc0[k]); for(let k=0;k<3;k++) H[i*3+k]=f(hc0[i*3+k]) });
+  wlines.geometry.attributes.color.needsUpdate=true; heads.geometry.attributes.color.needsUpdate=true; wlines.material.opacity=on?1:0.85 }
+function wellsSurf(){ const sub=hmode==="sub", near=pos.y<420; subHL(); actP.visible=near&&LY.act; wSelP.visible=wSelH.visible=false; inaP.visible=near&&!sub&&LY.ina; bubP.visible=pos.y<260&&!reduce&&LY.act; if(!near) return;
   const a=actP.geometry.attributes.position.array, n=inaP.geometry.attributes.position.array, u=bubP.geometry.attributes.position.array;
   aIdx.forEach((wi,j)=>{ const w=wells[wi], y=(wb[wi]?wb[wi].h:0.5)+0.14; a[j*3]=w[1]; a[j*3+1]=y; a[j*3+2]=w[2]; for(let k=0;k<2;k++){ const f=(T*0.2+bph[j]+k*0.5)%1, o=(j*2+k)*3; u[o]=w[1]+Math.sin(f*6+j)*0.1; u[o+1]=y+0.1+f*2.4; u[o+2]=w[2]+Math.cos(f*5+j)*0.1 } });
   iIdx.forEach((wi,j)=>{ const w=wells[wi]; n[j*3]=w[1]; n[j*3+1]=(wb[wi]?wb[wi].h:0.5)+0.1; n[j*3+2]=w[2] });
