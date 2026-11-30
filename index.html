@@ -794,7 +794,7 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
   window.pdxOnCompany=(o,soft)=>{ if(el.hidden||!o) return; if(!el.dataset.f) fill(); const ops=pxOps(); const m=ops.find(x=>nrm(x)===nrm(o))||ops.find(x=>nrm(x).toLowerCase().includes(nrm(o).toLowerCase())||nrm(o).toLowerCase().includes(nrm(x).toLowerCase()))||o; if(soft&&cur&&cur.op===m) return; cur=null; cw=null; curE=m; backE=null; chart(); document.getElementById("pxB").scrollTop=0 };
 
   window.pdxOnBlock=b=>{ if(el.hidden||!b||b.anon) return; if(cur!==b){ cw=null; wq="" } if(curE) backE=curE; else if(!backE||!(b.op===backE||(window.cmpShare&&window.cmpShare(b,backE)))) backE=null; cur=b; curE=null; chart(); document.getElementById("pxB").scrollTop=0;
-    if(b.op&&b.op!=="s/d"){ opSel.clear(); opSel.add(b.op); applyOps() }
+    blocks.forEach(x=>{ if(x.anon) return; const on=nrm(x.n)===nrm(b.n); x.dim=!on; x.mesh.material.color.setHex(on?x.col:0x26343f) });
     if(selB&&selB!==b) selB.mesh.material.emissive.setHex(0); selB=b; b.mesh.material.emissive.setHex(0x444444);
     const pl=pitch<-1.4, d=Math.max(70,Math.sqrt(b.km2||60)*7.5); flyTo(pl?new THREE.Vector3(b.c[0],d,-b.c[1]):new THREE.Vector3(b.c[0],d*0.7,-b.c[1]).addScaledVector(fwd(yaw,pitch),-d*0.6).setY(d*0.7),pl?0:yaw,pitch,1.2);
     setTimeout(()=>{ if(PR.open) closeProd() },120);
