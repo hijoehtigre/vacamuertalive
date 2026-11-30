@@ -319,6 +319,24 @@ body:not(.ready) .ui:not(#err){visibility:hidden!important}body:not(.ready) .lab
 #qvC{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;max-height:86px;overflow:auto}#qvC button{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 8px 3px 4px;border-radius:8px;background:rgba(255,255,255,.07);border:0;color:#dfe9ee;cursor:pointer}#qvC button.so{color:#9aa7b3}#qvC button[aria-pressed="true"]{background:#e9f0f4;color:#04121c}#qvC button .bd{font-size:9.5px}#qvC button.wi{margin-left:auto;font-weight:600;padding:3px 9px}#qvC button.wi[aria-pressed="true"]{background:#64b5ff;color:#04121c}#qvC .t{font-size:11px;color:var(--muted);width:100%;margin-top:2px}
 .cmK .wk{font-style:normal;font-size:9.5px;background:rgba(255,255,255,.14);border-radius:4px;padding:0 4px;margin-right:4px;color:#c9d1db}#bCmp.over,body.dragging-cmp #bCmp{box-shadow:0 0 0 2px #3ddc84}#prL label[draggable],#pxWl tr[draggable],#qvC button[draggable]{cursor:grab}
 #sig{position:fixed;left:14px;bottom:10px;z-index:4;max-width:min(300px,calc(50% - 452px));box-sizing:border-box;font-size:9.5px;line-height:1.35;color:#9fb0bd;pointer-events:auto;background:rgba(14,18,24,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}#sig b{display:block;color:#dfe9ee;font-size:11px;font-weight:600;margin-bottom:2px}@media (max-width:1380px){#sig span{display:none}#sig{max-width:none}}@media (max-width:760px){#sig{display:none}}
+
+/* capas: más fino */
+#capL{font-size:13px}
+#capL > label{min-height:31px;gap:9px;padding:0 4px 0 2px;border-radius:8px;color:#e6ebf0}
+#capL > label:hover{background:rgba(255,255,255,.04)}
+#capL > label > i{order:0;width:7px;height:7px;border-radius:50%;margin-right:1px}
+#capL input:not([type=range]){width:30px;height:18px;border-radius:9px}
+#capL input:not([type=range])::after{top:2px;left:2px;width:14px;height:14px}
+#capL input:not([type=range]):checked{background:#34c759}
+#capL input:not([type=range]):checked::after{transform:translateX(12px)}
+#capL .styB{opacity:0;transition:opacity .15s;padding:3px}
+#capL > label:hover .styB,#capL .styB[aria-expanded="true"],#capL .styB:focus-visible{opacity:1}
+@media (hover:none){#capL .styB{opacity:.6}}
+#capL .cg{font-size:11.5px;text-transform:none;letter-spacing:.01em;font-weight:600;color:#8fa0ae;padding:11px 4px 5px 2px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+#capL .cg::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 6px 3px 0;opacity:.7;transition:transform .2s}
+#capL .cg.fold::after{transform:rotate(-45deg);margin-bottom:0}
+#capL .cg .n{margin-left:auto;margin-right:10px;font-weight:500;font-size:11px;color:#3ddc84}
+#capL [data-cgh]{display:none!important}
 </style>
 </head>
 <body><div id="boot" aria-live="polite"><div><b>Vaca Muerta live</b><span>Cargando el mapa…</span><i></i></div></div>
@@ -1296,7 +1314,7 @@ Object.assign(window.I18N,{"Arrastrá para mover · doble clic para volver a su 
 "Ventana: gas y condensados":"Window: gas and condensate","Ventana: petróleo negro":"Window: black oil","Ventana: petróleo volátil":"Window: volatile oil","Ventana: gas seco":"Window: dry gas","Ventana: gas húmedo":"Window: wet gas",
 "En Espera de Reparación":"Awaiting workover","En Estudio":"Under study","En Reparación":"Under workover","Abandonado":"Abandoned","A Abandonar":"To be abandoned","Abandono Temporario":"Temporarily abandoned","Parado Transitoriamente":"Temporarily shut in","Área Concesionada":"Concession area"});
 
-window.I18NP=window.I18NP.concat([[/^Producción operada en (\d+) bloques\. Hoy: (.+)\.$/g,"Operated production in $1 blocks. Today: $2."],[/^Producción neta por WI% en (\d+) bloques\. Hoy: (.+) \(operada: (.+)\)\.$/g,"Net production by WI% in $1 blocks. Today: $2 (operated: $3)."],[/^Bloques \((\d+) operados, (\d+) como socio\)$/g,"Blocks ($1 operated, $2 as partner)"],[/^producción del bloque, operada\. Hoy: (.+)\. $/g,"block production, operated. Today: $1. "],[/^← total de /g,"← total for "],[/^Vaca Muerta, total del país$/g,"Vaca Muerta, national total"],[/^Bloques por producción \((\d+)\)$/g,"Blocks by production ($1)"],[/^petróleo hoy · % del total$/g,"oil today · % of total"],[/^Último mes \((.+?)\): (.+) de petróleo y (.+) de gas\. (\d[\d.]*) pozos no convencionales\. Promedio diario de cada mes\.$/g,"Last month ($1): $2 of oil and $3 of gas. $4 unconventional wells. Monthly daily average."],[/^máx: /g,"max: "],[/^Producción neta según la participación en (\d+) bloques\. Hoy: (.+)\. Promedio diario de cada mes\.$/g,"Net production by working interest in $1 blocks. Today: $2. Monthly daily average."],[/^Bloques donde participa \((\d+)\)$/g,"Blocks with a stake ($1)"],[/ · (\d+) pozos de Vaca Muerta · desde (\S+) · pico (.+) en (\S+)$/g," · $1 Vaca Muerta wells · since $2 · peak $3 in $4"],[/^(\d+) bloques con producción · (.+) de petróleo y (.+) de gas\. Tocá un bloque para ver su historia\.$/g,"$1 producing blocks · $2 of oil and $3 of gas. Tap a block to see its history."],[/^Producción actual: Secretaría de Energía\. Historia mensual: Venturo, con datos públicos de la Secretaría de Energía; suma de los pozos de Vaca Muerta de cada bloque\.$/g,"Current production: Secretaría de Energía. Monthly history: Venturo, with public Secretaría de Energía data; sum of each block's Vaca Muerta wells."],
+window.I18NP=window.I18NP.concat([[/^(\d+) prendidas?$/g,"$1 on"],[/^Producción operada en (\d+) bloques\. Hoy: (.+)\.$/g,"Operated production in $1 blocks. Today: $2."],[/^Producción neta por WI% en (\d+) bloques\. Hoy: (.+) \(operada: (.+)\)\.$/g,"Net production by WI% in $1 blocks. Today: $2 (operated: $3)."],[/^Bloques \((\d+) operados, (\d+) como socio\)$/g,"Blocks ($1 operated, $2 as partner)"],[/^producción del bloque, operada\. Hoy: (.+)\. $/g,"block production, operated. Today: $1. "],[/^← total de /g,"← total for "],[/^Vaca Muerta, total del país$/g,"Vaca Muerta, national total"],[/^Bloques por producción \((\d+)\)$/g,"Blocks by production ($1)"],[/^petróleo hoy · % del total$/g,"oil today · % of total"],[/^Último mes \((.+?)\): (.+) de petróleo y (.+) de gas\. (\d[\d.]*) pozos no convencionales\. Promedio diario de cada mes\.$/g,"Last month ($1): $2 of oil and $3 of gas. $4 unconventional wells. Monthly daily average."],[/^máx: /g,"max: "],[/^Producción neta según la participación en (\d+) bloques\. Hoy: (.+)\. Promedio diario de cada mes\.$/g,"Net production by working interest in $1 blocks. Today: $2. Monthly daily average."],[/^Bloques donde participa \((\d+)\)$/g,"Blocks with a stake ($1)"],[/ · (\d+) pozos de Vaca Muerta · desde (\S+) · pico (.+) en (\S+)$/g," · $1 Vaca Muerta wells · since $2 · peak $3 in $4"],[/^(\d+) bloques con producción · (.+) de petróleo y (.+) de gas\. Tocá un bloque para ver su historia\.$/g,"$1 producing blocks · $2 of oil and $3 of gas. Tap a block to see its history."],[/^Producción actual: Secretaría de Energía\. Historia mensual: Venturo, con datos públicos de la Secretaría de Energía; suma de los pozos de Vaca Muerta de cada bloque\.$/g,"Current production: Secretaría de Energía. Monthly history: Venturo, with public Secretaría de Energía data; sum of each block's Vaca Muerta wells."],
 [/^Producción de (.+)$/g,"$1 production"],[/^Noticias de (.+)$/g,"News for $1"],[/^M&A de (.+)$/g,"M&A for $1"],[/\bmáx\. /g,"max. "],
 [/: opera (\d+) y participa en (\d+) blocks\. Producción neta aprox\.: /g,": operates $1 and holds stakes in $2 blocks. Approx. net production: "],[/ of oil y /g," of oil and "],
 [/^socia (\S+)$/g,"partner $1"],[/^operadora (\S+)$/g,"operator $1"],[/^Opacidad de (.+)$/g,"Opacity: $1"],[/^Opacidad y grosor de (.+)$/g,"Opacity and thickness: $1"],[/^Grosor de (.+)$/g,"Thickness: $1"],[/^Historia mensual en /g,"Monthly history in "],
@@ -1367,6 +1385,16 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
     el.addEventListener("mouseup",()=>{ const r=el.getBoundingClientRect(); if(el.style.width||el.style.height){ const p=P[id]||{l:Math.round(r.left),t:Math.round(r.top)}; p.w=Math.round(r.width); p.h=Math.round(r.height); P[id]=p; save() } });
   });
 })();
+
+// grupos de capas plegables (Producción e Infraestructura abiertos)
+(function(){ const L=document.getElementById("capL"); if(!L) return; let S={}; try{ S=JSON.parse(localStorage.getItem("vmCg")||"{}") }catch(_){}
+  const heads=[...L.querySelectorAll(":scope > .cg")]; const members=h=>{ const r=[]; let n=h.nextElementSibling; while(n&&!n.classList.contains("cg")){ r.push(n); n=n.nextElementSibling } return r };
+  const cnt=h=>{ const k=members(h).filter(x=>x.tagName==="LABEL"&&x.querySelector("input:not([type=range])")&&x.querySelector("input:not([type=range])").checked&&getComputedStyle(x).display!=="none"||x.hasAttribute("data-cgh")&&x.tagName==="LABEL"&&x.querySelector("input:not([type=range])")&&x.querySelector("input:not([type=range])").checked).length; let sp=h.querySelector(".n"); if(!sp){ sp=document.createElement("span"); sp.className="n"; h.appendChild(sp) } sp.textContent=h.classList.contains("fold")&&k?k+" prendida"+(k>1?"s":""):"" };
+  const apply=(h,f)=>{ h.classList.toggle("fold",f); h.setAttribute("aria-expanded",!f); members(h).forEach(m=>{ if(f) m.setAttribute("data-cgh",""); else m.removeAttribute("data-cgh") }); cnt(h) };
+  heads.forEach((h,i)=>{ const k=h.textContent.trim(); h.setAttribute("role","button"); h.tabIndex=0; const f=k in S?S[k]:i>1; apply(h,f);
+    const tg=()=>{ const nf=!h.classList.contains("fold"); apply(h,nf); S[k]=nf; try{ localStorage.setItem("vmCg",JSON.stringify(S)) }catch(_){} };
+    h.addEventListener("click",tg); h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tg() } }) });
+  L.addEventListener("change",()=>heads.forEach(cnt)) })();
 // ---- idioma (ES/EN) y unidades rápidas
 (function(){
   const EN=window.LANG==="en"; document.documentElement.lang=EN?"en":"es";
