@@ -224,6 +224,16 @@ dl{gap:7px 12px}
 button.sand{position:relative;padding-left:20px}button.sand::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#e8c27a}
 .rtq{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:transparent;border-radius:10px;padding:7px 8px;gap:1px}.rtq:hover{background:rgba(255,255,255,.07)}.rtq b{font-size:13px}.rtq span{font-size:11.5px;color:var(--muted)}
 #qs{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}#qs .seg{display:inline-flex;padding:2px;gap:1px;border-radius:9px;background:rgba(118,118,128,.22)}#qs button{background:transparent;padding:4px 9px;font-size:12px;border-radius:7px;color:#c9d1db}#qs button[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#0b0f14;font-weight:600}
+.sec{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 6px}
+.sbox{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#lgR{padding:4px 0 8px;border-bottom:1px solid var(--line)}
+#vw{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#top.min .sbox{display:none}
+#top{max-height:calc(100vh - 120px);overflow:auto}
+#lgR{display:flex;align-items:center;gap:10px;margin:0 0 8px}#lgR>span{font-weight:600}#lgR .seg{display:inline-flex;padding:2px;gap:1px;border-radius:9px;background:rgba(118,118,128,.22)}#lgR button{background:transparent;padding:5px 11px;font-size:12.5px;border-radius:7px;color:#c9d1db}#lgR button[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#0b0f14;font-weight:600}
+#unQ{display:flex;align-items:center;gap:2px}#unQ .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
+#unQ button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#unQ button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
+#caps>summary{font-size:13px}
 </style>
 </head>
 <body>
@@ -231,7 +241,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 <div class="ui" id="tgl"><button id="tL" aria-pressed="true" aria-controls="top">Controles</button><button id="tNm" aria-controls="right">Noticias</button><button id="tR" aria-pressed="true" aria-controls="right">Capas y ficha</button></div>
 <div class="ui" id="top">
   <div class="mnb"><button class="mn" id="wT" title="Ensanchar la caja" aria-pressed="false">⤢</button><button class="mn" id="mT" title="Achicar la caja" aria-expanded="true">–</button></div>
-  <div><h1>Vaca Muerta en 3D</h1><div id="qs"></div><div class="sub">Mapa plano de bloques. Al acercarte, cada bloque muestra socios, producción y pozos activos; los pozos en extracción se ven en verde con burbujas y los parados en gris. El modo Subsuelo muestra cada rama horizontal.</div><div id="clas">Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX y prensa citada en cada ficha. · <a href="clasico.html">Versión clásica</a></div></div>
+  <div><h1>Vaca Muerta en 3D</h1><div id="qs" hidden></div><div class="sub">Mapa plano de bloques. Al acercarte, cada bloque muestra socios, producción y pozos activos; los pozos en extracción se ven en verde con burbujas y los parados en gris. El modo Subsuelo muestra cada rama horizontal.</div><div id="clas">Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX y prensa citada en cada ficha. · <a href="clasico.html">Versión clásica</a></div></div>
   <div class="row" id="rH"><span>Altura</span></div>
   <div class="row" id="rV"><span>Ir a</span></div>
   <div class="row" id="rT"><span>Volar con</span></div>
@@ -245,7 +255,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 <div class="ui" id="ars" hidden><div class="ph"><div><h2>Arena de fractura</h2><div id="rS"></div></div><div class="mnb"><button class="mn" id="mAr" title="Achicar" aria-expanded="true">–</button><button class="mn" id="xAr" aria-label="Cerrar arenas">✕</button></div></div><div id="rB"></div></div>
 <div class="ui" id="duc" hidden><div class="ph"><div><h2>¿Dónde está el cuello de botella?</h2><div id="dS"></div></div><div class="mnb"><button class="mn" id="mD" title="Achicar" aria-expanded="true">–</button><button class="mn" id="xD" aria-label="Cerrar ductos">✕</button></div></div><div id="dB"><div id="dL"></div><div id="dM"></div></div></div>
 <div class="ui" id="prod" hidden><div class="ph"><div><h2 id="prT"></h2><div id="prS"></div></div><div class="mnb"><button class="mn" id="wP" title="Ensanchar" aria-pressed="false">⤢</button><button class="mn" id="mP" title="Achicar" aria-expanded="true">–</button><button class="mn" id="xP" title="Cerrar producción" aria-label="Cerrar producción">✕</button></div></div><div id="prB"><div id="prC"></div><div id="prW"></div></div></div>
-<div class="ui" id="right"><button id="xR" aria-label="Cerrar el panel">Cerrar ✕</button><details id="caps" open><summary>Capas: prender y apagar</summary><div id="capL"></div><div id="unR"><span>Unidades</span><div class="seg" data-u="o"><button data-v="bbl">Barriles</button><button data-v="m3">m³</button></div><div class="seg" data-u="g"><button data-v="m3">Gas en m³</button><button data-v="cf">Gas en pies³</button></div></div><details id="sty"><summary>Opacidad y grosor</summary><div id="styL"></div><button id="styR" class="clr">Restablecer</button></details><div id="coH">Buscar empresa <span>operadora o socia</span></div><div id="coW"><input id="coS" type="search" placeholder="Ej: Chevron, Vista, GyP" autocomplete="off" aria-label="Buscar empresa"><div id="coR"></div></div><div id="opH">Operadores <span>tocá uno o varios para dejar solo esos</span></div><div id="opL"></div></details><div id="tabs" role="tablist"><button id="tF" role="tab" aria-pressed="true">Ficha</button><button id="tN" role="tab" aria-pressed="false">Noticias <span id="nN"></span></button><button id="tM" role="tab" aria-pressed="false">M&amp;A <span id="nM"></span></button><button class="mn" id="wR" title="Ensanchar la caja" aria-pressed="false">⤢</button><button class="mn" id="mR" title="Achicar la caja" aria-expanded="true">–</button></div><div id="info" aria-live="polite"></div></div>
+<div class="ui" id="right"><button id="xR" aria-label="Cerrar el panel">Cerrar ✕</button><details id="caps" open><summary>Configuración y capas</summary><div id="capL"></div><div id="unR"><span>Unidades</span><div class="seg" data-u="o"><button data-v="bbl">Barriles</button><button data-v="m3">m³</button></div><div class="seg" data-u="g"><button data-v="m3">Gas en m³</button><button data-v="cf">Gas en pies³</button></div></div><details id="sty"><summary>Opacidad y grosor</summary><div id="styL"></div><button id="styR" class="clr">Restablecer</button></details><div id="coH">Buscar empresa <span>operadora o socia</span></div><div id="coW"><input id="coS" type="search" placeholder="Ej: Chevron, Vista, GyP" autocomplete="off" aria-label="Buscar empresa"><div id="coR"></div></div><div id="opH">Operadores <span>tocá uno o varios para dejar solo esos</span></div><div id="opL"></div></details><div id="tabs" role="tablist"><button id="tF" role="tab" aria-pressed="true">Ficha</button><button id="tN" role="tab" aria-pressed="false">Noticias <span id="nN"></span></button><button id="tM" role="tab" aria-pressed="false">M&amp;A <span id="nM"></span></button><button class="mn" id="wR" title="Ensanchar la caja" aria-pressed="false">⤢</button><button class="mn" id="mR" title="Achicar la caja" aria-expanded="true">–</button></div><div id="info" aria-live="polite"></div></div>
 <div class="ui" id="tour"><span id="tourT"></span><button id="tourX">Salir del vuelo</button></div>
 <div class="ui" id="help"><span><b>Arrastrar</b> mover el mapa</span><span><b>Rueda o pellizco</b> acercar y alejar</span><span><b>Ctrl + arrastrar</b> o botón derecho: girar e inclinar</span><span><b>Flechas</b> mover</span><span><b>Clic</b> ficha del bloque, pozo o ducto</span></div>
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
@@ -908,7 +918,7 @@ window.I18NP=[
 [/^Volar con (.*)$/g,"Fly with $1"],[/^Ruta de la arena$/g,"Sand route"],[/ · en obra$/g," · under construction"],[/ · crítica$/g," · critical"],[/ · obra acordada o proyectada$/g," · agreed or planned works"],[/ \(ripio\)$/g," (gravel)"],[/ · proyecto$/g," · project"],[/ · en pruebas$/g," · testing"],[/ · incipiente$/g," · early stage"]
 ];
 
-Object.assign(window.I18N,{"Canteras de Neuquén":"Neuquén mines","Barcaza + tren por Bahía Blanca":"Barge + rail via Bahía Blanca","Tren a Mendoza + camión":"Rail to Mendoza + truck","Camión directo desde Entre Ríos":"Direct truck from Entre Ríos","Barcaza + camión por Bahía Blanca":"Barge + truck via Bahía Blanca","Hidrovía por el río Negro":"Río Negro waterway","2026 (proy.)":"2026 (proj.)","2027 (proy.)":"2027 (proj.)",
+Object.assign(window.I18N,{"Configuración y capas":"Settings and layers","Producción en el mapa":"Production on the map","Vistas":"Views","Configuración":"Settings","Español":"Español","Capas":"Layers","Canteras de Neuquén":"Neuquén mines","Barcaza + tren por Bahía Blanca":"Barge + rail via Bahía Blanca","Tren a Mendoza + camión":"Rail to Mendoza + truck","Camión directo desde Entre Ríos":"Direct truck from Entre Ríos","Barcaza + camión por Bahía Blanca":"Barge + truck via Bahía Blanca","Hidrovía por el río Negro":"Río Negro waterway","2026 (proy.)":"2026 (proj.)","2027 (proy.)":"2027 (proj.)",
 "Petróleo en barriles, gas en m³":"Oil in barrels, gas in m³","Petróleo en barriles, gas en pies³":"Oil in barrels, gas in ft³","Todo en m³":"Everything in m³","Idioma":"Language",
 "En el mapa, las rutas de la arena llevan una línea blanca punteada encima. Prendé también la capa \"Arenas de fractura\" para ver el recorrido completo desde Entre Ríos.":"On the map, sand routes carry a dotted white line. Also turn on the \"Frac sand\" layer to see the full route from Entre Ríos.",
 "Prendé la capa \"Arenas de fractura\" para ver canteras, plantas y rutas en el mapa; tocá cada una para el detalle. Fuentes:":"Turn on the \"Frac sand\" layer to see mines, plants and routes on the map; tap each for details. Sources:",
@@ -932,16 +942,33 @@ window.I18NP=window.I18NP.concat([
 
 
 window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," of oil"],[/ de shale gas$/g," of shale gas"],[/ de gas$/g," of gas"],[/Bombeo Mecánico/g,"Rod pump"],[/Surgencia Natural/g,"Natural flow"],[/Bombeo Electrosumergible/g,"ESP"],[/ (\d[\d,]*) a (\d[\d,]*) m /g," $1 to $2 m "],[/^Probadas /g,"Proved "],[/; probables /g,"; probable "],[/; posibles /g,"; possible "],[/; recursos /g,"; resources "],[/ y (\d[\d,.]*) (Bcf|MMbbl)/g," and $1 $2"],[/\. Fuente: /g,". Source: "],[/, con reservas declaradas a la Secretaría de Energía/g,", with reserves reported to the Secretaría de Energía"]]);
+
+// ---- disposición: bloques y vistas a la izquierda, configuración y producción a la derecha, vista y unidades abajo
+(function(){ const $=id=>document.getElementById(id); const top=$("top"), right=$("right"), caps=$("caps"), vw=$("vw");
+  const sec=(t,parent,before)=>{ const h=document.createElement("div"); h.className="sec"; h.textContent=t; before?parent.insertBefore(h,before):parent.appendChild(h); return h };
+  const box=(parent,before)=>{ const d=document.createElement("div"); d.className="sbox"; before?parent.insertBefore(d,before):parent.appendChild(d); return d };
+  // izquierda: Bloques (buscar empresa y operadores) y Vistas (ir a y volar)
+  const anchor=$("rH"); const bB=box(top,anchor); sec("Bloques",bB); ["coH","coW","opH","opL"].forEach(id=>{ const e=$(id); if(e) bB.appendChild(e) });
+  const vB=box(top,anchor); sec("Vistas",vB); ["rV","rT"].forEach(id=>{ const e=$(id); if(e) vB.appendChild(e) });
+  // derecha: Configuración (idioma, capas, opacidad) y Producción (altura)
+  const sum=caps.querySelector("summary"); const lg=document.createElement("div"); lg.id="lgR"; caps.insertBefore(lg,sum.nextSibling);
+  const pB=document.createElement("div"); pB.className="sbox"; sec("Producción en el mapa",pB); pB.appendChild(anchor); caps.appendChild(pB);
+  const un=$("unR"); if(un) un.style.display="none";
+  // abajo: unidades junto a Planta, 3D y Norte
+  const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u);
+})();
 // ---- idioma (ES/EN) y unidades rápidas
 (function(){
   const EN=window.LANG==="en"; document.documentElement.lang=EN?"en":"es";
   const qs=document.getElementById("qs");
   if(qs){
-    qs.innerHTML='<div class="seg" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="'+(!EN)+'">ES</button><button data-l="en" aria-pressed="'+EN+'">EN</button></div><div class="seg" role="group" aria-label="Unidades"><button data-q="bbl-m3" title="Petróleo en barriles, gas en m³">bbl · m³</button><button data-q="bbl-cf" title="Petróleo en barriles, gas en pies³">bbl · ft³</button><button data-q="m3-m3" title="Todo en m³">m³</button></div>';
-    const syncQ=()=>{ const k=UN.o+"-"+UN.g; qs.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===k)) }; syncQ();
-    qs.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; e.stopPropagation();
+    const LG=document.getElementById("lgR")||qs, UQ=document.getElementById("unQ")||qs;
+    LG.innerHTML='<span>Idioma</span><div class="seg" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="'+(!EN)+'">Español</button><button data-l="en" aria-pressed="'+EN+'">English</button></div>';
+    UQ.innerHTML='<span class="vsep" aria-hidden="true"></span><button data-q="bbl-m3" title="Petróleo en barriles, gas en m³">bbl · m³</button><button data-q="bbl-cf" title="Petróleo en barriles, gas en pies³">bbl · ft³</button><button data-q="m3-m3" title="Todo en m³">m³</button>';
+    const syncQ=()=>{ const k=UN.o+"-"+UN.g; document.querySelectorAll("#unQ [data-q], #qs [data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===k)) }; syncQ();
+    const onQ=e=>{ const b=e.target.closest("button"); if(!b) return; e.stopPropagation();
       if(b.dataset.l){ if((b.dataset.l==="en")===EN) return; try{ localStorage.setItem("vmLang",b.dataset.l) }catch(_){} location.reload(); return }
-      if(b.dataset.q){ const [o,g]=b.dataset.q.split("-"); [["o",o],["g",g]].forEach(([k,v])=>{ const t=document.querySelector('#unR .seg[data-u="'+k+'"] button[data-v="'+v+'"]'); if(t&&UN[k]!==v) t.click() }); setTimeout(syncQ,50) } });
+      if(b.dataset.q){ const [o,g]=b.dataset.q.split("-"); [["o",o],["g",g]].forEach(([k,v])=>{ const t=document.querySelector('#unR .seg[data-u="'+k+'"] button[data-v="'+v+'"]'); if(t&&UN[k]!==v) t.click() }); setTimeout(syncQ,50) } }; [LG,UQ].forEach(el=>el.addEventListener("click",onQ));
     document.getElementById("unR").addEventListener("click",()=>setTimeout(syncQ,50));
   }
   if(!EN) return;
