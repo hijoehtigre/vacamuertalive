@@ -237,6 +237,25 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 #capL > label{flex-direction:row;justify-content:flex-start}#capL > label > i{order:1}#capL > label > input{order:4;margin-left:auto}#capL > label > .styB + input{margin-left:4px}#capL .styB{order:3;background:transparent;padding:4px;border-radius:7px;color:var(--muted);display:inline-flex;margin-left:auto}
 .styI[hidden]{display:none}#capL .styB:hover{background:rgba(255,255,255,.08);color:#fff}#capL .styB[aria-expanded="true"]{color:#fff;background:rgba(255,255,255,.12)}
 .styI{margin:0 0 8px 20px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:6px}.styR{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.styN{width:100%;font-size:11.5px;color:var(--muted)}#capL .styR label{flex-direction:row;justify-content:flex-start;min-height:0;padding:0;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);flex:1 1 120px}#capL .styR input[type=range]{-webkit-appearance:auto;appearance:auto;flex:1;min-width:70px;height:auto;width:auto;border-radius:0;background:transparent;accent-color:#30d158}#capL .styR input[type=range]::after{display:none}.styX{align-self:flex-end;font-size:11px;padding:3px 9px}
+
+/* controles estilo sistema */
+#capL .styR input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(to right,#0a84ff var(--p,50%),rgba(255,255,255,.16) var(--p,50%));outline:none;cursor:pointer;accent-color:auto}
+#capL .styR input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 5px rgba(0,0,0,.35);margin-top:0}
+#capL .styR input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+#capL .styR input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(10,132,255,.5)}
+.styI{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.06);padding:10px 12px;gap:8px}
+#capL .styR label{font-size:11px;letter-spacing:.01em}
+.styN{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}
+.styX{background:transparent;color:#0a84ff;font-weight:500;padding:2px 4px}.styX:hover{background:transparent;text-decoration:underline}
+#capL input[type=checkbox]{width:34px;height:20px;border-radius:10px}#capL input[type=checkbox]::after{width:16px;height:16px}#capL input[type=checkbox]:checked::after{transform:translateX(14px)}
+#capL i{width:8px;height:8px;border-radius:50%}
+#capL > label{min-height:34px;font-size:13px}
+/* tarjetas movibles y redimensionables */
+.grab{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);cursor:grab;z-index:2;touch-action:none}
+.grab:hover{background:rgba(255,255,255,.4)}.dragging .grab{cursor:grabbing}
+.dragging{transition:none!important;user-select:none}
+@media (min-width:761px){ #top,#act,#ars,#pym,#rut,#duc,#prod{resize:both;overflow:auto;min-width:240px;min-height:60px} #right{resize:horizontal;overflow:auto;min-width:260px} }
+@media (max-width:760px){ .grab{display:none} }
 </style>
 </head>
 <body>
@@ -773,9 +792,9 @@ styUI(); Object.keys(STY).forEach(k=>{ if(k!=="blk"&&k!=="anon") applySty(k) });
   const panel=keys=>{ const d=document.createElement("div"); d.className="styI"; d.hidden=true;
     keys.forEach(k=>{ const row=document.createElement("div"); row.className="styR";
       if(keys.length>1){ const nm=document.createElement("span"); nm.className="styN"; nm.textContent=STN[k]; row.appendChild(nm) }
-      ["op","w"].forEach(f=>{ if(STD[k][f]==null) return; const lb=document.createElement("label"); const t=document.createElement("span"); t.textContent=f==="op"?"Opacidad":"Grosor"; const r=document.createElement("input"); r.type="range"; r.min=f==="op"?0:25; r.max=f==="op"?100:400; r.step=5; r.value=STY[k][f]; r.dataset.k=k; r.dataset.f=f; r.setAttribute("aria-label",(f==="op"?"Opacidad de ":"Grosor de ")+STN[k]); r.oninput=()=>{ STY[k][f]=+r.value; applySty(k); stySave() }; lb.appendChild(t); lb.appendChild(r); row.appendChild(lb) });
+      ["op","w"].forEach(f=>{ if(STD[k][f]==null) return; const lb=document.createElement("label"); const t=document.createElement("span"); t.textContent=f==="op"?"Opacidad":"Grosor"; const r=document.createElement("input"); r.type="range"; r.min=f==="op"?0:25; r.max=f==="op"?100:400; r.step=1; r.value=STY[k][f]; r.dataset.k=k; r.dataset.f=f; const fill=()=>r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%"); fill(); r.addEventListener("input",fill); r.setAttribute("aria-label",(f==="op"?"Opacidad de ":"Grosor de ")+STN[k]); r.oninput=()=>{ STY[k][f]=+r.value; applySty(k); stySave() }; lb.appendChild(t); lb.appendChild(r); row.appendChild(lb) });
       d.appendChild(row) });
-    const rs=document.createElement("button"); rs.className="styX"; rs.textContent="Restablecer"; rs.onclick=e=>{ e.preventDefault(); keys.forEach(k=>{ STY[k]=JSON.parse(JSON.stringify(STD[k])); applySty(k) }); stySave(); d.querySelectorAll("input[type=range]").forEach(r=>r.value=STY[r.dataset.k][r.dataset.f]) }; d.appendChild(rs);
+    const rs=document.createElement("button"); rs.className="styX"; rs.textContent="Restablecer"; rs.onclick=e=>{ e.preventDefault(); keys.forEach(k=>{ STY[k]=JSON.parse(JSON.stringify(STD[k])); applySty(k) }); stySave(); d.querySelectorAll("input[type=range]").forEach(r=>{ r.value=STY[r.dataset.k][r.dataset.f]; r.dispatchEvent(new Event("input")) }) }; d.appendChild(rs);
     return d };
   MAP.forEach(([name,keys])=>{ const lb=[...document.querySelectorAll("#capL label")].find(l=>l.textContent.trim().indexOf(name)===0); if(!lb) return;
     const b=document.createElement("button"); b.className="styB"; b.innerHTML=ico; b.title="Opacidad y grosor"; b.setAttribute("aria-label","Opacidad y grosor de "+name); b.setAttribute("aria-expanded","false");
@@ -944,7 +963,7 @@ window.I18NP=[
 [/^Volar con (.*)$/g,"Fly with $1"],[/^Ruta de la arena$/g,"Sand route"],[/ · en obra$/g," · under construction"],[/ · crítica$/g," · critical"],[/ · obra acordada o proyectada$/g," · agreed or planned works"],[/ \(ripio\)$/g," (gravel)"],[/ · proyecto$/g," · project"],[/ · en pruebas$/g," · testing"],[/ · incipiente$/g," · early stage"]
 ];
 
-Object.assign(window.I18N,{"Configuración y capas":"Settings and layers","Producción en el mapa":"Production on the map","Vistas":"Views","Configuración":"Settings","Español":"Español","Capas":"Layers","Canteras de Neuquén":"Neuquén mines","Barcaza + tren por Bahía Blanca":"Barge + rail via Bahía Blanca","Tren a Mendoza + camión":"Rail to Mendoza + truck","Camión directo desde Entre Ríos":"Direct truck from Entre Ríos","Barcaza + camión por Bahía Blanca":"Barge + truck via Bahía Blanca","Hidrovía por el río Negro":"Río Negro waterway","2026 (proy.)":"2026 (proj.)","2027 (proy.)":"2027 (proj.)",
+Object.assign(window.I18N,{"Arrastrá para mover · doble clic para volver a su lugar":"Drag to move · double-click to reset","Configuración y capas":"Settings and layers","Producción en el mapa":"Production on the map","Vistas":"Views","Configuración":"Settings","Español":"Español","Capas":"Layers","Canteras de Neuquén":"Neuquén mines","Barcaza + tren por Bahía Blanca":"Barge + rail via Bahía Blanca","Tren a Mendoza + camión":"Rail to Mendoza + truck","Camión directo desde Entre Ríos":"Direct truck from Entre Ríos","Barcaza + camión por Bahía Blanca":"Barge + truck via Bahía Blanca","Hidrovía por el río Negro":"Río Negro waterway","2026 (proy.)":"2026 (proj.)","2027 (proy.)":"2027 (proj.)",
 "Petróleo en barriles, gas en m³":"Oil in barrels, gas in m³","Petróleo en barriles, gas en pies³":"Oil in barrels, gas in ft³","Todo en m³":"Everything in m³","Idioma":"Language",
 "En el mapa, las rutas de la arena llevan una línea blanca punteada encima. Prendé también la capa \"Arenas de fractura\" para ver el recorrido completo desde Entre Ríos.":"On the map, sand routes carry a dotted white line. Also turn on the \"Frac sand\" layer to see the full route from Entre Ríos.",
 "Prendé la capa \"Arenas de fractura\" para ver canteras, plantas y rutas en el mapa; tocá cada una para el detalle. Fuentes:":"Turn on the \"Frac sand\" layer to see mines, plants and routes on the map; tap each for details. Sources:",
@@ -982,6 +1001,23 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   const un=$("unR"); if(un) un.style.display="none";
   // abajo: unidades junto a Planta, 3D y Norte
   const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u);
+})();
+
+// tarjetas: mover arrastrando la barrita de arriba, achicar desde la esquina; doble clic en la barrita las vuelve a su lugar
+(function(){ if(window.matchMedia("(max-width:760px)").matches) return; let P={}; try{ P=JSON.parse(localStorage.getItem("vmPos")||"{}") }catch(e){}
+  const save=()=>{ try{ localStorage.setItem("vmPos",JSON.stringify(P)) }catch(e){} };
+  const put=(el,p)=>{ el.style.left=p.l+"px"; el.style.top=p.t+"px"; el.style.right="auto"; el.style.bottom="auto"; el.style.transform="none"; if(p.w) el.style.width=p.w+"px"; if(p.h) el.style.height=p.h+"px"; if(p.w) el.style.maxWidth="none" };
+  ["top","right","act","ars","pym","rut","duc","prod"].forEach(id=>{ const el=document.getElementById(id); if(!el) return; const g=document.createElement("div"); g.className="grab"; g.title="Arrastrá para mover · doble clic para volver a su lugar"; g.setAttribute("aria-hidden","true"); el.appendChild(g);
+    if(getComputedStyle(el).position==="static") el.style.position="absolute";
+    if(P[id]) put(el,P[id]);
+    g.addEventListener("pointerdown",e=>{ e.preventDefault(); e.stopPropagation(); const r=el.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top; el.classList.add("dragging"); g.setPointerCapture(e.pointerId);
+      const mv=ev=>{ const l=Math.max(0,Math.min(window.innerWidth-60,ev.clientX-dx)), t=Math.max(0,Math.min(window.innerHeight-40,ev.clientY-dy)); put(el,{l,t}); P[id]=Object.assign(P[id]||{},{l,t}) };
+      const up=()=>{ el.classList.remove("dragging"); g.removeEventListener("pointermove",mv); g.removeEventListener("pointerup",up); save() };
+      g.addEventListener("pointermove",mv); g.addEventListener("pointerup",up) });
+    g.addEventListener("dblclick",e=>{ e.stopPropagation(); delete P[id]; save(); ["left","top","right","bottom","transform","width","height","maxWidth"].forEach(k=>el.style[k]="") });
+    new ResizeObserver(()=>{ if(!el.offsetWidth||el.classList.contains("dragging")) return; if(el.style.width||el.style.height||P[id]){ const r=el.getBoundingClientRect(); if(P[id]&&(Math.abs((P[id].w||0)-r.width)>2||Math.abs((P[id].h||0)-r.height)>2)&&(el.style.width||el.style.height)){ P[id].w=Math.round(r.width); P[id].h=Math.round(r.height); save() } } }).observe(el);
+    el.addEventListener("mouseup",()=>{ const r=el.getBoundingClientRect(); if(el.style.width||el.style.height){ const p=P[id]||{l:Math.round(r.left),t:Math.round(r.top)}; p.w=Math.round(r.width); p.h=Math.round(r.height); P[id]=p; save() } });
+  });
 })();
 // ---- idioma (ES/EN) y unidades rápidas
 (function(){
