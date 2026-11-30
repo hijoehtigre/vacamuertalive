@@ -237,6 +237,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 #top{max-height:calc(100vh - 120px);overflow:auto}
 #lgR{display:flex;align-items:center;gap:2px}#lgR .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}#lgR button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 11px;border-radius:9px}#lgR button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #unQ{display:flex;align-items:center;gap:2px}#unQ .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
+#subQ{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#subQ[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #satQ{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#satQ[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}@media (max-width:760px){ #vw{flex-wrap:wrap;justify-content:center;width:calc(100% - 24px);max-width:calc(100% - 24px);row-gap:2px} #vw>.vsep,#unQ .vsep,#lgR .vsep{display:none} #vw button{padding:7px 9px} }
 #vw>.vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #unQ button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#unQ button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
@@ -370,7 +371,7 @@ function wellsSurf(){ const sub=hmode==="sub", near=pos.y<420; actP.visible=near
 blocks.slice().sort((a,b)=>(b.km2||1)-(a.km2||1)).forEach((b,i)=>{ b.zo=i*(b.anon?0.0012:0.003) });
 const an=(b,v)=>b.anon?0.18:v; const HM={oil:{t:"Petróleo",f:b=>an(b,b.oil?0.6+b.oil*0.17:0.5)},gas:{t:"Gas",f:b=>an(b,b.gas?0.6+b.gas*0.9:0.5)},w26:{t:"Pozos 2026",f:b=>an(b,b.w26?0.6+b.w26*0.4:0.5)},flat:{t:"Plano",f:b=>(b.anon?0.012:0.022)+(b.zi||0)},sub:{t:"Subsuelo y pozos",f:b=>0.04}};
 let hmode="flat";
-function setH(k){ hmode=k; const sub=k==="sub"; heads.visible=sub; wlines.visible=sub; sea.position.y=sub?-9:-0.4; lands.forEach(m=>{ m.material.opacity=sub?0.3:1; m.material.depthWrite=!sub }); window.__sub=sub; applyBlkOp(); blocks.forEach(b=>b.th=HM[k].f(b)+(b.zo||0)); document.querySelectorAll("#rH button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)) }
+function setH(k){ hmode=k; const sub=k==="sub"; heads.visible=sub; wlines.visible=sub; sea.position.y=sub?-9:-0.4; lands.forEach(m=>{ m.material.opacity=sub?0.3:1; m.material.depthWrite=!sub }); window.__sub=sub; applyBlkOp(); blocks.forEach(b=>b.th=HM[k].f(b)+(b.zo||0)); document.querySelectorAll("#rH button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); if(!sub) window.__lastH=k; const sq=document.getElementById("subQ"); if(sq) sq.setAttribute("aria-pressed",sub) }
 Object.entries(HM).forEach(([k,v])=>{ const bt=document.createElement("button"); bt.textContent=v.t; bt.dataset.k=k; bt.onclick=()=>setH(k); document.getElementById("rH").appendChild(bt) });
 // unidades elegibles
 var UN={o:"bbl",g:"m3"}; try{ const u=JSON.parse(localStorage.getItem("vmUnits")||"{}"); if(u.o) UN.o=u.o; if(u.g) UN.g=u.g }catch(e){}
@@ -1014,6 +1015,7 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   // abajo: unidades junto a Planta, 3D y Norte
   const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u); const lg=document.createElement("div"); lg.id="lgR"; vw.appendChild(lg);
   { const row=[...document.querySelectorAll("#capL label")].find(l=>l.textContent.includes("Vista satelital")); if(row){ const ck=row.querySelector("input[type=checkbox]"); row.style.display="none"; const sp=document.createElement("span"); sp.className="vsep"; sp.setAttribute("aria-hidden","true"); const sb=document.createElement("button"); sb.id="satQ"; sb.textContent="Satélite"; sb.title="Vista satelital"; const sy=()=>sb.setAttribute("aria-pressed",ck.checked); sy(); sb.onclick=e=>{ e.stopPropagation(); ck.click(); sy() }; ck.addEventListener("change",sy); vw.insertBefore(sb,u); vw.insertBefore(sp,sb) } }
+  { const ob=document.querySelector('#rH button[data-k="sub"]'); if(ob){ ob.style.display="none"; const qb=document.createElement("button"); qb.id="subQ"; qb.textContent="Subsuelo y pozos"; qb.title="Ver las ramas horizontales de los pozos bajo tierra"; qb.setAttribute("aria-pressed",window.__sub?"true":"false"); qb.onclick=e=>{ e.stopPropagation(); setH(window.__sub?(window.__lastH||"flat"):"sub") }; const sat=document.getElementById("satQ"); vw.insertBefore(qb,sat||u) } }
 })();
 
 // tarjetas: mover arrastrando la barrita de arriba, achicar desde la esquina; doble clic en la barrita las vuelve a su lugar
