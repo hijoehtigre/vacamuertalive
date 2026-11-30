@@ -1088,7 +1088,10 @@ PR.el.addEventListener("change",e=>{ const t=e.target; if(t.dataset&&t.dataset.w
 PR.el.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("button"); if(!t) return; e.stopPropagation();
   if(t.dataset.all){ PR.sel=new Set(PR.idx); listProd(); prUpd() } else if(t.dataset.none){ PR.sel.clear(); listProd(); prUpd() } else if(t.dataset.act){ PR.sel=new Set(PR.idx.filter(i=>WD.est[wells[i][7]]==="Extracción Efectiva")); listProd(); prUpd() }
   else if(t.dataset.only){ e.preventDefault(); PR.sel=new Set([+t.dataset.only]); listProd(); prUpd() } else if(t.dataset.pb){ const b=bByN[nrm(t.dataset.pb)]; if(b) openProd({b}) } });
-document.getElementById("xP").onclick=e=>{ e.stopPropagation(); closeProd() };
+function resetAll(){ const sel=opSel.size||(PR.open&&!PR.tot); opSel.clear(); if(selB){ try{ selB.mesh.material.emissive.setHex(0) }catch(_){} selB=null } applyOps(); PR.eb=null; if(PR.hist) PR.hist.length=0; openProd({tot:true}); if(PR.hist) PR.hist.length=0; try{ qvBackUpd() }catch(_){} if(window.pdxRedraw) window.pdxRedraw(); return sel }
+window.resetAll=resetAll;
+document.getElementById("xP").onclick=e=>{ e.stopPropagation(); if(opSel.size||(PR.open&&!PR.tot)) resetAll(); else closeProd() };
+addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const t=e.target; if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA")&&t.value){ t.value=""; t.dispatchEvent(new Event("input",{bubbles:true})); return } if(t&&t.blur) t.blur(); const sp=document.getElementById("sigP"); if(sp&&!sp.hidden){ sp.hidden=true; return } resetAll() });
 document.getElementById("mP").onclick=e=>{ e.stopPropagation(); const m=PR.el.classList.toggle("min"); e.currentTarget.textContent=m?"+":"–"; e.currentTarget.setAttribute("aria-expanded",!m) };
 document.getElementById("wP").onclick=e=>{ e.stopPropagation(); const w=PR.el.classList.toggle("wide"); e.currentTarget.setAttribute("aria-pressed",w); drawProd() };
 document.getElementById("info").addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("button[data-prod]"); if(!t) return; if(PR.pending) openProd(PR.pending) });
