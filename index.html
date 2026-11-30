@@ -361,12 +361,12 @@ const actP=mkPts(aIdx.length,0x3dff8a,0.62,1), inaP=mkPts(iIdx.length,0x9aa7b3,0
 const bph=aIdx.map(()=>Math.random());
 const wSelP=mkPts(aIdx.length,0x7dffb0,1.15,1); wSelP.material.blending=THREE.AdditiveBlending; const wSelH=mkPts(aIdx.length,0x2dff7a,2.6,0.35); wSelH.material.blending=THREE.AdditiveBlending;
 // subsuelo: con una o varias empresas elegidas, sus ramas brillan y el resto baja; con Todos vuelve a lo normal
-const lc0=Float32Array.from(lc), hc0=Float32Array.from(hc); let subKey="";
-function subHL(){ if(!wlines.visible) return; const on=blocks.some(b=>!b.anon&&b.dim); const key=on?blocks.map(b=>b.dim?0:1).join(""):""; if(key===subKey) return; subKey=key;
+const lc0=Float32Array.from(lc), hc0=Float32Array.from(hc); let subKey=""; const wGlow=new THREE.LineSegments(wlines.geometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false})); wGlow.visible=false; scene.add(wGlow);
+function subHL(){ if(!wlines.visible){ wGlow.visible=false; subKey="x"; return } const on=blocks.some(b=>!b.anon&&b.dim); const key=on?blocks.map(b=>b.dim?0:1).join(""):""; if(key===subKey) return; subKey=key;
   const L=wlines.geometry.attributes.color.array, H=heads.geometry.attributes.color.array;
-  wells.forEach((w,i)=>{ const st=lr[i], en=i+1<wells.length?lr[i+1]:L.length, b=wb[i], sel=on&&b&&!b.dim; const f=c=>!on?c:sel?Math.min(1,c*1.15+0.28):c*0.16;
+  wells.forEach((w,i)=>{ const st=lr[i], en=i+1<wells.length?lr[i+1]:L.length, b=wb[i], sel=on&&b&&!b.dim; const f=c=>!on?c:sel?Math.min(1,c*1.1+0.4):c*0.05;
     for(let k=st;k<en;k++) L[k]=f(lc0[k]); for(let k=0;k<3;k++) H[i*3+k]=f(hc0[i*3+k]) });
-  wlines.geometry.attributes.color.needsUpdate=true; heads.geometry.attributes.color.needsUpdate=true; wlines.material.opacity=on?1:0.85 }
+  wlines.geometry.attributes.color.needsUpdate=true; heads.geometry.attributes.color.needsUpdate=true; wlines.material.opacity=on?1:0.85; wGlow.visible=on; heads.material.size=on?0.5:0.42 }
 function wellsSurf(){ const sub=hmode==="sub", near=pos.y<420; subHL(); actP.visible=near&&LY.act; wSelP.visible=wSelH.visible=false; inaP.visible=near&&!sub&&LY.ina; bubP.visible=pos.y<260&&!reduce&&LY.act; if(!near) return;
   const a=actP.geometry.attributes.position.array, n=inaP.geometry.attributes.position.array, u=bubP.geometry.attributes.position.array;
   aIdx.forEach((wi,j)=>{ const w=wells[wi], y=(wb[wi]?wb[wi].h:0.5)+0.14; a[j*3]=w[1]; a[j*3+1]=y; a[j*3+2]=w[2]; for(let k=0;k<2;k++){ const f=(T*0.2+bph[j]+k*0.5)%1, o=(j*2+k)*3; u[o]=w[1]+Math.sin(f*6+j)*0.1; u[o+1]=y+0.1+f*2.4; u[o+2]=w[2]+Math.cos(f*5+j)*0.1 } });
