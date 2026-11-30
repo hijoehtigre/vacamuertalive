@@ -427,7 +427,7 @@ function satMosaic(m,y,ro){ const rows=48, pos=[], uv=[], idx=[]; const W=t2lon(
 window.satSet=on=>{ sat.visible=on; window.SATON=on; if(typeof applyBlkOp==="function") applyBlkOp(); lands.forEach(l=>l.visible=!on&&!window.RELON); if(on&&!satLoaded){ satLoaded=true; SATM.forEach((m,i)=>satMosaic(m,-0.19+i*0.02,-9+i)) } if(window.relSync) window.relSync(); const at=document.getElementById("satA"); if(at) at.hidden=!on };
 // bloques
 const soft=c=>{ const k=new THREE.Color(c), h={}; k.getHSL(h); k.setHSL(h.h, Math.min(0.30,h.s*0.38), 0.40+h.l*0.16); return k.getHex() }; const hex=c=>"#"+c.toString(16).padStart(6,"0");
-const OPK={"TotalEnergies":"TOT","Pampa Energía":"PAM","Chevron":"CHV","Phoenix":"PHX","GeoPark":"GEO","Capex":"CPX","Pluspetrol":"PLU","Tecpetrol":"TEC","Continental":"CLR","JPM Energía":"JPM"}; const opk=o=>OPK[o]||String(o).replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase();
+const OPK={"Tango":"TGO","TotalEnergies":"TOT","Pampa Energía":"PAM","Chevron":"CHV","Phoenix":"PHX","GeoPark":"GEO","Capex":"CPX","Pluspetrol":"PLU","Tecpetrol":"TEC","Continental":"CLR","JPM Energía":"JPM"}; const opk=o=>OPK[o]||String(o).replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase();
 const badge=o=>"<em class=\"bd\" style=\"background:"+hex(soft(opc(o)))+"\">"+esc(opk(o))+"</em>";
 const blocks=[], pickables=[];
 D.B.forEach(b=>{ const parts=b.g||[[b.p,[]]], rings=[], shapes=parts.map(([o,hs])=>{ const sh=new THREE.Shape(o.map(q=>new THREE.Vector2(q[0],q[1]))); rings.push(o);
@@ -1124,7 +1124,11 @@ document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closes
     R.sort((a,c)=>(c.oil||0)-(a.oil||0)||a.n.localeCompare(c.n));
     out.innerHTML="<div class=\"cs\">"+R.length+(R.length===1?" bloque":" bloques")+"</div>"+R.slice(0,60).map((b,i)=>"<button data-i=\""+i+"\"><span class=\"notr\">"+esc(b.n)+"</span><em class=\"notr\">"+esc(b.op||"")+(b.oil?" · "+fo(b.oil,"kd"):"")+"</em></button>").join("");
     out.querySelectorAll("button").forEach(bt=>bt.onclick=e=>{ e.stopPropagation(); goBlock(R[+bt.dataset.i]) }) }
-  function run(){ const q=nn(inp.value.trim()); if(q.length<2){ out.innerHTML=""; applyOps(); return } if(SM==="b"){ runB(q); return }
+  function chipF(q){ const show=(el,on)=>{ el.style.display=on?"":"none" };
+    if(!q){ opBtns.forEach(([o,bt])=>show(bt,true)); document.querySelectorAll("#blL button[data-n]").forEach(b=>show(b,true)); return }
+    const okO=fz=>opBtns.filter(([o])=>o&&fm(o,q,fz)).map(x=>x[0]); let O=okO(false); if(!O.length&&q.length>=3) O=okO(true); opBtns.forEach(([o,bt])=>show(bt,o===null||O.includes(o)));
+    const B=[...document.querySelectorAll("#blL button[data-n]")]; const okB=fz=>B.filter(b=>{ const n=b.dataset.n; return fz?fm(n,q,true):(nn(n).includes(q)||nn(n).replace(/[^a-z0-9]/g,"").includes(q.replace(/[^a-z0-9]/g,""))||fm(n,q,false)) }); let K=okB(false); if(!K.length&&q.length>=3) K=okB(true); B.forEach(b=>show(b,K.includes(b))) }
+  function run(){ const q=nn(inp.value.trim()); chipF(q); if(q.length<2){ out.innerHTML=""; applyOps(); return } if(SM==="b"){ runB(q); return }
     const hits=[]; const look=fz=>blocks.forEach(b=>{ if(b.anon||b.dup) return; const isOp=fm(b.op,q,fz); const p=parts(b).find(([n])=>fm(n,q,fz)); if(isOp||p) hits.push({b,isOp,pct:p?p[1]:null,name:p?p[0]:b.op}) }); look(false); if(!hits.length) look(true);
     blocks.forEach(b=>{ if(b.anon) return; const on=hits.some(h=>h.b===b); b.dim=!on; b.mesh.material.color.setHex(on?b.col:0x26343f) });
     if(!hits.length){ out.innerHTML="<div class=\"cs\">No aparece en ningún bloque del mapa.</div>"; return }
