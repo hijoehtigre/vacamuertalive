@@ -234,6 +234,9 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 #unQ{display:flex;align-items:center;gap:2px}#unQ .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #unQ button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#unQ button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #caps>summary{font-size:13px}
+#capL > label{flex-direction:row;justify-content:flex-start}#capL > label > i{order:1}#capL > label > input{order:4;margin-left:auto}#capL > label > .styB + input{margin-left:4px}#capL .styB{order:3;background:transparent;padding:4px;border-radius:7px;color:var(--muted);display:inline-flex;margin-left:auto}
+.styI[hidden]{display:none}#capL .styB:hover{background:rgba(255,255,255,.08);color:#fff}#capL .styB[aria-expanded="true"]{color:#fff;background:rgba(255,255,255,.12)}
+.styI{margin:0 0 8px 20px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:6px}.styR{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.styN{width:100%;font-size:11.5px;color:var(--muted)}#capL .styR label{flex-direction:row;justify-content:flex-start;min-height:0;padding:0;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);flex:1 1 120px}#capL .styR input[type=range]{-webkit-appearance:auto;appearance:auto;flex:1;min-width:70px;height:auto;width:auto;border-radius:0;background:transparent;accent-color:#30d158}#capL .styR input[type=range]::after{display:none}.styX{align-self:flex-end;font-size:11px;padding:3px 9px}
 </style>
 </head>
 <body>
@@ -764,6 +767,24 @@ function styUI(){ const L=document.getElementById("styL"); L.innerHTML="<span cl
     ["op","w"].forEach(f=>{ if(STD[k][f]==null){ const x=document.createElement("span"); x.className="na"; x.textContent="·"; L.appendChild(x); return } const r=document.createElement("input"); r.type="range"; r.min=f==="op"?0:25; r.max=f==="op"?100:400; r.step=5; r.value=STY[k][f]; r.setAttribute("aria-label",(f==="op"?"Opacidad de ":"Grosor de ")+STN[k]); r.oninput=()=>{ STY[k][f]=+r.value; applySty(k); stySave() }; L.appendChild(r) }) }) }
 document.getElementById("styR").onclick=()=>{ STY=JSON.parse(JSON.stringify(STD)); Object.keys(STY).forEach(applySty); stySave(); styUI() };
 styUI(); Object.keys(STY).forEach(k=>{ if(k!=="blk"&&k!=="anon") applySty(k) });
+// opacidad y grosor debajo de cada capa
+(function(){ const MAP=[["Bloques",["blk"]],["Áreas sin datos",["anon"]],["Pozos en extracción",["pz","tray"]],["Ventanas de fluido (solo Neuquén)",["vent","ventF"]],["Oleoductos",["oil"]],["Gasoductos",["gas"]],["Rutas, ríos y vías",["vN","vP","vR","vF"]]];
+  const ico='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
+  const panel=keys=>{ const d=document.createElement("div"); d.className="styI"; d.hidden=true;
+    keys.forEach(k=>{ const row=document.createElement("div"); row.className="styR";
+      if(keys.length>1){ const nm=document.createElement("span"); nm.className="styN"; nm.textContent=STN[k]; row.appendChild(nm) }
+      ["op","w"].forEach(f=>{ if(STD[k][f]==null) return; const lb=document.createElement("label"); const t=document.createElement("span"); t.textContent=f==="op"?"Opacidad":"Grosor"; const r=document.createElement("input"); r.type="range"; r.min=f==="op"?0:25; r.max=f==="op"?100:400; r.step=5; r.value=STY[k][f]; r.dataset.k=k; r.dataset.f=f; r.setAttribute("aria-label",(f==="op"?"Opacidad de ":"Grosor de ")+STN[k]); r.oninput=()=>{ STY[k][f]=+r.value; applySty(k); stySave() }; lb.appendChild(t); lb.appendChild(r); row.appendChild(lb) });
+      d.appendChild(row) });
+    const rs=document.createElement("button"); rs.className="styX"; rs.textContent="Restablecer"; rs.onclick=e=>{ e.preventDefault(); keys.forEach(k=>{ STY[k]=JSON.parse(JSON.stringify(STD[k])); applySty(k) }); stySave(); d.querySelectorAll("input[type=range]").forEach(r=>r.value=STY[r.dataset.k][r.dataset.f]) }; d.appendChild(rs);
+    return d };
+  MAP.forEach(([name,keys])=>{ const lb=[...document.querySelectorAll("#capL label")].find(l=>l.textContent.trim().indexOf(name)===0); if(!lb) return;
+    const b=document.createElement("button"); b.className="styB"; b.innerHTML=ico; b.title="Opacidad y grosor"; b.setAttribute("aria-label","Opacidad y grosor de "+name); b.setAttribute("aria-expanded","false");
+    const p=panel(keys); lb.after(p);
+    b.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); p.hidden=!p.hidden; b.setAttribute("aria-expanded",!p.hidden) });
+    const sp=lb.querySelector("span")||lb; const i=lb.querySelector("input"); lb.insertBefore(b,i) });
+  const st=document.getElementById("sty"); if(st) st.style.display="none";
+})();
+
 const opSel=new Set(), opBtns=[];
 function applyOps(){ blocks.forEach(b=>{ if(b.anon) return; const on=!opSel.size||opSel.has(b.op); b.dim=!on; b.mesh.material.color.setHex(on?b.col:0x26343f) }); opBtns.forEach(([o,bt])=>bt.setAttribute("aria-pressed",o===null?!opSel.size:opSel.has(o))) }
 (function(){ const cnt=blocks.reduce((a,b)=>{ if(!b.anon&&!b.dup&&b.op&&b.op!=="s/d") a[b.op]=(a[b.op]||0)+1; return a },{}); const box=document.getElementById("opL"); const all=document.createElement("button"); all.textContent="Todos"; all.onclick=()=>{ opSel.clear(); applyOps() }; box.appendChild(all); opBtns.push([null,all]);
@@ -934,7 +955,7 @@ Object.assign(window.I18N,{"Configuración y capas":"Settings and layers","Produ
 window.I18NP=window.I18NP.concat([
 [/^Producción de (.+)$/g,"$1 production"],[/^Noticias de (.+)$/g,"News for $1"],[/^M&A de (.+)$/g,"M&A for $1"],[/\bmáx\. /g,"max. "],
 [/: opera (\d+) y participa en (\d+) blocks\. Producción neta aprox\.: /g,": operates $1 and holds stakes in $2 blocks. Approx. net production: "],[/ of oil y /g," of oil and "],
-[/^socia (\S+)$/g,"partner $1"],[/^operadora (\S+)$/g,"operator $1"],[/^Opacidad de (.+)$/g,"Opacity: $1"],[/^Grosor de (.+)$/g,"Thickness: $1"],[/^Historia mensual en /g,"Monthly history in "],
+[/^socia (\S+)$/g,"partner $1"],[/^operadora (\S+)$/g,"operator $1"],[/^Opacidad de (.+)$/g,"Opacity: $1"],[/^Opacidad y grosor de (.+)$/g,"Opacity and thickness: $1"],[/^Grosor de (.+)$/g,"Thickness: $1"],[/^Historia mensual en /g,"Monthly history in "],
 [/^Pozos que aportan \((\d+)\)$/g,"Contributing wells ($1)"],[/^de (\d+) operaciones$/g,"of $1 transactions"],[/^de (\d+) noticias$/g,"of $1 news items"],[/ en la Cuenca Neuquina \((\d+) en el país\)/g," in the Neuquén Basin ($1 nationwide)"],
 [/^etapas de fractura shale en /g,"shale frac stages in "],[/ \(([\d,.]+) en 2026\)/g," ($1 in 2026)"],[/^Suma well por well: /g,"Well-by-well total: "],[/^Suma pozo por pozo: /g,"Well-by-well total: "],[/ \(coincide con los 5,5 Mt de la industria\) y /g," (matches the industry's 5.5 Mt) and "],
 [/\. Promedio real: unas (\d+) t por etapa\./g,". Actual average: about $1 t per stage."],[/(\d) típicos por locación, máximo (\d+), sobre (\d+) (?:wells|pozos) con trayectoria/g,"$1 typical per pad, max $2, from $3 wells with trajectory"],
