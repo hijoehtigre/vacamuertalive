@@ -590,7 +590,7 @@ let yaw=0,pitch=-0.6; const pos=new THREE.Vector3(); const VM=new THREE.Vector3(
 function look(){ cam.position.copy(pos); cam.rotation.set(pitch,yaw,0,"YXZ") }
 let tween=null; function flyTo(p,ya,pi,t=1.6){ tween={p0:pos.clone(),p1:p,y0:yaw,y1:ya,q0:pitch,q1:pi,t:0,T:t}; tour=null; tourUI() }
 const VIEWS={"Vaca Muerta":[new THREE.Vector3(-62,250,-58),0,-1.5607],"Cuenca y salidas":[new THREE.Vector3(150,760,-40),0,-1.5607],"Todo el país":[new THREE.Vector3(380,3900,300),0,-1.5607],"Volcán Auca Mahuida":[new THREE.Vector3(-70,11,-92),0,-0.2]};
-Object.keys(VIEWS).forEach(k=>{ const bt=document.createElement("button"); bt.textContent=k; bt.onclick=()=>{ if(k==="Volcán Auca Mahuida"){ const rb=document.getElementById("relQ"); if(rb&&rb.getAttribute("aria-pressed")!=="true"){ rb.setAttribute("aria-pressed","true"); try{ localStorage.setItem("vmRel","1") }catch(_){} window.relSet(true) } } flyTo(...VIEWS[k]) }; document.getElementById("rV").appendChild(bt) });
+["Todo el país","Vaca Muerta"].forEach(k=>{ const bt=document.createElement("button"); bt.textContent=k; bt.onclick=()=>{ if(k==="Volcán Auca Mahuida"){ const rb=document.getElementById("relQ"); if(rb&&rb.getAttribute("aria-pressed")!=="true"){ rb.setAttribute("aria-pressed","true"); try{ localStorage.setItem("vmRel","1") }catch(_){} window.relSet(true) } } flyTo(...VIEWS[k]) }; document.getElementById("rV").appendChild(bt) });
 pos.copy(VIEWS["Vaca Muerta"][0]); yaw=VIEWS["Vaca Muerta"][1]; pitch=VIEWS["Vaca Muerta"][2];
 // vuelos guiados
 let tour=null; const TOURS=[["el crudo a Puerto Rosales","Oldelval: Allen","oil"],["el crudo al VMOS","VMOS","oil"],["el crudo a Chile","Otasa","oil"],["el gas a Buenos Aires","Neuba","gas"],["el gas por el Perito Moreno","Perito Moreno (","gas"]];
