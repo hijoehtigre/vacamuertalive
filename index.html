@@ -189,7 +189,7 @@ button.oil,button.gas{border-left:0;position:relative;padding-left:20px}button.o
 #tabs button{font-family:var(--body);font-weight:500;border:0;box-shadow:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:9px}
 #tabs button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
 #caps summary,#sty summary,#unR>span,#opH,#coH{font-family:var(--body);font-weight:600}
-#capL{display:flex;flex-direction:column;gap:0;margin-top:6px;font-size:13.5px;max-height:46vh;overflow:auto}
+#capL{display:flex;flex-direction:column;gap:0;margin-top:6px;font-size:13.5px;overflow:auto;min-height:0;flex:1 1 auto}
 #capL .cg{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:12px 2px 4px;border-top:1px solid var(--line);margin-top:6px}
 #capL .cg:first-child{border-top:0;margin-top:0;padding-top:4px}
 #capL label{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;min-height:36px;padding:0 2px}
@@ -264,7 +264,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 .grab{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);cursor:grab;z-index:2;touch-action:none}
 .grab:hover{background:rgba(255,255,255,.4)}.dragging .grab{cursor:grabbing}
 .dragging{transition:none!important;user-select:none}
-@media (min-width:761px){ #top,#act,#ars,#pym,#rut,#duc,#prod,#pdx,#cmp{resize:both;overflow:auto;min-width:240px;min-height:60px} #right{resize:horizontal;overflow:auto;min-width:260px} }
+@media (min-width:761px){ #top,#act,#ars,#pym,#rut,#duc,#prod,#pdx,#cmp{resize:both;overflow:auto;min-width:240px;min-height:60px} #right{resize:both;overflow:auto;min-width:260px;min-height:120px}#right #caps[open]{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}#right #caps[open]>summary{flex:none} }
 @media (max-width:760px){ .grab{display:none} }
 #pdx{left:50%;transform:translateX(-50%);top:64px;width:min(600px,calc(100% - 28px));max-height:calc(100% - 120px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;gap:8px;z-index:7}
 #pdx[hidden]{display:none}
