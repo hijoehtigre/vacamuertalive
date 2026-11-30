@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaca Muerta en 3D</title>
+<title>Vaca Muerta live</title>
 <style>
 /* Plan: una sola escena nocturna a pantalla completa. Controles arriba a la izquierda, ficha a la derecha, ayuda abajo. Tema único, oscuro. */
 :root{ --bg:#07101a; --panel:rgba(13,24,36,.9); --ink:#e9f0f4; --muted:#9db0bd; --line:#27394a; --oil:#3ddc84; --gas:#ff6b57; --accent:#5cc8ff;
@@ -210,7 +210,7 @@ dl{gap:7px 12px}
 .lab.rich b{font-family:var(--body);font-weight:700}
 .lab .lx{border-radius:50%}
 #top .sub{font-size:12.5px;line-height:1.45}
-#clas{font-size:12px;color:var(--muted)}#clas a{color:#64b5ff;text-decoration:none}#clas a:hover{text-decoration:underline}
+#clas{font-size:11px;line-height:1.35;color:var(--muted);margin-top:10px;opacity:.8}#clas a{color:#64b5ff;text-decoration:none}#clas a:hover{text-decoration:underline}
 @media (max-width:1100px){ #vw{bottom:96px} }
 @media (max-width:760px){ #caps,#info,#top,#act,#ars,#pym,#duc,#prod{background:rgba(22,26,33,.92)} #mode{top:auto;bottom:14px} #vw{bottom:70px} #mode button{padding:8px 11px} }
 @media (max-width:760px){ #caps,#info,#top,#act,#ars,#rut,#duc,#prod{background:rgba(22,26,33,.92)} #mode{top:auto;bottom:14px} #vw{bottom:70px} #mode button{padding:8px 11px} }
@@ -226,11 +226,10 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 #qs{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}#qs .seg{display:inline-flex;padding:2px;gap:1px;border-radius:9px;background:rgba(118,118,128,.22)}#qs button{background:transparent;padding:4px 9px;font-size:12px;border-radius:7px;color:#c9d1db}#qs button[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#0b0f14;font-weight:600}
 .sec{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 6px}
 .sbox{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-#lgR{padding:4px 0 8px;border-bottom:1px solid var(--line)}
 #vw{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 #top.min .sbox{display:none}
 #top{max-height:calc(100vh - 120px);overflow:auto}
-#lgR{display:flex;align-items:center;gap:10px;margin:0 0 8px}#lgR>span{font-weight:600}#lgR .seg{display:inline-flex;padding:2px;gap:1px;border-radius:9px;background:rgba(118,118,128,.22)}#lgR button{background:transparent;padding:5px 11px;font-size:12.5px;border-radius:7px;color:#c9d1db}#lgR button[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#0b0f14;font-weight:600}
+#lgR{display:flex;align-items:center;gap:2px}#lgR .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}#lgR button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 11px;border-radius:9px}#lgR button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #unQ{display:flex;align-items:center;gap:2px}#unQ .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #unQ button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#unQ button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #caps>summary{font-size:13px}
@@ -263,7 +262,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 <div class="ui" id="tgl"><button id="tL" aria-pressed="true" aria-controls="top">Controles</button><button id="tNm" aria-controls="right">Noticias</button><button id="tR" aria-pressed="true" aria-controls="right">Capas y ficha</button></div>
 <div class="ui" id="top">
   <div class="mnb"><button class="mn" id="wT" title="Ensanchar la caja" aria-pressed="false">⤢</button><button class="mn" id="mT" title="Achicar la caja" aria-expanded="true">–</button></div>
-  <div><h1>Vaca Muerta en 3D</h1><div id="qs" hidden></div><div class="sub">Mapa plano de bloques. Al acercarte, cada bloque muestra socios, producción y pozos activos; los pozos en extracción se ven en verde con burbujas y los parados en gris. El modo Subsuelo muestra cada rama horizontal.</div><div id="clas">Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX y prensa citada en cada ficha.</div></div>
+  <div><h1>Vaca Muerta live</h1><div id="qs" hidden></div></div>
   <div class="row" id="rH"><span>Altura</span></div>
   <div class="row" id="rV"><span>Ir a</span></div>
   <div class="row" id="rT"><span>Volar con</span></div>
@@ -997,11 +996,11 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   const anchor=$("rH"); const bB=box(top,anchor); sec("Bloques",bB); ["coH","coW","opH","opL"].forEach(id=>{ const e=$(id); if(e) bB.appendChild(e) });
   const vB=box(top,anchor); sec("Vistas",vB); ["rV","rT"].forEach(id=>{ const e=$(id); if(e) vB.appendChild(e) });
   // derecha: Configuración (idioma, capas, opacidad) y Producción (altura)
-  const sum=caps.querySelector("summary"); const lg=document.createElement("div"); lg.id="lgR"; caps.insertBefore(lg,sum.nextSibling);
-  const pB=document.createElement("div"); pB.className="sbox"; sec("Producción en el mapa",pB); pB.appendChild(anchor); caps.appendChild(pB);
+  
+  const pB=document.createElement("div"); pB.className="sbox"; sec("Producción en el mapa",pB); pB.appendChild(anchor); caps.appendChild(pB); const fu=document.createElement("div"); fu.id="clas"; fu.textContent="Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX y prensa citada en cada ficha."; caps.appendChild(fu);
   const un=$("unR"); if(un) un.style.display="none";
   // abajo: unidades junto a Planta, 3D y Norte
-  const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u);
+  const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u); const lg=document.createElement("div"); lg.id="lgR"; vw.appendChild(lg);
 })();
 
 // tarjetas: mover arrastrando la barrita de arriba, achicar desde la esquina; doble clic en la barrita las vuelve a su lugar
@@ -1026,7 +1025,7 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   const qs=document.getElementById("qs");
   if(qs){
     const LG=document.getElementById("lgR")||qs, UQ=document.getElementById("unQ")||qs;
-    LG.innerHTML='<span>Idioma</span><div class="seg" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="'+(!EN)+'">Español</button><button data-l="en" aria-pressed="'+EN+'">English</button></div>';
+    LG.innerHTML='<span class="vsep" aria-hidden="true"></span><button class="notr" data-l="es" title="Español" aria-pressed="'+(!EN)+'">ES</button><button class="notr" data-l="en" title="English" aria-pressed="'+EN+'">EN</button>';
     UQ.innerHTML='<span class="vsep" aria-hidden="true"></span><button data-q="bbl-m3" title="Petróleo en barriles, gas en m³">bbl · m³</button><button data-q="bbl-cf" title="Petróleo en barriles, gas en pies³">bbl · ft³</button><button data-q="m3-m3" title="Todo en m³">m³</button>';
     const syncQ=()=>{ const k=UN.o+"-"+UN.g; document.querySelectorAll("#unQ [data-q], #qs [data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===k)) }; syncQ();
     const onQ=e=>{ const b=e.target.closest("button"); if(!b) return; e.stopPropagation();
