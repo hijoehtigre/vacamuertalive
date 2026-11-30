@@ -1518,9 +1518,9 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
 })();</script>
 
 <div id="mobNote" hidden><span>Para aprovecharlo al máximo, te recomendamos abrirlo desde una computadora.</span><button id="mobNoteX" aria-label="Cerrar">✕</button></div>
-<script>(function(){ const n=document.getElementById("mobNote"); if(!n||innerWidth>760) return; try{ if(sessionStorage.getItem("vmMobNote")) return; sessionStorage.setItem("vmMobNote","1") }catch(_){}
+<script>(function(){ const n=document.getElementById("mobNote"); if(!n||innerWidth>760) return; 
   const close=()=>{ n.classList.add("out"); setTimeout(()=>{ n.hidden=true },400) };
-  setTimeout(()=>{ n.hidden=false; requestAnimationFrame(()=>n.classList.add("in")); setTimeout(close,7000) },1500);
+  const show=()=>{ n.hidden=false; requestAnimationFrame(()=>n.classList.add("in")); setTimeout(close,5000) }; let k=0; const w=setInterval(()=>{ k++; if((document.body.classList.contains("ready")&&!document.getElementById("boot"))||k>60){ clearInterval(w); setTimeout(show,600) } },250);
   document.getElementById("mobNoteX").onclick=e=>{ e.stopPropagation(); close() };
 })();</script>
 </body>
