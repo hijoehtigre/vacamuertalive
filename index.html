@@ -238,6 +238,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 #lgR{display:flex;align-items:center;gap:2px}#lgR .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}#lgR button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 11px;border-radius:9px}#lgR button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #unQ{display:flex;align-items:center;gap:2px}#unQ .vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #subQ{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#subQ[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
+#relQ{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#relQ[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
 #satQ{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#satQ[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}@media (max-width:760px){ #vw{flex-wrap:wrap;justify-content:center;width:calc(100% - 24px);max-width:calc(100% - 24px);row-gap:2px} #vw>.vsep,#unQ .vsep,#lgR .vsep{display:none} #vw button{padding:7px 9px} }
 #vw>.vsep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #unQ button{white-space:nowrap;background:transparent;color:#c9d1db;font-size:13px;padding:8px 12px;border-radius:9px}#unQ button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff}
@@ -331,6 +332,16 @@ const lands=[];
 function landMesh(rings,color,y){ rings.forEach(r=>{ if(r.length<4) return; const sh=new THREE.Shape(); r.forEach((c,i)=>{ const p=P(c[1],c[0]); i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]) }); const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshLambertMaterial({color,transparent:true,opacity:1})); m.rotation.x=-Math.PI/2; m.position.y=y; m.renderOrder=-10; scene.add(m); lands.push(m);
   const pts=r.map(c=>{const p=P(c[1],c[0]); return new THREE.Vector3(p[0],y+0.05,p[1])}); scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x3a556b}))) }) }
 ["CL","UY","PY","BO","BR"].forEach(k=>landMesh(D.L[k]||[],0x152330,-0.3)); landMesh(D.L.AR,0x24394b,-0.2);
+// Relieve (elevación AWS Terrain Tiles / Mapzen, SRTM y otros; exagerado x3). Se carga solo al prenderlo.
+const REL={on:false,mesh:null,ex:3,base:750,box:{lon:[-71.3,-66.3],lat:[-35.8,-40.6]},nx:520,nz:640};
+async function relLoad(){ if(REL.mesh) return REL.mesh; const img=new Image(); img.src="terrain_h.png"; await img.decode(); const cv2=document.createElement("canvas"); cv2.width=REL.nx; cv2.height=REL.nz; const g=cv2.getContext("2d"); g.drawImage(img,0,0); const px=g.getImageData(0,0,REL.nx,REL.nz).data;
+  const B=REL.box, w=(B.lon[1]-B.lon[0])*KX, h=(B.lat[0]-B.lat[1])*KZ; const geo=new THREE.PlaneGeometry(w,h,REL.nx-1,REL.nz-1); const pa=geo.attributes.position.array;
+  for(let i=0;i<REL.nx*REL.nz;i++){ const e=px[i*4]*256+px[i*4+1]-500; pa[i*3+2]=(e-REL.base)*REL.ex/1000 }
+  geo.attributes.position.needsUpdate=true; geo.computeVertexNormals();
+  const tex=new THREE.TextureLoader().load("terrain_c.jpg"); tex.anisotropy=4;
+  const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex})); m.rotation.x=-Math.PI/2; const c=P((B.lat[0]+B.lat[1])/2,(B.lon[0]+B.lon[1])/2); m.position.set(c[0],0,c[1]);
+  m.renderOrder=-15; m.visible=false; scene.add(m); REL.mesh=m; return m }
+window.relSet=async on=>{ REL.on=on; window.RELON=on; if(on) await relLoad(); if(REL.mesh) REL.mesh.visible=on&&REL.on; lands.forEach(m=>m.visible=!on); if(window.__aucaLab) window.__aucaLab.v.y=on?(2155-REL.base)*REL.ex/1000+0.4:1; applyBlkOp(); try{ applySty("ventF") }catch(e){} };
 // Vista satelital (Sentinel-2 cloudless 2016, EOX, CC BY 4.0). Se carga solo al prenderla.
 const sat=new THREE.Group(); sat.visible=false; scene.add(sat); let satLoaded=false;
 const t2lon=(x,z)=>x/Math.pow(2,z)*360-180, t2lat=(y,z)=>{ const n=Math.PI-2*Math.PI*y/Math.pow(2,z); return 180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n))) };
@@ -415,6 +426,7 @@ D.P.forEach(p=>{ const v=p.pts.map(c=>{const q=P(c[0],c[1]); return new THREE.Ve
 // etiquetas
 const labs=[]; function lab(txt,cls,x,y,z,maxd,ref,pr){ const el=document.createElement("div"); el.className="lab "+cls; el.textContent=txt; document.body.appendChild(el); labs.push({el,v:new THREE.Vector3(x,y,z),maxd,cls,ref,pr:pr||0,w:txt.length*6.6+10}) }
 D.C.forEach(c=>{ const q=P(c[1],c[2]); lab(c[0],"city",q[0],1,q[1],[6000,1500,420][c[3]],null,3-c[3]) });
+{ const q=P(-37.738,-68.94); lab("Volcán Auca Mahuida","city",q[0],1,q[1],1500,null,1); window.__aucaLab=labs[labs.length-1] }
 // GNL y exportación (proyectos: semitransparentes)
 const gnl=new THREE.Group(); scene.add(gnl); const gnlLabs=[];
 (D.X||[]).forEach(x=>{ const q=P(x.lat,x.lon); const proj=!/^Operativo/.test(x.st); const col={ship:0x7fc8f0,plant:0xc9a0ff,base:0xd8d2c4,term:0x3ddc84}[x.k]||0xffffff;
@@ -506,8 +518,8 @@ let showLab=true;
 let yaw=0,pitch=-0.6; const pos=new THREE.Vector3(); const VM=new THREE.Vector3(-62,0,-60);
 function look(){ cam.position.copy(pos); cam.rotation.set(pitch,yaw,0,"YXZ") }
 let tween=null; function flyTo(p,ya,pi,t=1.6){ tween={p0:pos.clone(),p1:p,y0:yaw,y1:ya,q0:pitch,q1:pi,t:0,T:t}; tour=null; tourUI() }
-const VIEWS={"Vaca Muerta":[new THREE.Vector3(-62,250,-58),0,-1.5607],"Cuenca y salidas":[new THREE.Vector3(150,760,-40),0,-1.5607],"Todo el país":[new THREE.Vector3(380,3900,300),0,-1.5607]};
-Object.keys(VIEWS).forEach(k=>{ const bt=document.createElement("button"); bt.textContent=k; bt.onclick=()=>flyTo(...VIEWS[k]); document.getElementById("rV").appendChild(bt) });
+const VIEWS={"Vaca Muerta":[new THREE.Vector3(-62,250,-58),0,-1.5607],"Cuenca y salidas":[new THREE.Vector3(150,760,-40),0,-1.5607],"Todo el país":[new THREE.Vector3(380,3900,300),0,-1.5607],"Volcán Auca Mahuida":[new THREE.Vector3(-70,11,-92),0,-0.2]};
+Object.keys(VIEWS).forEach(k=>{ const bt=document.createElement("button"); bt.textContent=k; bt.onclick=()=>{ if(k==="Volcán Auca Mahuida"){ const rb=document.getElementById("relQ"); if(rb&&rb.getAttribute("aria-pressed")!=="true"){ rb.setAttribute("aria-pressed","true"); window.relSet(true) } } flyTo(...VIEWS[k]) }; document.getElementById("rV").appendChild(bt) });
 pos.copy(VIEWS["Vaca Muerta"][0]); yaw=VIEWS["Vaca Muerta"][1]; pitch=VIEWS["Vaca Muerta"][2];
 // vuelos guiados
 let tour=null; const TOURS=[["el crudo a Puerto Rosales","Oldelval: Allen","oil"],["el crudo al VMOS","VMOS","oil"],["el crudo a Chile","Otasa","oil"],["el gas a Buenos Aires","Neuba","gas"],["el gas por el Perito Moreno","Perito Moreno (","gas"]];
@@ -841,14 +853,14 @@ const LY={fichas:true,act:true,ina:true};
 const STD={blk:{op:100},anon:{op:100},oil:{op:80,w:45},gas:{op:80,w:45},vN:{op:100,w:100},vP:{op:100,w:100},vR:{op:100,w:100},vF:{op:100,w:100},vent:{op:100,w:100},ventF:{op:35},pz:{op:100,w:100},tray:{op:100}};
 const STN={blk:"Bloques",anon:"Áreas sin datos",oil:"Oleoductos",gas:"Gasoductos",vN:"Rutas nacionales",vP:"Rutas provinciales",vR:"Ríos",vF:"Vías férreas",vent:"Ventanas de fluido (borde)",ventF:"Ventanas de fluido (relleno)",pz:"Pozos",tray:"Trayectorias (subsuelo)"};
 let STY=JSON.parse(JSON.stringify(STD)); try{ const sv=JSON.parse(localStorage.getItem("vmSty")||"{}"); Object.keys(sv).forEach(k=>{ if(STY[k]) Object.assign(STY[k],sv[k]) }) }catch(e){}
-function applyBlkOp(){ const sub=!!window.__sub, RA=window.RIGON||{}, AO=!!window.ACTON, any=RA.A||RA.P||RA.R; blocks.forEach(b=>{ const hit=any&&(window.RIGB[b.n]||[]).some(r=>RA[r.st]); const f=(b.anon?STY.anon.op:STY.blk.op)/100*(any&&!hit?0.28:1)*(window.SATON?0.55:1), m=b.mesh.material; m.opacity=(sub?0.22:1)*f; m.depthWrite=!sub&&f>=0.999; const e=b.mesh.children[0]; if(e){ e.material.transparent=true; e.material.opacity=Math.min(0.85,f) } }) }
+function applyBlkOp(){ const sub=!!window.__sub, RA=window.RIGON||{}, AO=!!window.ACTON, any=RA.A||RA.P||RA.R; blocks.forEach(b=>{ const hit=any&&(window.RIGB[b.n]||[]).some(r=>RA[r.st]); const f=(b.anon?STY.anon.op:STY.blk.op)/100*(any&&!hit?0.28:1)*(window.SATON?0.55:1)*(window.RELON?0.5:1), m=b.mesh.material; m.opacity=(sub?0.22:1)*f; m.depthWrite=!sub&&f>=0.999; const e=b.mesh.children[0]; if(e){ e.material.transparent=true; e.material.opacity=Math.min(0.85,f) } }) }
 const pipeGeo={};
 function applySty(k){ const S=STY[k], op=S.op/100, w=(S.w||100)/100;
   if(k==="blk"||k==="anon") applyBlkOp();
   else if(k==="oil"||k==="gas"){ pipes.filter(p=>p.f===k).forEach(p=>{ p.tube.material.opacity=p.op0*op; p.inst.material.opacity=op; if(Math.abs(p.rad-p.rad0*w)>1e-6){ p.rad=p.rad0*w; const g=p.tube.geometry; p.tube.geometry=new THREE.TubeGeometry(p.curve,p.tseg,p.rad,8,false); g.dispose() } }) }
   else if(k!=="vent"&&k!=="ventF"&&k[0]==="v"&&LS[k]){ LS[k].m.uniforms.op.value=LS[k].op0*op; LS[k].m.uniforms.w.value=LS[k].w0*w }
   else if(k==="vent"&&LS.vent){ LS.vent.ms.forEach(m=>{ m.uniforms.op.value=op; m.uniforms.w.value=1.6*w }) }
-  else if(k==="ventF"&&LS.ventF){ LS.ventF.ms.forEach(m=>{ m.opacity=op; m.visible=op>0 }) }
+  else if(k==="ventF"&&LS.ventF){ const o2=op*(window.RELON?0.5:1); LS.ventF.ms.forEach(m=>{ m.opacity=o2; m.visible=o2>0 }) }
   else if(k==="pz"){ actP.material.opacity=op; inaP.material.opacity=0.85*op; bubP.material.opacity=0.7*op; actP.material.size=0.62*w; inaP.material.size=0.42*w; bubP.material.size=0.3*w }
   else if(k==="tray"){ wlines.material.opacity=0.85*op; wlines.material.depthWrite=op>=0.999 } }
 function stySave(){ try{ localStorage.setItem("vmSty",JSON.stringify(STY)) }catch(e){} }
@@ -988,7 +1000,7 @@ window.I18N={
 "Etiqueta":"Label","Expandir la caja":"Expand panel","Extracción (pozos activos)":"Artificial lift (active wells)","Extracción Efectiva":"Producing","Ficha":"Details","Fichas de bloques":"Block cards","Filtrar":"Filter","Filtrar por nombre o servicio":"Filter by name or service","Flechas":"Arrows",
 "Fracturas y equipos de perforación por operadora":"Frac stages and drilling rigs by operator","Fuente: Venturo (datos de la Secretaría de Energía), pozos de Vaca Muerta. No incluye convencional.":"Source: Venturo (Secretaría de Energía data), Vaca Muerta wells. Excludes conventional.",
 "Fuente: visor SIG de la Secretaría de Energía, descargado el 26-nov-2026. Puede estar atrasado respecto de cesiones recientes.":"Source: Secretaría de Energía GIS viewer, downloaded Nov 26, 2026. May lag recent transfers.","Fuentes:":"Sources:",
-"Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX y prensa citada en cada ficha.":"Sources: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, EOX Sentinel-2 and the press cited in each card.",
+"Fuentes: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, Sentinel-2 de EOX, relieve de AWS Terrain Tiles y prensa citada en cada ficha.":"Sources: Secretaría de Energía, IGN, Aleph Energy, Venturo, Centro PyME-ADENEU, EOX Sentinel-2 and the press cited in each card.",
 "GNL y exportación":"LNG and exports","Gas en m³":"Gas in m³","Gas en pies³":"Gas in ft³","Gasoductos":"Gas pipelines","Grosor":"Thickness","Imagen satelital:":"Satellite imagery:","Infraestructura y exportación":"Infrastructure and exports","Inversiones RIGI":"RIGI investments","Ir a":"Go to",
 "La arena de cercanía (Río Negro y Neuquén) cuesta un tercio, pero es tier 3: más gruesa y menos dura. YPF sostiene que el ahorro se pierde en productividad; otros dicen que se compensa con más arena. No hay estadística pública que lo cierre.":"Local sand (Río Negro and Neuquén) costs a third, but it is tier 3: coarser and softer. YPF argues the savings are lost in productivity; others say more sand makes up for it. No public statistics settle it.",
 "La neta usa el % de cada bloque sobre su producción total.":"Net uses each block's % of its total production.","Localidad":"Town",
@@ -1006,7 +1018,7 @@ window.I18N={
 "Salir del vuelo":"Exit flight","Secciones":"Sections","Servicios":"Services","Socios":"Partners","Solo en extracción":"Producing only","Subsuelo y pozos":"Subsurface and wells","Superficie":"Area","Tema":"Topic","Tipo":"Type","Tipo de vista":"View type","Titulares (SE)":"Title holders (SE)",
 "Tocá un bloque en el mapa para ver su ficha.":"Tap a block on the map to see its details.","Todas las localidades":"All towns","Todo el país":"Whole country","Todos":"All","Todos los rubros":"All sectors","Trayectorias (subsuelo)":"Trajectories (subsurface)","Unidades":"Units",
 "Vaca Muerta en 3D":"Vaca Muerta in 3D","Ventana":"Window","Ventanas de fluido (borde)":"Fluid windows (outline)","Ventanas de fluido (relleno)":"Fluid windows (fill)","Ventanas de fluido (solo Neuquén)":"Fluid windows (Neuquén only)",
-"Ver producción histórica":"See production history","Ver solo este pozo":"Show only this well","Ver todas de Vaca Muerta":"See all Vaca Muerta","Versión clásica":"Classic version","Viajá como la arena":"Travel like the sand","Vista satelital":"Satellite view","Satélite":"Satellite","Volar con":"Fly with","Volver a poner el norte arriba":"Reset north up","Volver al ancho normal":"Back to normal width","Vías férreas":"Railways",
+"Ver producción histórica":"See production history","Ver solo este pozo":"Show only this well","Ver todas de Vaca Muerta":"See all Vaca Muerta","Versión clásica":"Classic version","Viajá como la arena":"Travel like the sand","Vista satelital":"Satellite view","Satélite":"Satellite","Relieve":"Terrain","Volcán Auca Mahuida":"Auca Mahuida volcano","Volar con":"Fly with","Volver a poner el norte arriba":"Reset north up","Volver al ancho normal":"Back to normal width","Vías férreas":"Railways",
 "acercar y alejar":"zoom in and out","caudal del último mes":"last month's rate","certificaron o renovaron en 2026":"certified or renewed in 2026","de EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados, 2016), CC BY 4.0":"by EOX IT Services GmbH (contains modified Copernicus Sentinel data, 2016), CC BY 4.0",
 "de stock por set de fractura; más de 4.000 camiones en la ruta":"of stock per frac spread; over 4,000 trucks on the road","el crudo a Chile":"crude to Chile","el crudo a Puerto Rosales":"crude to Puerto Rosales","el crudo al VMOS":"crude to VMOS","el gas a Buenos Aires":"gas to Buenos Aires","el gas por el Perito Moreno":"gas via Perito Moreno",
 "en obra o proyectado":"under construction or planned","ficha del bloque, pozo o ducto":"block, well or pipeline details","la arena de cercanía":"local sand","la arena desde Entre Ríos":"sand from Entre Ríos","menos de 80%":"below 80%","mover":"pan","mover el mapa":"pan the map",
@@ -1079,6 +1091,7 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   const u=document.createElement("div"); u.id="unQ"; vw.appendChild(u); const lg=document.createElement("div"); lg.id="lgR"; vw.appendChild(lg);
   { const row=[...document.querySelectorAll("#capL label")].find(l=>l.textContent.includes("Vista satelital")); if(row){ const ck=row.querySelector("input[type=checkbox]"); row.style.display="none"; const sp=document.createElement("span"); sp.className="vsep"; sp.setAttribute("aria-hidden","true"); const sb=document.createElement("button"); sb.id="satQ"; sb.textContent="Satélite"; sb.title="Vista satelital"; const sy=()=>sb.setAttribute("aria-pressed",ck.checked); sy(); sb.onclick=e=>{ e.stopPropagation(); ck.click(); sy() }; ck.addEventListener("change",sy); vw.insertBefore(sb,u); vw.insertBefore(sp,sb) } }
   { const ob=document.querySelector('#rH button[data-k="sub"]'); if(ob){ ob.style.display="none"; const qb=document.createElement("button"); qb.id="subQ"; qb.textContent="Subsuelo y pozos"; qb.title="Ver las ramas horizontales de los pozos bajo tierra"; qb.setAttribute("aria-pressed",window.__sub?"true":"false"); qb.onclick=e=>{ e.stopPropagation(); setH(window.__sub?(window.__lastH||"flat"):"sub") }; const sat=document.getElementById("satQ"); vw.insertBefore(qb,sat||u) } }
+  { const rb=document.createElement("button"); rb.id="relQ"; rb.textContent="Relieve"; rb.title="Topografía real del terreno, exagerada 3 veces"; rb.setAttribute("aria-pressed","false"); rb.onclick=async e=>{ e.stopPropagation(); const on=rb.getAttribute("aria-pressed")!=="true"; rb.setAttribute("aria-pressed",on); if(on&&document.getElementById("bPl").getAttribute("aria-pressed")==="true") document.getElementById("b3d").click(); await window.relSet(on) }; const sat=document.getElementById("satQ"); vw.insertBefore(rb,sat?sat.nextSibling:u) }
 })();
 
 // tarjetas: mover arrastrando la barrita de arriba, achicar desde la esquina; doble clic en la barrita las vuelve a su lugar
