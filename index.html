@@ -1675,5 +1675,5 @@ window.I18NP=(window.I18NP||[]).concat([[/^Sumá hasta (\d+) más: buscá o arra
 <script>(function(){ const b=document.getElementById("bNw"); if(!b) return; const tN=()=>document.getElementById("tN");
   const sync=()=>{ const t=tN(), inf=document.getElementById("info"); b.setAttribute("aria-pressed", !!(t&&t.getAttribute("aria-pressed")==="true"&&inf&&inf.childNodes.length)) };
   b.addEventListener("click",e=>{ e.stopPropagation(); const t=tN(); if(!t) return; if(b.getAttribute("aria-pressed")==="true"){ const x=document.querySelector("#info .ixC"); if(x) x.click(); } else { t.click(); if(window.openPanel) openPanel("R"); const r=document.getElementById("right"); if(r) r.scrollTop=0 } setTimeout(sync,60) });
-  setInterval(sync,700) })()</script></body>
+  setInterval(sync,700) })()</script><script data-goatcounter="https://maxbugari.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
