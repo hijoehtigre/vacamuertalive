@@ -419,7 +419,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796140802";
+window.BV="1796141778";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -549,7 +549,7 @@ let hmode="flat";
 function setH(k){ hmode=k; if(window.wellHL&&k!=="sub"){ window.wellHL(-1) } { const pp=document.getElementById("padP"); if(pp) pp.hidden=true } try{ localStorage.setItem("vmH",k) }catch(e){} const sub=k==="sub"; heads.visible=sub; wlines.visible=sub; sea.position.y=sub?-9:-0.4; lands.forEach(m=>{ m.material.opacity=sub?0.3:1; m.material.depthWrite=!sub }); window.__sub=sub; applyBlkOp(); blocks.forEach(b=>b.th=HM[k].f(b)+(b.zo||0)); document.querySelectorAll("#rH button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); if(!sub) window.__lastH=k; const sq=document.getElementById("subQ"); if(sq) sq.setAttribute("aria-pressed",sub) }
 Object.entries(HM).forEach(([k,v])=>{ const bt=document.createElement("button"); bt.textContent=v.t; bt.dataset.k=k; bt.onclick=()=>setH(k); document.getElementById("rH").appendChild(bt) });
 // unidades elegibles
-var UN={o:"bbl",g:"m3"}; try{ const u=JSON.parse(localStorage.getItem("vmUnits")||"{}"); if(u.o) UN.o=u.o; if(u.g) UN.g=u.g }catch(e){}
+var UN={o:"m3",g:"m3"}; try{ const u=JSON.parse(localStorage.getItem("vmUnits")||"{}"); if(u.o) UN.o=u.o; if(u.g) UN.g=u.g }catch(e){}
 function uo(v,kind){ if(v==null) return [null,""]; const m=UN.o==="m3"; const k=(kind==="kd"||kind==="k"||kind==null)?1000:1; const val=(m?v/6.2898:v)*k; const L=(kind==="k")?(m?"m³":"barriles"):(m?"m³/d":"bbl/d"); return [val,L] }
 function ug(v,kind){ if(v==null) return [null,""]; const c=UN.g==="cf"; const k=kind==="kd"?1e3:1e6; const val=(c?v*35.3147:v)*k; const L=kind==="M"?(c?"pies³":"ft³"):(c?"pies³/d":"ft³/d"); return [val,L] }
 function dg(v){ return v==null?0:Math.abs(v)<10&&v%1?1:0 }
@@ -660,7 +660,7 @@ function look(){ cam.position.copy(pos); cam.rotation.set(pitch,yaw,0,"YXZ") }
 let tween=null; function flyTo(p,ya,pi,t=1.6){ tween={p0:pos.clone(),p1:p,y0:yaw,y1:ya,q0:pitch,q1:pi,t:0,T:t}; tour=null; tourUI() }
 const VIEWS={"Vaca Muerta":[new THREE.Vector3(-57,230,-66),0,-1.5607],"Cuenca y salidas":[new THREE.Vector3(150,760,-40),0,-1.5607],"Todo el país":[new THREE.Vector3(380,3900,300),0,-1.5607],"Volcán Auca Mahuida":[new THREE.Vector3(-70,11,-92),0,-0.2]};
 ["Todo el país","Vaca Muerta"].forEach(k=>{ const bt=document.createElement("button"); bt.textContent=k; bt.onclick=()=>{ if(k==="Volcán Auca Mahuida"){ const rb=document.getElementById("relQ"); if(rb&&rb.getAttribute("aria-pressed")!=="true"){ rb.setAttribute("aria-pressed","true"); try{ localStorage.setItem("vmRel","1") }catch(_){} window.relSet(true) } } flyTo(...VIEWS[k]) }; document.getElementById("rV").appendChild(bt) });
-pos.copy(VIEWS["Vaca Muerta"][0]); if(innerWidth<760){ pos.y*=1.9; pos.x+=6 } yaw=VIEWS["Vaca Muerta"][1]; pitch=VIEWS["Vaca Muerta"][2];
+pos.copy(VIEWS["Vaca Muerta"][0]); if(innerWidth<760){ pos.y*=1.9; pos.x+=6 } else pos.set(-59,410,-63); yaw=VIEWS["Vaca Muerta"][1]; pitch=VIEWS["Vaca Muerta"][2];
 // vuelos guiados
 let tour=null; const TOURS=[["el crudo a Puerto Rosales","Oldelval: Allen","oil"],["el crudo al VMOS","VMOS","oil"],["el crudo a Chile","Otasa","oil"],["el gas a Buenos Aires","Neuba","gas"],["el gas por el Perito Moreno","Perito Moreno (","gas"]];
 TOURS.forEach(([t,i,f])=>{ const bt=document.createElement("button"); bt.textContent=t; bt.className=f; bt.onclick=()=>{ const p=pipes.find(q=>q.n.startsWith(i)); tour={p,t:0,T:Math.max(16,p.len/38)}; tween=null; showPipe(p); tourUI() }; document.getElementById("rT").appendChild(bt) });
@@ -1415,7 +1415,7 @@ function barLayout(){ const on=BARV.filter(v=>barOn[v[0]]).map(v=>v[0]); const n
 window.barSet=(k,on)=>{ barOn[k]=on; if(on){ const pl=document.getElementById("bPl"); if(pl&&pl.getAttribute("aria-pressed")==="true") document.getElementById("b3d").click() } try{ localStorage.setItem("vmBars",JSON.stringify(barOn)) }catch(_){} barLayout() };
 window.BARV=BARV; window.barTop=k=>{ const V=BARV.find(x=>x[0]===k); let best=null; BARB.forEach(b=>{ const v=V[3](b); if(v>0&&(!best||v>best[1])) best=[b,v] }); return best?[best[0].n,V[4](best[1])]:null };
 setTimeout(barLayout,0);
-{ let h0="flat"; try{ h0=localStorage.getItem("vmH")||"flat" }catch(_){} if(h0!=="sub") h0="flat"; if(h0==="sub") window.__lastH="flat"; setH(h0) } blocks.forEach(b=>{ b.h=b.th; b.mesh.scale.z=b.h }); home();
+{ let h0="sub"; try{ h0=localStorage.getItem("vmH")||"sub" }catch(_){} if(h0!=="sub") h0="flat"; if(h0==="sub") window.__lastH="flat"; setH(h0) } blocks.forEach(b=>{ b.h=b.th; b.mesh.scale.z=b.h }); home();
 // cámara: cada uno vuelve a donde la dejó
 try{ const c=JSON.parse(localStorage.getItem("vmCam")||"null"); if(c&&c.p&&c.p.length===3&&c.p.every(isFinite)){ pos.set(c.p[0],c.p[1],c.p[2]); yaw=c.y; pitch=c.q } }catch(_){}
 window.__introFly=()=>{ try{ const p0=pos.clone(), y0=yaw, q0=pitch; pos.y=Math.min(6500,pos.y*1.9); pos.x+=(Math.random()-.5)*20; look(); flyTo(p0,y0,q0,1.7) }catch(_){} };
@@ -1610,7 +1610,7 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
   const heads=[...L.querySelectorAll(":scope > .cg")]; const members=h=>{ const r=[]; let n=h.nextElementSibling; while(n&&!n.classList.contains("cg")){ r.push(n); n=n.nextElementSibling } return r };
   const cnt=h=>{ const k=members(h).filter(x=>x.tagName==="LABEL"&&x.querySelector("input:not([type=range])")&&x.querySelector("input:not([type=range])").checked&&getComputedStyle(x).display!=="none"||x.hasAttribute("data-cgh")&&x.tagName==="LABEL"&&x.querySelector("input:not([type=range])")&&x.querySelector("input:not([type=range])").checked).length; let sp=h.querySelector(".n"); if(!sp){ sp=document.createElement("span"); sp.className="n"; h.appendChild(sp) } sp.textContent=h.classList.contains("fold")&&k?k+" prendida"+(k>1?"s":""):"" };
   const apply=(h,f)=>{ h.classList.toggle("fold",f); h.setAttribute("aria-expanded",!f); members(h).forEach(m=>{ if(f) m.setAttribute("data-cgh",""); else m.removeAttribute("data-cgh") }); cnt(h) };
-  heads.forEach((h,i)=>{ const k=h.textContent.trim(); h.setAttribute("role","button"); h.tabIndex=0; const f=k in S?S[k]:i>1; apply(h,f);
+  heads.forEach((h,i)=>{ const k=h.textContent.trim(); h.setAttribute("role","button"); h.tabIndex=0; const f=k in S?S[k]:false; apply(h,f);
     const tg=()=>{ const nf=!h.classList.contains("fold"); apply(h,nf); S[k]=nf; try{ localStorage.setItem("vmCg",JSON.stringify(S)) }catch(_){} };
     h.addEventListener("click",tg); h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tg() } }) });
   L.addEventListener("change",()=>heads.forEach(cnt)) })();
