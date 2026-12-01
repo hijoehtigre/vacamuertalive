@@ -767,7 +767,7 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
   const c=v=>{ v=v==null?"":String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v };
   window.prodCSV=(list,name)=>{ const out=["bloque,operadora,mes,petroleo_m3_d,petroleo_bbl_d,gas_miles_m3_d,pozos_con_dato"]; list.forEach(b=>{ const h=hBlock(b); if(!h) return; for(let j=0;j<h.oil.length;j++){ if(!h.oil[j]&&!h.gas[j]) continue; const t=h.s+j, m=HI.m0? (()=>{ const y0=+HI.m0.slice(0,4), m0=+HI.m0.slice(5,7)-1, k=y0*12+m0+t; return Math.floor(k/12)+"-"+String(k%12+1).padStart(2,"0") })():t; out.push([b.n,b.op||"",m,h.oil[j].toFixed(1),(h.oil[j]*6.2898).toFixed(0),h.gas[j].toFixed(1),h.n].map(c).join(",")) } }); csvDL(name,out.join("\n")) };
   let wiOn=false; const shareOf=b=>{ let p=0; opSel.forEach(o=>{ const v=window.cmpShare?window.cmpShare(b,o):null; if(v) p+=v }); return p };
-  window.pdxRedraw=()=>{ if(!el.hidden&&el.dataset.f) draw() };
+  window.pdxRedraw=()=>{ if(!el.hidden&&el.dataset.f){ if(cur||curE) chart(); else draw() } };
   function draw(){ document.getElementById("pxS").textContent=(cur||curE)?"":(innerWidth<760?"Buscá una empresa o un área, o tocala en el mapa.":"Arrastrá una empresa, un bloque o un pozo acá, buscalo o tocalo en el mapa."); const T=document.getElementById("pxT"); if(T) T.innerHTML=(cur||curE)?"":"<div class=\"pxEmpty\"><b>⇣</b><span>"+(innerWidth<760?"Escribí arriba el nombre de una empresa o un área":"Soltá acá una empresa, un bloque o un pozo")+"</span></div>" }
   const ym=t=>{ const y0=+HI.m0.slice(0,4), m0=+HI.m0.slice(5,7)-1, k=y0*12+m0+t; return Math.floor(k/12)+"-"+String(k%12+1).padStart(2,"0") };
   const bWells=b=>{ const k=nrm(b.n), o=[]; wells.forEach((w,i)=>{ if(wb[i]&&nrm(wb[i].n)===k) o.push(i) }); return o };
@@ -884,6 +884,7 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
   const nmIt=it=>it.k==="b"?it.b.n:it.k==="w"?wells[it.w][0]:it.o;
   function key(it){ return it.k+":"+nmIt(it) }
   function add(it){ if(IT.length>=MAX||IT.some(x=>key(x)===key(it))) return; it.c=COL.find(c=>!IT.some(x=>x.c===c)); IT.push(it); hashSave(); draw() }
+  window.cmpRedraw=()=>{ try{ if(IT.length) draw() }catch(_){} };
   window.cmpAdd=(k,v)=>{ if(k==="w"){ const i=typeof v==="number"?v:wells.findIndex(w=>w[0]===v); if(i>=0) add({k:"w",w:i}); return } if(k==="b"){ const b=typeof v==="object"?v:BLK.find(x=>nrm(x.n)===nrm(v)); if(b) add({k:"b",b}) } else if(OPS.includes(v)) add({k:"e",o:v}) };
   function hashSave(){ try{ const h=IT.map(key).join("|"); history.replaceState(null,"",h?"#cmp="+encodeURIComponent(h):location.pathname+location.search) }catch(_){} }
   function draw(){ const tray=document.getElementById("cmT"), body=document.getElementById("cmB");
@@ -1022,8 +1023,7 @@ const RTE={crit:["Crítica","#ff453a",0xff453a],obra:["En obra","#ffd60a",0xffd6
 (function(){ const paint=()=>document.querySelectorAll("#unR .seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",UN[sg.dataset.u]===b.dataset.v)));
   document.getElementById("unR").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; e.stopPropagation(); const k=b.parentNode.dataset.u; if(UN[k]===b.dataset.v) return; UN[k]=b.dataset.v; try{ localStorage.setItem("vmUnits",JSON.stringify(UN)) }catch(e){} paint();
     labs.forEach(l=>{ if(l.mk){ l.rich=l.mk(); l.isRich=undefined } });
-    if(window.ducRender) window.ducRender();
-    if(curTab==="f"){ const b2=blkSel(); if(b2) showBlock(b2); else if(window.__lastWell!=null) showWell(wells[window.__lastWell]); else home() }
+    if(window.ducRender) window.ducRender(); try{ if(window.pdxRedraw) window.pdxRedraw(); if(window.cmpRedraw) window.cmpRedraw() }catch(_){} if(curTab==="f"){ const b2=blkSel(); if(b2) showBlock(b2); else if(window.__lastWell!=null) showWell(wells[window.__lastWell]); else home() }
     if(PR.open){ drawProd(); listProd() } });
   paint() })();
 // ---- panel de producción
