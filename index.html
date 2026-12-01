@@ -359,7 +359,7 @@ body.ready #boot{transition:opacity .8s ease}
 .kp .dm{opacity:.55;margin-left:6px;font-size:.92em}
 .kp.unk{display:flex;gap:6px;margin-top:3px}.unPill.mini{padding:1px;align-items:center}.unPill.mini > i{margin:0 3px 0 6px}.unPill.mini button{font-size:10px;padding:1px 7px}
 @media (max-width:760px){.lab.rich{max-width:calc(100vw - 12px)}.lab.rich{width:max-content}.lab.rich .kp .dm{margin-left:4px;font-size:.85em}}
-#actMini{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:6;display:flex;align-items:stretch;gap:2px;padding:4px;border-radius:14px;background:var(--panel);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#actMini{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;display:flex;align-items:stretch;gap:2px;padding:4px;border-radius:14px;background:var(--panel);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #actMini[hidden]{display:none}
 #actMini .amB{display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:7px 12px;border-radius:10px;font-size:12.5px;color:var(--ink);white-space:nowrap}
 #actMini .amB:hover{background:rgba(255,255,255,.06)}
@@ -410,7 +410,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796132648";
+window.BV="1796132840";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
