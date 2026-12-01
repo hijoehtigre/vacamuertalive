@@ -31,9 +31,9 @@
    "u": "https://www.infobae.com/economia/2026/11/30/argentina-lng-se-firmo-el-historico-acuerdo-que-permitira-concretar-la-mayor-inversion-privada-de-la-historia-del-pais/",
    "r": "YPF, Eni y XRG (el brazo inversor de ADNOC) firmaron en el Palacio Libertad la decisión final de inversión del proyecto de GNL de 12 Mt/año, la mayor inversión privada de la historia del país. YPF queda con el 36% del consorcio y Eni y XRG con el 32% cada una. Incluye un gasoducto de unos 500 km hasta la costa de Río Negro y licuefacción flotante.",
    "b": [
-    "Meseta Buena Esperanza",
     "Aguada Villanueva",
-    "Las Tacanas"
+    "Las Tacanas",
+    "Meseta Buena Esperanza"
    ],
    "k": "GNL",
    "e": [
@@ -61,8 +61,8 @@
    "u": "https://eolomedia.com.ar/pluspetrol-fusiona-dos-de-sus-sociedades-absorbera-a-pluspetrol-neuquen-basin-y-pluspetrol-cuenca-neuquina",
    "r": "Pluspetrol absorberá a Pluspetrol Neuquén Basin (continuadora de ExxonMobil Exploration Argentina) y a Pluspetrol Cuenca Neuquina. El 12 de noviembre esta última firmó con Tecpetrol la venta del 40% de Los Toldos I Sur, donde Tecpetrol pasa a operar. En octubre presentó al RIGI Bajo del Choique-La Invernada por USD 12.240 millones y 620 pozos.",
    "b": [
-    "Los Toldos I Sur",
-    "Bajo del Choique-La Invernada"
+    "Bajo del Choique-La Invernada",
+    "Los Toldos I Sur"
    ],
    "k": "M&A",
    "e": [
@@ -133,9 +133,9 @@
    "u": "https://www.infobae.com/america/agencias/2026/11/28/multimillonario-proyecto-en-argentina-transformara-el-gas-de-vaca-muerta-para-exportarlo/",
    "r": "El plan sobre los cinco bloques de UPCO prevé 1.416 pozos. De los USD 29.000 millones a invertir hasta 2031, USD 24.000 millones van a infraestructura y USD 5.000 millones a perforación y extracción. Las dos unidades flotantes arrancarían en junio de 2030 y junio de 2031, y el proyecto sumaría cerca de 50% a la producción actual de gas del país.",
    "b": [
-    "Meseta Buena Esperanza",
     "Aguada Villanueva",
-    "Las Tacanas"
+    "Las Tacanas",
+    "Meseta Buena Esperanza"
    ],
    "k": "GNL",
    "e": [
@@ -267,8 +267,8 @@
    "b": [
     "Bajo del Toro",
     "Bajo del Toro Norte",
-    "Narambuena",
     "La Escalonada",
+    "Narambuena",
     "Rincón la Ceniza"
    ],
    "k": "Mercado",
@@ -340,9 +340,9 @@
    "u": "https://www.ambito.com/energia/el-gobierno-aprobo-el-ingreso-al-rigi-argentina-lng-la-inversion-mas-grande-del-regimen-us50750-millones-n6349475",
    "r": "Economía publicó la adhesión del proyecto de GNL de YPF, Eni y XRG, la inversión más grande del régimen. Incluye producción de gas rico en Vaca Muerta, un gasoducto y un poliducto de 524 km cada uno y plantas en Neuquén y Río Negro. Caputo lo había anunciado el 20 de noviembre.",
    "b": [
-    "Meseta Buena Esperanza",
     "Aguada Villanueva",
-    "Las Tacanas"
+    "Las Tacanas",
+    "Meseta Buena Esperanza"
    ],
    "k": "GNL",
    "e": [
@@ -508,11 +508,11 @@
    "b": [
     "Fortín de Piedra",
     "Los Bastos",
-    "Puesto Parada",
-    "Punta Senillosa",
-    "Los Toldos I Sur",
     "Los Toldos I Norte",
-    "Los Toldos II Este"
+    "Los Toldos I Sur",
+    "Los Toldos II Este",
+    "Puesto Parada",
+    "Punta Senillosa"
    ],
    "k": "Mercado",
    "e": [
@@ -527,8 +527,8 @@
    "u": "https://www.shale24.com/oil-gas/las-compras-empresas-crecieron-5-septiembre-energia-frente-operaciones-n2134",
    "r": "Entre enero y septiembre hubo 78 operaciones en Argentina, 5% más que un año antes, y energía y recursos naturales encabezó con 25. Entre las de petróleo y gas figuran la compra de Raízen Argentina por Mercuria (unos USD 1.420 millones) y la de los activos de Equinor por Vista (unos USD 1.100 millones).",
    "b": [
-    "Bandurria Sur",
-    "Bajo del Toro"
+    "Bajo del Toro",
+    "Bandurria Sur"
    ],
    "k": "M&A",
    "e": [
@@ -571,8 +571,8 @@
    "u": "https://www.shale24.com/oil-gas/sierra-chata-crecio-23-interanual-octubre-mantuvo-gas-pampa-encima-2025-n2102",
    "r": "Pampa operó 9,82 MMm³/d en octubre, 7,5% más que un año antes. Sierra Chata aportó 5,75 MMm³/d (59% del total) y El Mangrullo 3,67 MMm³/d, donde la empresa retomó la perforación.",
    "b": [
-    "Sierra Chata",
-    "El Mangrullo"
+    "El Mangrullo",
+    "Sierra Chata"
    ],
    "k": "Producción",
    "e": [
@@ -679,8 +679,8 @@
    "u": "https://www.mejorenergia.com.ar/noticias/2026/11/13/7451-neuquen-autorizo-la-cesion-de-cinco-bloques-para-el-plan-argentina-lng",
    "r": "Con los decretos 1861 a 1863/2026, YPF cede el 100% de Las Tacanas I y II, Aguada Villanueva Norte y Meseta Buena Esperanza I y II a UPCO ARLNG I, donde entran Eni y XRG. Se mantienen compromisos por USD 525 millones y 38 pozos horizontales.",
    "b": [
-    "Las Tacanas",
-    "Aguada Villanueva",
+    "Aguada Villanueva Norte",
+    "Las Tacanas I",
     "Meseta Buena Esperanza"
    ],
    "k": "M&A",
@@ -723,8 +723,8 @@
    "u": "https://www.bloomberglinea.com/latinoamerica/argentina/vaca-muerta-record-con-ypf-como-lider-supero-en-diez-meses-las-fracturas-de-todo-2025/",
    "r": "24.028 etapas entre enero y octubre contra 23.894 en todo 2025. Pluspetrol creció 33,6% y Rincón de Aranda 34,8%; YPF todavía no alcanza su total de 2025.",
    "b": [
-    "Rincón de Aranda",
-    "Bajada del Palo Oeste"
+    "Bajada del Palo Oeste",
+    "Rincón de Aranda"
    ],
    "k": "Producción",
    "e": [
@@ -846,8 +846,8 @@
    "u": "https://eleconomista.com.ar/energia/vista-invirtio-us-2300-millones-ya-exporta-73-petroleo-vende-n99311",
    "r": "Producción 33% arriba interanual, con el primer trimestre completo de los activos comprados a Equinor. EBITDA ajustado de USD 841 millones y 73% del crudo exportado.",
    "b": [
-    "Bandurria Sur",
-    "Bajo del Toro"
+    "Bajo del Toro",
+    "Bandurria Sur"
    ],
    "k": "Resultados",
    "e": [
@@ -893,8 +893,8 @@
    "b": [
     "Bajo del Choique-La Invernada",
     "La Calera",
-    "Los Toldos II Oeste",
     "Loma Jarillosa Este",
+    "Los Toldos II Oeste",
     "Puesto Silva Oeste"
    ],
    "k": "M&A",
@@ -912,14 +912,14 @@
    "u": "https://eleconomista.com.ar/energia/lluvia-dolares-vaca-muerta-neuquen-adjudico-ocho-bloques-usd-410-millones-suma-cash-fresco-arcas-provinciales-n99085",
    "r": "Se adjudicaron 8 de las 15 áreas ofrecidas, con 20 ofertas de 10 empresas, entre capex exploratorio y bonos. La Ronda 2, enfocada en gas, se lanzaría antes de fin de año.",
    "b": [
-    "La Tropilla I",
-    "Águila Mora Noreste",
-    "Santo Domingo II",
+    "Chasquivil Sur",
     "Corralera Noreste",
     "Corralera Noroeste",
     "Corralera Sur",
+    "La Tropilla I",
     "Pampa de las Yeguas II NE",
-    "Chasquivil Sur"
+    "Santo Domingo II",
+    "Águila Mora Noreste"
    ],
    "k": "Ronda",
    "e": [
@@ -1047,9 +1047,10 @@
    "u": "https://diarioneuquino.com.ar/neuquen-licitara-cuatro-areas-que-devolvera-ypf-y-las-sumara-a-la-nueva-ronda-de-vaca-muerta/",
    "r": "Salinas del Huitrín, Loma del Molle, Cerro las Minas y Cerro Arena vuelven a la provincia y se ofrecerán en la segunda ronda de GyP.",
    "b": [
-    "Loma del Molle",
+    "Cerro Arena",
     "Cerro las Minas",
-    "Cerro Arena"
+    "Loma del Molle",
+    "Salinas del Huitrin"
    ],
    "k": "Ronda",
    "e": [
@@ -1076,11 +1077,11 @@
    "u": "https://www.industrialinfo.com/news/article/continental-eyes-venture-to-drill-in-argentinas-vaca-muerta--361767",
    "r": "Las empresas desarrollarán juntas los bloques de Phoenix, que producen más de 24 mil boe/d con solo 15% del área desarrollada.",
    "b": [
-    "Mata Mora Norte",
-    "Mata Mora Sur",
     "Confluencia Norte",
     "Confluencia Sur",
-    "Los Toldos II Oeste"
+    "Los Toldos II Oeste",
+    "Mata Mora Norte",
+    "Mata Mora Sur"
    ],
    "k": "M&A",
    "e": [
@@ -1137,8 +1138,8 @@
    "u": "https://www.forbesargentina.com/negocios/pampa-energia-triplico-su-produccion-petroleo-disparo-sus-ventas-casi-us-750-millones-n94865/amp",
    "r": "En el segundo trimestre de 2026 creció 95% interanual con cuatro pozos shale nuevos. Pampa además triplicó su petróleo por Rincón de Aranda.",
    "b": [
-    "Sierra Chata",
-    "Rincón de Aranda"
+    "Rincón de Aranda",
+    "Sierra Chata"
    ],
    "k": "Resultados",
    "e": [
@@ -1169,10 +1170,10 @@
    "u": "https://eleconomista.com.ar/energia/mercuria-levanta-pie-despues-shell-va-mas-petroleo-vaca-muerta-n97175",
    "r": "Produce entre 25 y 26 mil bbl/d y apunta a más de 60 mil en dos años. Licita una segunda planta en Confluencia.",
    "b": [
-    "Mata Mora Norte",
-    "Mata Mora Sur",
     "Confluencia Norte",
-    "Confluencia Sur"
+    "Confluencia Sur",
+    "Mata Mora Norte",
+    "Mata Mora Sur"
    ],
    "k": "RIGI",
    "e": [
@@ -1203,9 +1204,9 @@
    "u": "https://criteria.com.ar/wp-content/uploads/2026/07/VIST2T26_006_20260722.pdf",
    "r": "Conectó 27 pozos netos en el trimestre, con foco en Bajada del Palo Oeste, Bajada del Palo Este y Aguada Federal. Producción 32% arriba interanual.",
    "b": [
-    "Bajada del Palo Oeste",
+    "Aguada Federal",
     "Bajada del Palo Este",
-    "Aguada Federal"
+    "Bajada del Palo Oeste"
    ],
    "k": "Resultados",
    "e": [
@@ -1247,8 +1248,8 @@
    "u": "https://www.lanacion.com.ar/economia/vista-consolido-sus-operaciones-en-vaca-muerta-y-aumento-su-produccion-nid17072026/",
    "r": "Primer trimestre con Bandurria Sur y Bajo del Toro consolidados desde mayo.",
    "b": [
-    "Bandurria Sur",
-    "Bajo del Toro"
+    "Bajo del Toro",
+    "Bandurria Sur"
    ],
    "k": "Resultados",
    "e": [
@@ -1291,9 +1292,9 @@
    "u": "https://www.iprofesional.com/negocios/456966-vista-y-trafigura-crean-nueva-sociedad-para-acelerar-inversiones-en-vaca-muerta",
    "r": "La nueva sociedad canaliza el capital de los pilotos de Charco del Palenque, Jarilla Quemada y Entre Lomas.",
    "b": [
+    "Charco del Palenque",
     "Entre Lomas",
-    "Jarilla Quemada",
-    "Charco del Palenque"
+    "Jarilla Quemada"
    ],
    "k": "M&A",
    "e": [
@@ -1324,10 +1325,9 @@
    "r": "Aguada Villanueva Norte, Meseta Buena Esperanza I y II y Las Tacanas I y II, con pilotos de 2 a 12 pozos horizontales por área.",
    "b": [
     "Aguada Villanueva Norte",
+    "Las Tacanas I",
     "Meseta Buena Esperanza",
-    "Meseta Buena Esperanza II",
-    "Las Tacanas",
-    "Las Tacanas I"
+    "Meseta Buena Esperanza II"
    ],
    "k": "Regulación",
    "e": [
@@ -1341,9 +1341,9 @@
    "u": "https://www.forbesargentina.com/negocios/pae-continental-resources-firmaron-acuerdo-definitivo-desarrollar-cuatro-areas-vaca-muerta-n90867",
    "r": "Continental se queda con 20% de la participación de PAE, que sigue como operador.",
    "b": [
-    "Coirón Amargo Sur Este",
-    "Bandurria Centro",
     "Aguada Cánepa",
+    "Bandurria Centro",
+    "Coirón Amargo Sur Este",
     "Loma Guadalosa"
    ],
    "k": "M&A",
@@ -1359,11 +1359,11 @@
    "u": "https://www.iprofesional.com/energia/454653-un-nuevo-jugador-local-llega-al-no-convencional-de-vaca-muerta",
    "r": "Decreto 509/26: Tango opera Entre Lomas, Jarilla Quemada, Jagüel de los Machos, 25 de Mayo-Medanito SE y Charco del Palenque. Piloto de 6 pozos por USD 66 millones; Vista conserva 50% del no convencional.",
    "b": [
-    "Entre Lomas",
-    "Jarilla Quemada",
+    "25 de Mayo-Medanito Sud Este RN",
     "Charco del Palenque",
+    "Entre Lomas",
     "Jagüel de los Machos RN",
-    "25 de Mayo-Medanito Sud Este RN"
+    "Jarilla Quemada"
    ],
    "k": "M&A",
    "e": [
@@ -1379,8 +1379,8 @@
    "u": "https://www.lanacion.com.ar/economia/vista-acelero-sus-objetivos-de-produccion-y-anuncio-inversiones-record-en-vaca-muerta-nid11052026/",
    "r": "Adelantó metas de crecimiento tras sumar los activos de Equinor.",
    "b": [
-    "Bandurria Sur",
-    "Bajo del Toro"
+    "Bajo del Toro",
+    "Bandurria Sur"
    ],
    "k": "Resultados",
    "e": [
@@ -1438,8 +1438,8 @@
    "u": "https://www.iprofesional.com/energia/453824-vista-vuela-en-vaca-muerta-suma-al-rigi-dos-nuevos-bloques-para-adelantar-inversiones",
    "r": "Galuccio dijo que el régimen le permite adelantar el desarrollo de dos áreas previstas para más adelante.",
    "b": [
-    "Águila Mora",
-    "Bandurria Norte"
+    "Bandurria Norte",
+    "Águila Mora"
    ],
    "k": "RIGI",
    "e": [
@@ -1468,8 +1468,8 @@
    "u": "https://www.lanacion.com.ar/economia/negocios/los-toldos-ii-este-700-pymes-ya-participan-del-nuevo-megaproyecto-en-vaca-muerta-nid22042026/",
    "r": "Tecpetrol lo presenta como un segundo Fortín de Piedra, ahora en petróleo, cerca de Rincón de los Sauces.",
    "b": [
-    "Los Toldos II Este",
-    "Fortín de Piedra"
+    "Fortín de Piedra",
+    "Los Toldos II Este"
    ],
    "k": "Operaciones",
    "e": [
@@ -1482,7 +1482,10 @@
    "m": "EconoJournal",
    "u": "https://econojournal.com.ar/oilgas/capex-amplia-su-participacion-en-areas-convencionales-en-rio-negro/",
    "r": "Paga USD 1,6 millones por Loma Negra y USD 1,9 millones por La Yesera y queda con 52,5% de ambas áreas convencionales de Río Negro.",
-   "b": [],
+   "b": [
+    "La Yesera",
+    "Loma Negra"
+   ],
    "k": "M&A",
    "e": [
     "Capex",
@@ -1555,8 +1558,8 @@
    "u": "https://www.ogj.com/exploration-development/reserves/news/55357224/vista-energy-increases-reserves-by-57-and-production-by-59-in-2025",
    "r": "Probadas y probables en 588 MMboe a fin de 2025. El cuarto trimestre promedió 135.414 boe/d, 59% más interanual.",
    "b": [
-    "La Amarga Chica",
-    "Bajada del Palo Oeste"
+    "Bajada del Palo Oeste",
+    "La Amarga Chica"
    ],
    "k": "Resultados",
    "e": [
@@ -1571,9 +1574,9 @@
    "r": "El EPS procesa hasta 20 mil bbl/d. Shell invierte USD 700 millones en 2026; opera además Cruz de Lorena, Sierras Blancas y Coirón Amargo Sur Oeste.",
    "b": [
     "Bajada de Añelo",
+    "Coirón Amargo Sur Oeste",
     "Cruz de Lorena",
-    "Sierras Blancas",
-    "Coirón Amargo Sur Oeste"
+    "Sierras Blancas"
    ],
    "k": "Operaciones",
    "e": [
@@ -1588,12 +1591,12 @@
    "u": "https://www.reuters.com/business/energy/shell-considers-exit-argentinas-vaca-muerta-shale-play-sources-say-2026-01-22/",
    "r": "Según tres fuentes, ya contactó a posibles compradores. Los activos valdrían varios miles de millones de dólares y la venta no está asegurada. En febrero Shell lo desmintió al inaugurar su planta en Bajada de Añelo.",
    "b": [
-    "Cruz de Lorena",
-    "Sierras Blancas",
-    "Coirón Amargo Sur Oeste",
     "Bajada de Añelo",
+    "Coirón Amargo Sur Oeste",
+    "Cruz de Lorena",
     "La Escalonada",
-    "Rincón la Ceniza"
+    "Rincón la Ceniza",
+    "Sierras Blancas"
    ],
    "k": "M&A",
    "e": [
@@ -1780,14 +1783,14 @@
    "u": "https://ejes.org.ar/wp-content/uploads/2025/04/2025-04-Coyuntura-Hidrocarburifera-Abril.pdf",
    "r": "Fortín 14,6 MMm³/d, APE 10,8, La Calera 9,7, El Mangrullo 7,5, Aguada Pichana Oeste 6,8, Sierra Chata 5,6 y Rincón del Mangrullo 5,5.",
    "b": [
-    "Fortín de Piedra",
     "Aguada Pichana Este",
-    "La Calera",
-    "El Mangrullo",
     "Aguada Pichana Oeste",
-    "Sierra Chata",
+    "El Mangrullo",
+    "Fortín de Piedra",
+    "La Calera",
     "Rincón del Mangrullo",
-    "Río Neuquén"
+    "Río Neuquén",
+    "Sierra Chata"
    ],
    "k": "Producción",
    "e": [
@@ -1806,8 +1809,8 @@
    "u": "https://cholilaonline.ar/2025/04/provincia-petrolera-ypf.html",
    "r": "Lo dijo Horacio Marín: YPF busca dejar los convencionales maduros. Abril de 2025.",
    "b": [
-    "Puesto Hernandez",
-    "Chihuido de la Sierra Negra"
+    "Chihuido de la Sierra Negra",
+    "Puesto Hernandez"
    ],
    "k": "M&A",
    "e": [
@@ -1850,10 +1853,12 @@
    "u": "https://eleconomista.com.ar/energia/ypf-acelera-vaca-muerta-importancia-anuncio-hizo-lunes-n82828",
    "r": "La Angostura Sur I y II salen de Loma La Lata, Narambuena de Chihuido de la Sierra Negra. Aguada de la Arena está en la ventana de gas, con 111 km².",
    "b": [
+    "Aguada de la Arena",
+    "Chihuido de la Sierra Negra",
     "La Angostura Sur I",
     "La Angostura Sur II",
-    "Narambuena",
-    "Aguada de la Arena"
+    "Loma La Lata-Sierra Barrosa",
+    "Narambuena"
    ],
    "k": "Regulación",
    "e": [
@@ -1884,8 +1889,8 @@
    "u": "https://www.iprofesional.com/negocios/420625-tecpetrol-puso-en-marcha-una-obra-clave-en-vaca-muerta-para-enfocarse-en-petroleo",
    "r": "Primeras obras para procesar unos 6.000 bbl/d del primer desarrollo de shale oil de la compañía.",
    "b": [
-    "Puesto Parada",
-    "Los Bastos"
+    "Los Bastos",
+    "Puesto Parada"
    ],
    "k": "Operaciones",
    "e": [
