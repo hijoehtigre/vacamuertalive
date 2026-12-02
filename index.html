@@ -410,7 +410,7 @@ body.ready #boot{transition:opacity .8s ease}
 #escP .en{font-size:11.5px;color:#9fb0bf;margin:4px 0 8px;line-height:1.4}#escP .er{display:flex;gap:6px;flex-wrap:wrap}#escP .er button{font-size:12.5px;padding:6px 11px;border-radius:8px;cursor:pointer}#escP .er button:disabled{opacity:.4;cursor:default}#escM[aria-pressed="true"]{background:#c4a35a;color:#0b141c;border-color:#c4a35a}#escP .eh2{margin:8px 0 0}
 #escB{position:fixed;left:0;top:0;width:0;height:0;z-index:12}
 .escL{position:absolute;left:0;top:0;white-space:nowrap;margin-top:-30px;translate:-50% 0;display:flex;align-items:center;gap:6px;background:rgba(10,18,26,.9);border:1px solid rgba(196,163,90,.85);border-radius:6px;padding:2px 3px 2px 8px;font-size:11.5px;color:#e6edf2;cursor:grab;touch-action:none;user-select:none}
-.escL span{color:#c4a35a;font-size:10.5px}.escL button{background:none;border:0;color:#9fb0bf;padding:0 4px;font-size:12px;cursor:pointer}.escL button:hover{color:#fff}.escR{cursor:default;margin-top:-34px}
+.escL[hidden],#escHint[hidden],#escRing[hidden],#escP[hidden]{display:none!important}.escL span{color:#c4a35a;font-size:10.5px}.escL button{background:none;border:0;color:#9fb0bf;padding:0 4px;font-size:12px;cursor:pointer}.escL button:hover{color:#fff}.escR{cursor:default;margin-top:-34px}
 .escG{position:fixed;z-index:60;pointer-events:none;translate:-50% -50%;background:rgba(10,18,26,.92);border:1px solid #c4a35a;border-radius:6px;padding:3px 9px;font-size:12px;color:#fff}
 body.escDr,body.escDr *{cursor:grabbing!important}canvas.escMe{cursor:crosshair!important}
 .cmpS{display:block;color:#c4a35a;font-size:11.5px;margin-top:3px}.cmpS .escV{background:none;border:0;color:#9fd2ff;font-size:11.5px;padding:0 0 0 4px;cursor:pointer;text-decoration:underline}
@@ -461,7 +461,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796224186";
+window.BV="1796224584";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -818,7 +818,7 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
     const g2=new THREE.BufferGeometry(); g2.setAttribute("position",new THREE.Float32BufferAttribute(a.slice(0,p.length*3),3)); R.dots=new THREE.Points(g2,dMat); R.dots.renderOrder=1204; grp.add(R.dots);
     let d=0; for(let i=1;i<p.length;i++) d+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]); let t;
     if(R.closed&&p.length>2){ let A=0; for(let i=0,j=p.length-1;i<p.length;j=i++) A+=p[j][0]*p[i][1]-p[i][0]*p[j][1]; A=Math.abs(A)/2; d+=Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1]);
-      const fl=[]; p.forEach(q=>fl.push(q[0],q[1])); R.area=fill(fl,mF(0xffd77a)); R.area.material.opacity=0.24; R.area.position.y=Y+0.01; grp.add(R.area);
+      const fl=[]; p.forEach(q=>fl.push(q[0],q[1])); R.area=fill(fl,mF(0xffd77a)); R.area.material.opacity=0.34; R.area.position.y=Y+0.01; grp.add(R.area);
       t="<b>"+fmt(A,A<10?1:0)+" km²</b><span>"+cmpTxt(A)+" · "+(L?"perimeter ":"perímetro ")+fmt(d,1)+" km</span>" }
     else t="<b>"+(d<1?fmt(d*1000,0)+" m":fmt(d,d<10?2:1)+" km")+"</b><span>"+(p.length<2?(L?"tap the next point":"tocá el siguiente punto"):(d>=20?"≈ "+fmt(d/42.195,1)+(L?" marathons":" maratones"):d>=1?"≈ "+fmt(d*10,0)+(L?" city blocks":" cuadras"):"≈ "+fmt(d*1000/105,1)+(L?" pitches":" canchas")))+"</span>";
     R.el.innerHTML=t+"<button class=\"x\" title=\"Borrar medición\" aria-label=\"Borrar medición\">✕</button>"; const rx=R.el.querySelector(".x"); rx.addEventListener("pointerdown",ev=>{ ev.preventDefault(); ev.stopPropagation(); R.pts=[]; R.closed=false; R.on=false; rDraw(); updP() }); R.el.hidden=false }
