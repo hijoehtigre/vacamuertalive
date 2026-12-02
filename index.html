@@ -461,7 +461,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796226949";
+window.BV="1796227610";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -877,13 +877,13 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
       lb.s+=" ≈ "+fmt(m/67.5,0)+" Obeliscos acostados" }
     else lb.s+=" ≈ "+fmt(m/3000,1)+" Av. 9 de Julio";
     const ref=place("ref",w[1],w[2],0,lb); grp.remove(ref.g); ref.g=g; grp.add(g); ref.lx=dx; ref.lz=dz;
-    const off=k==="obe"?0.16:0.32, cx=w[1]+(k==="obe"?0.04*ux:dx/2)-uz*off, cz=w[2]+(k==="obe"?0.04*uz:dz/2)+ux*off; const ob=place(k,cx+(k==="obe"?0.034*ux:0),cz+(k==="obe"?0.034*uz:0),rot);
+    const off=k==="obe"?0.16:0.32, cx=w[1]+(k==="obe"?0.04*ux:dx/2)-uz*off, cz=w[2]+(k==="obe"?0.04*uz:dz/2)+ux*off; const ob=k==="nueve"?place(k,w[1]+dx/2+0.35,w[2]+dz/2,Math.PI/2):place(k,cx+(k==="obe"?0.034*ux:0),cz+(k==="obe"?0.034*uz:0),rot);
     const mx=w[1]+dx/2, mz=w[2]+dz/2, h=Math.max(1.6,D*1.75); flyTo(new THREE.Vector3(mx,Y+h,mz+0.001),0,-1.5607,1.3); return true };
   window.escPlace=(k,x,z,fly=true)=>{ const s=place(k,x,z); if(fly) flyNear(k,x,z); return s };
   P.querySelectorAll(".ech").forEach(b=>{ const k=b.dataset.k; b.addEventListener("pointerdown",ev=>{ ev.preventDefault(); const x0=ev.clientX,y0=ev.clientY; let gh=null;
     const mv=e=>{ if(!gh&&Math.hypot(e.clientX-x0,e.clientY-y0)>6){ gh=document.createElement("div"); gh.className="escG"; gh.textContent=DEF[k].n; document.body.appendChild(gh) } if(gh){ gh.style.left=e.clientX+"px"; gh.style.top=e.clientY+"px" } };
-    const up=e=>{ window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",up); if(gh){ gh.remove(); const el=document.elementFromPoint(e.clientX,e.clientY); if(el&&!el.closest(".ui")&&!el.closest("#escP")){ const gp=gAt(e.clientX,e.clientY); if(gp){ if(!((k==="obe"||k==="nueve")&&vsWell(k,gp.x,gp.z))){ place(k,gp.x,gp.z); if(k==="cancha"||k==="obe") flyNear(k,gp.x,gp.z) } } } }
-      else { const c=gCen(); if(!((k==="obe"||k==="nueve")&&vsWell(k,c.x,c.z))){ place(k,c.x,c.z); flyNear(k,c.x,c.z) } } };
+    const up=e=>{ window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",up); if(gh){ gh.remove(); const el=document.elementFromPoint(e.clientX,e.clientY); if(el&&!el.closest(".ui")&&!el.closest("#escP")){ const gp=gAt(e.clientX,e.clientY); if(gp){ if(!((k==="obe"||k==="nueve")&&vsWell(k,gp.x,gp.z))){ place(k,gp.x,gp.z,k==="nueve"?Math.PI/2:0); if(k==="cancha"||k==="obe") flyNear(k,gp.x,gp.z) } } } }
+      else { const c=gCen(); if(!((k==="obe"||k==="nueve")&&vsWell(k,c.x,c.z))){ place(k,c.x,c.z,k==="nueve"?Math.PI/2:0); flyNear(k,c.x,c.z) } } };
     window.addEventListener("pointermove",mv); window.addEventListener("pointerup",up) }) });
   document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest(".nwk"); if(!t) return; const bt=t.closest(".nw").querySelector(".tg button"); if(bt) bt.click() });
   document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".escV"); if(!b) return; e.preventDefault(); window.escPlace("caba",+b.dataset.x,+b.dataset.z) });
