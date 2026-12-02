@@ -422,6 +422,7 @@ body.escDr,body.escDr *{cursor:grabbing!important}canvas.escMe{cursor:crosshair!
 #escVR{position:fixed;z-index:13;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #ff3b3b;border-radius:50%;box-shadow:0 0 0 2px rgba(11,20,28,.55),0 0 8px rgba(255,59,59,.7);pointer-events:none}#escVR[hidden]{display:none!important}
 #cmToast{position:fixed;z-index:60;translate:0 -50%;padding:4px 10px;border-radius:7px;background:rgba(12,20,28,.95);border:1px solid rgba(196,163,90,.8);color:#e6edf2;font-size:12px;pointer-events:none;opacity:0;transition:opacity .2s}#cmToast.on{opacity:1}#bCmp .cmN{display:inline-block;min-width:16px;height:16px;line-height:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:#c4a35a;color:#0b141c;font-size:10.5px;font-weight:700;text-align:center}#bCmp .cmN[hidden]{display:none}.wcB.done{color:#3ddc84!important}
 #layT{position:fixed;z-index:60;translate:-50% -100%;padding:4px 10px;border-radius:7px;background:rgba(12,20,28,.95);border:1px solid rgba(196,163,90,.8);color:#e6edf2;font-size:12px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}#layT.on{opacity:1}#bLay{display:inline-flex;align-items:center;justify-content:center}@media (max-width:760px){#bLay{display:none!important}}
+@media (min-width:761px){#top.srch{height:auto!important;max-height:calc(100vh - 90px)!important;z-index:26}}
 </style>
 </head>
 <body><div id="boot" aria-live="polite"><div><b>Vaca Muerta live</b><span>Loading data sets…</span><i><em id="bootF"></em></i><button id="bootGo" hidden>Entrar</button></div></div><script>
@@ -465,7 +466,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796243039";
+window.BV="1796243416";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -934,7 +935,7 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
     if(k===1){ if(caps) caps.open=false } else if(caps) caps.open=true;
     if(rp&&!rp.hidden){ if(k===1){ ["left","top","width","height"].forEach(x=>rp.style[x]=""); delete L.P.right; rp.style.right="14px"; rp.style.top="12px"; rp.style.left="auto"; rp.style.width=g.RW+"px"; rp.style.height="" } else setP(rp,{l:g.W-14-g.RW,t:12,w:g.RW,h:g.BOT-12}) }
     // izquierda: caja de Vaca Muerta y quick view
-    btnMin("mT",k!==0||g.H<720); tp.style.maxWidth="none"; setP(tp,{l:14,t:12,w:g.LW,h:Math.round(tp.classList.contains("min")?tp.scrollHeight+2:Math.min(g.H*0.42,tp.scrollHeight+2))}); tp.style.height=tp.classList.contains("min")?"auto":tp.style.height;
+    btnMin("mT",k===1); tp.style.maxWidth="none"; setP(tp,{l:14,t:12,w:g.LW,h:200}); if(tp.classList.contains("min")) tp.style.height="auto"; else { const cw=document.getElementById("coW"), tt=tp.getBoundingClientRect().top; const need=cw&&cw.offsetParent?Math.round(cw.getBoundingClientRect().bottom-tt+16):220; const h=Math.round(Math.max(need,Math.min(g.H*0.42,tp.scrollHeight+2,g.BOT-12-230))); setP(tp,{l:14,t:12,w:g.LW,h}) }
     const tb=tp.getBoundingClientRect().bottom;
     if(pr&&!pr.hidden){ btnMin("mP",k===1); window.__prodMoved=1; pr.classList.remove("dock"); const t=Math.round(tb+10); if(k===1){ setP(pr,{l:14,t,w:g.LW,h:Math.max(60,pr.scrollHeight)}); pr.style.height="auto" } else if(k===0){ setP(pr,{l:14,t,w:g.LW,h:Math.max(200,g.BOT-t)}) } else { const w=Math.round(Math.max(420,Math.min(g.W-g.RW-14-14-16-14,g.W*0.6))); setP(pr,{l:14,t,w,h:Math.max(200,g.BOT-t)}) } }
     L.save(); placeMode();
@@ -945,6 +946,9 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
   // primera vez en una compu (sin ventanas guardadas): arranca en Ordenado
   window.__layOrd=()=>{ i=0; lay(0) };
   setTimeout(()=>{ try{ if(innerWidth>=761&&!localStorage.getItem("vmLay")){ let sv={}; try{ sv=JSON.parse(localStorage.getItem("vmPos")||"{}") }catch(_){} if(!Object.keys(sv).length){ i=0; lay(0) } localStorage.setItem("vmLay","1") } }catch(_){} },2500) })();
+
+// buscador de la caja de arriba: mientras hay resultados, la caja crece por encima de la quick view
+(()=>{ const r=document.getElementById("coR"), tp=document.getElementById("top"), q=document.getElementById("coS"); if(!tp||!q) return; const up=()=>{ tp.classList.toggle("srch",!!q.value.trim()||(!!r&&!!r.children.length&&!!r.offsetParent)) }; if(r) new MutationObserver(up).observe(r,{childList:true}); ["input","focus","blur","search","change"].forEach(ev=>q.addEventListener(ev,()=>setTimeout(up,0))); setInterval(up,700) })();
 // selección
 const ray=new THREE.Raycaster(); ray.params.Points.threshold=0.3; let selB=null;
 const padP=document.createElement("div"); padP.id="padP"; padP.className="ui"; padP.hidden=true; document.body.appendChild(padP);
