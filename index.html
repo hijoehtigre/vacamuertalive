@@ -443,7 +443,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796175330";
+window.BV="1796175584";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -526,7 +526,7 @@ D.B.forEach(b=>{ const parts=b.g||[[b.p,[]]], rings=[], shapes=parts.map(([o,hs]
   const e=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x0b1824,transparent:true,opacity:0.85})); m.add(e);
   b.mesh=m; b.col=col; b.h=0.5; b.zi=(blocks.length%37)*0.0007; blocks.push(b); pickables.push(m) });
 // pozos (Venturo)
-const VENC={"Petróleo negro":[0.18,0.72,0.36],"Petróleo volátil":[0.62,0.92,0.42],"Gas y condensados":[0.96,0.84,0.3],"Gas húmedo":[0.98,0.6,0.24],"Gas seco":[0.95,0.3,0.3]};
+const VENC={"Gas":[0.94,0.32,0.32],"Gas condensado":[0.96,0.83,0.3],"Petróleo":[0.18,0.75,0.36],"Petróleo pesado":[0.12,0.49,0.24],"Petróleo negro":[0.18,0.72,0.36],"Petróleo volátil":[0.62,0.92,0.42],"Gas y condensados":[0.96,0.84,0.3],"Gas húmedo":[0.98,0.6,0.24],"Gas seco":[0.95,0.3,0.3]};
 const wells=WD.W, hp=[], hc=[], lp=[], lc=[];
 const lr=[];
 const segW=[];
