@@ -285,7 +285,7 @@ button.sand{position:relative;padding-left:20px}button.sand::before{content:"";p
 .grab:hover{background:rgba(255,255,255,.4)}.dragging .grab{cursor:grabbing}
 .dragging{transition:none!important;user-select:none}
 html.rzC,html.rzC *{cursor:var(--rzc)!important}.dragH{cursor:grab}.dragging,.dragging *{cursor:grabbing}
-@media (min-width:761px){ #top,#act,#ars,#pym,#rut,#duc,#prod,#pdx,#cmp{overflow:auto;min-width:240px;min-height:60px} #right{overflow:auto;min-width:260px;min-height:120px}#right #caps[open]{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}#right #caps[open]>summary{flex:none} }
+@media (min-width:761px){ #top,#act,#ars,#pym,#rut,#duc,#prod,#pdx,#cmp{overflow:auto;min-width:240px;min-height:60px} #right{overflow:auto;min-width:260px;min-height:120px}#right #caps[open]{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow-y:auto}#right #caps[open]>summary{flex:none} }
 @media (max-width:760px){ .grab{display:none} }
 #pdx{left:50%;transform:translateX(-50%);top:64px;width:min(600px,calc(100% - 28px));max-height:calc(100% - 120px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;gap:8px;z-index:7}
 #pdx[hidden]{display:none}
@@ -421,6 +421,7 @@ body.escDr,body.escDr *{cursor:grabbing!important}canvas.escMe{cursor:crosshair!
 #tvPop{position:fixed;z-index:40;display:flex;flex-direction:row;gap:2px;padding:3px;border-radius:8px;background:rgba(12,20,28,.95);border:1px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.4);box-sizing:border-box;overflow:hidden}#tvPop[hidden]{display:none!important}#tvPop button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0 2px;border-radius:5px;background:transparent;border:1px solid transparent;color:#cfd8df;font-size:9.5px;line-height:1.1;cursor:pointer}#tvPop button:hover{background:rgba(255,255,255,.08);border-color:rgba(196,163,90,.6);color:#fff}#tvPop svg{width:15px;height:15px;flex:none}
 #escVR{position:fixed;z-index:13;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #ff3b3b;border-radius:50%;box-shadow:0 0 0 2px rgba(11,20,28,.55),0 0 8px rgba(255,59,59,.7);pointer-events:none}#escVR[hidden]{display:none!important}
 #cmToast{position:fixed;z-index:60;translate:0 -50%;padding:4px 10px;border-radius:7px;background:rgba(12,20,28,.95);border:1px solid rgba(196,163,90,.8);color:#e6edf2;font-size:12px;pointer-events:none;opacity:0;transition:opacity .2s}#cmToast.on{opacity:1}#bCmp .cmN{display:inline-block;min-width:16px;height:16px;line-height:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:#c4a35a;color:#0b141c;font-size:10.5px;font-weight:700;text-align:center}#bCmp .cmN[hidden]{display:none}.wcB.done{color:#3ddc84!important}
+#layT{position:fixed;z-index:60;translate:-50% -100%;padding:4px 10px;border-radius:7px;background:rgba(12,20,28,.95);border:1px solid rgba(196,163,90,.8);color:#e6edf2;font-size:12px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}#layT.on{opacity:1}#bLay{display:inline-flex;align-items:center;justify-content:center}@media (max-width:760px){#bLay{display:none!important}}
 </style>
 </head>
 <body><div id="boot" aria-live="polite"><div><b>Vaca Muerta live</b><span>Loading data sets…</span><i><em id="bootF"></em></i><button id="bootGo" hidden>Entrar</button></div></div><script>
@@ -464,7 +465,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796239392";
+window.BV="1796242544";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -913,6 +914,23 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
   const hide=()=>{ clearTimeout(t); t=setTimeout(()=>{ P.hidden=true },220) };
   b.addEventListener("mouseenter",show); b.addEventListener("mouseleave",hide); P.addEventListener("mouseenter",()=>clearTimeout(t)); P.addEventListener("mouseleave",hide);
   P.querySelectorAll("button").forEach(x=>x.onclick=e=>{ e.stopPropagation(); const v=VIEWS[x.dataset.v]; if(v){ const p=v[0].clone(); if(x.dataset.v==="Vaca Muerta"&&innerWidth>=760) p.set(-59,410,-63); flyTo(p,0,-1.5607,1.2) } P.hidden=true }) })();
+
+// Acomodar ventanas: 3 configuraciones que rotan con cada toque
+(()=>{ const vw=document.getElementById("vw"); if(!vw) return; const b=document.createElement("button"); b.id="bLay"; b.title="Acomodar las ventanas (cambia entre 3 formas)"; b.setAttribute("aria-label","Acomodar ventanas");
+  b.innerHTML="<svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\"><rect x=\"1.5\" y=\"2\" width=\"5\" height=\"12\" rx=\"1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"8.5\" y=\"2\" width=\"6\" height=\"5\" rx=\"1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"8.5\" y=\"9\" width=\"6\" height=\"5\" rx=\"1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg>";
+  const info=vw.lastElementChild; vw.insertBefore(b,info);
+  const N=["Ordenado","Mapa libre","Análisis"]; let i=-1;
+  const btnMin=(id,want)=>{ const x=document.getElementById(id); if(!x) return; const exp=x.getAttribute("aria-expanded")!=="false"; if(want===exp) x.click() };
+  const clear=()=>{ const L=window.__lay; if(!L) return; L.IDS.forEach(id=>{ const el=document.getElementById(id); if(el){ ["left","top","width","height","right","bottom","maxWidth","maxHeight","transform"].forEach(k=>el.style[k]="") } delete L.P[id] }); L.save(); window.__prodMoved=0; window.__topAutoMin=1; const tp=document.getElementById("top"); if(tp){ tp.style.maxWidth=""; tp.style.width="" } };
+  const toast=t=>{ let x=document.getElementById("layT"); if(!x){ x=document.createElement("div"); x.id="layT"; document.body.appendChild(x) } const r=b.getBoundingClientRect(); x.textContent=t; x.style.left=(r.left+r.width/2)+"px"; x.style.top=(r.top-10)+"px"; x.classList.add("on"); clearTimeout(x._t); x._t=setTimeout(()=>x.classList.remove("on"),1300) };
+  b.onclick=e=>{ e.stopPropagation(); if(innerWidth<761) return; i=(i+1)%3; clear(); const caps=document.getElementById("caps"), pr=document.getElementById("prod");
+    if(i===0){ btnMin("mT",false); if(caps) caps.open=true; btnMin("mP",false) }
+    else if(i===1){ btnMin("mT",true); if(caps) caps.open=false; btnMin("mP",true) }
+    else { btnMin("mT",true); if(caps) caps.open=true; btnMin("mP",false) }
+    setTimeout(()=>{ if(typeof PR!=="undefined"&&PR.open) fitProd();
+      if(i===2&&pr&&!pr.hidden){ const tp=document.getElementById("top").getBoundingClientRect(), rp=document.getElementById("right").getBoundingClientRect(), t=Math.round(tp.bottom+10), l=Math.round(tp.left), w=Math.round(Math.max(420,Math.min(rp.left-l-16,innerWidth*0.58))), h=Math.round(innerHeight-t-78); window.__prodMoved=1; pr.classList.remove("dock"); const p={l,t,w,h}; window.__lay.put(pr,p); window.__lay.P.prod=p; window.__lay.save() }
+      dispatchEvent(new Event("resize")) },80);
+    toast((i+1)+"/3 · "+N[i]) } })();
 // selección
 const ray=new THREE.Raycaster(); ray.params.Points.threshold=0.3; let selB=null;
 const padP=document.createElement("div"); padP.id="padP"; padP.className="ui"; padP.hidden=true; document.body.appendChild(padP);
@@ -1878,6 +1896,7 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
       const p={l:Math.round(l),t:Math.round(t),w:Math.round(w),h:Math.round(hh)}; put(el,p); P[id]=p };
     const up=()=>{ act=null; el.classList.remove("dragging"); document.removeEventListener("pointermove",mv,true); document.removeEventListener("pointerup",up,true); setCur(""); save(); window.dispatchEvent(new Event("resize")) };
     document.addEventListener("pointermove",mv,true); document.addEventListener("pointerup",up,true) },true);
+  window.__lay={get P(){ return P },put,save,IDS};
 })();
 
 // grupos de capas plegables (Producción e Infraestructura abiertos)
