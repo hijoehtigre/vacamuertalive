@@ -1,6 +1,18 @@
 {
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-02",
  "items": [
+  {
+   "f": "2026-12-02",
+   "t": "Marín: YPF cuadruplicaría sus ganancias y pagaría USD 2.000 millones de impuestos en 2027",
+   "m": "Infobae",
+   "u": "https://www.infobae.com/economia/2026/12/02/horacio-marin-ypf-va-a-ganar-cuatro-veces-mas-y-el-ano-que-viene-vamos-a-pagar-usd-2000-millones-de-impuestos/",
+   "r": "Tras la FID de Argentina LNG, Marín dijo que YPF ganará unas cuatro veces más que en sus mejores años cuando alcance alta producción y que en 2027 volverá a pagar Ganancias (unos USD 2.000 millones) por primera vez desde 2014. Para el GNL prevé USD 5.000 millones de inversión el año próximo, obras desde febrero o marzo y USD 30.000 millones a cargo de YPF antes de vender la primera molécula.",
+   "b": [],
+   "k": "Resultados",
+   "e": [
+    "YPF"
+   ]
+  },
   {
    "f": "2026-12-01",
    "t": "Neuquén exportó USD 8.019 millones hasta octubre, 57% más que en 2025",
@@ -116,6 +128,66 @@
     "YPF",
     "Phoenix",
     "Pampa Energía"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "Tenaris proveerá los caños de 24 pulgadas del ducto de líquidos de Argentina LNG",
+   "m": "El Cronista",
+   "u": "https://www.cronista.com/negocios/tras-ganar-una-licitacion-clave-en-vaca-muerta-tenaris-encara-una-megaexpansion-en-el-extranjero/",
+   "r": "Tenaris ganó la provisión de unas 100.000 toneladas de tubos de 24 pulgadas para el poliducto que llevará los líquidos del gas desde Neuquén hasta la costa de Río Negro, y los fabricará en Valentín Alsina. Los caños de 48 pulgadas del gasoducto se repartieron entre Grupo Cuñado (unos 200 km) y Corinth Pipeworks (unos 300 km). La compra total de tuberías del proyecto ronda los USD 2.000 millones; no se informó el monto de Tenaris.",
+   "b": [],
+   "k": "Ductos",
+   "e": [
+    "Tenaris",
+    "YPF",
+    "Eni",
+    "XRG"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "Ronda RIGI en San Isidro: 2.800 proveedores frente a 56 compradoras de energía",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/vaca-muerta-abre-negocios-2800-pymes-la-ronda-rigi-buenos-aires-n1263275",
+   "r": "La segunda ronda de negocios del RIGI se hace el 2 de diciembre en el Hipódromo de San Isidro con 2.800 pymes, 56 grandes compradoras (YPF, PAE, Chevron, Tecpetrol, Pampa, Pluspetrol, Vista y Mega, entre otras) y 120 mesas. La primera, en Rosario el 29 de octubre, había reunido a 42 compradoras y 1.744 proveedores.",
+   "b": [],
+   "k": "RIGI",
+   "e": [
+    "YPF",
+    "PAE",
+    "Chevron",
+    "Tecpetrol",
+    "Pampa Energía",
+    "Pluspetrol",
+    "Vista"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "Los proyectos de arranque de la Cuenca Neuquina suman USD 189.632 millones",
+   "m": "El Diario (Paraná)",
+   "u": "https://www.eldiario.com.ar/2026/12/01/vaca-muerta-us-189632-millones-que-reordenan-el-mapa-energetico/",
+   "r": "Con la FID de Argentina LNG (USD 51.000 millones), el relevamiento suma USD 189.632 millones de inversión inicial en la cuenca: Hub Norte de YPF por USD 44.000 millones, Loma La Lata Oil de YPF por USD 25.000 millones, El Trapial por USD 13.800 millones, Bajo del Choique por USD 12.240 millones, Los Toldos II Este por USD 6.432 millones, Bandurria Norte por USD 5.800 millones y Rincón de Aranda por USD 4.522 millones. La nota no detalla cómo se compone el total y algunos proyectos se superponen.",
+   "b": [
+    "El Trapial Este",
+    "Bajo del Choique-La Invernada",
+    "Los Toldos II Este",
+    "Rincón de Aranda",
+    "Bandurria Norte",
+    "Narambuena",
+    "Bajo del Toro",
+    "La Escalonada",
+    "Rincón la Ceniza"
+   ],
+   "k": "RIGI",
+   "e": [
+    "YPF",
+    "Chevron",
+    "Pluspetrol",
+    "Tecpetrol",
+    "Pampa Energía",
+    "Vista"
    ]
   },
   {
@@ -237,6 +309,30 @@
     "Southern Energy",
     "PAE",
     "Golar LNG"
+   ]
+  },
+  {
+   "f": "2026-11-30",
+   "t": "El petróleo crudo fue el producto más exportado del país en octubre: USD 1.169 millones",
+   "m": "La Nación",
+   "u": "https://www.lanacion.com.ar/economia/estos-numeros-van-a-crecer-el-petroleo-es-el-producto-mas-vendido-de-la-argentina-nid30112026/",
+   "r": "Según el INDEC, el crudo encabezó las exportaciones de octubre con USD 1.169 millones (121% interanual), por encima de la harina de soja y el maíz. Combustibles y energía sumó USD 1.734 millones, 17,2% del total, con precios 56% más altos y cantidades 24,8% mayores. Montamat estima unos 380 mil bbl/d exportados y USD 15.000 millones de petróleo en el año.",
+   "b": [],
+   "k": "Mercado",
+   "e": []
+  },
+  {
+   "f": "2026-11-30",
+   "t": "Nación proyecta 18 millones de toneladas de GNL entre Argentina LNG y Southern Energy",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/veller-proyecta-18-millones-toneladas-gnl-ypf-southern-energy-ya-trabajan-etapa-ejecucion-n2171",
+   "r": "El subsecretario Veller sumó los 12 MTPA de Argentina LNG (primeros 6 MTPA hacia inicios de 2030, con USD 30.000 millones en cuatro años según YPF) y los 6 MTPA de Southern Energy, cuyo primer buque opera desde mediados de 2027. En la obra de Southern Energy ya trabajan más de 500 personas y hay 15 de 480 km de gasoducto soldados.",
+   "b": [],
+   "k": "GNL",
+   "e": [
+    "YPF",
+    "Southern Energy",
+    "SEFE"
    ]
   },
   {
@@ -733,6 +829,31 @@
    "e": []
   },
   {
+   "f": "2026-11-24",
+   "t": "PAE ya entrega gas de Aguada Pichana Oeste y Aguada de Castro a la siderúrgica brasileña CSN",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/el-gas-vaca-muerta-suma-compradores-brasil-pae-ya-abastece-siderurgica-csn-tecpetrol-pidio-permiso-venderle-btg-pactual-n2127",
+   "r": "PAE empezó a abastecer a CSN en Río de Janeiro con un contrato interrumpible de 12 meses; sus pedidos de exportación suman hasta 2,5 MMm³/d y la ANP la autorizó a importar hasta 15 MMm³/d. Tecpetrol pidió exportar hasta 0,5 MMm³/d a BTG Pactual hasta enero de 2029, a USD 6,8 por MMBtu en frontera (USD 8,9 en invierno). En 2026 van 20 pedidos de exportación a Brasil.",
+   "b": [
+    "Aguada Pichana Oeste",
+    "Aguada de Castro",
+    "Fortín de Piedra",
+    "Los Bastos",
+    "Puesto Parada",
+    "Punta Senillosa",
+    "Los Toldos I Sur",
+    "Los Toldos I Norte",
+    "Los Toldos II Este"
+   ],
+   "k": "Mercado",
+   "e": [
+    "PAE",
+    "Tecpetrol",
+    "CSN",
+    "BTG Pactual"
+   ]
+  },
+  {
    "f": "2026-11-23",
    "t": "Otamérica quiere sumar hasta 180.000 bbl/d de exportación en Puerto Rosales",
    "m": "Shale24",
@@ -891,6 +1012,23 @@
    ]
   },
   {
+   "f": "2026-11-18",
+   "t": "Southern Energy abrió 330 de los 472 km de traza de su gasoducto",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/rodolfo-freyre-gasoducto-southern-energy-ya-abrio-330-kilometros-traza-gnl-saldra-contratos-ocho-diez-anos-ventas-spot-n2082",
+   "r": "El gasoducto que alimentará a los buques de GNL en Río Negro tiene 330 km de pista abierta y los caños llegan desde India en 12 embarques. El Hilli Episeyo llegaría en junio de 2027 y exportaría desde octubre; el segundo buque produciría a fines de 2028. Los dos tomarán unos 27 MMm³/d y quedan unos 4 MTPA por vender, en contratos de 8 a 10 años y spot.",
+   "b": [],
+   "k": "GNL",
+   "e": [
+    "Southern Energy",
+    "PAE",
+    "YPF",
+    "Pampa Energía",
+    "Harbour",
+    "Golar LNG"
+   ]
+  },
+  {
    "f": "2026-11-16",
    "t": "Un nuevo decreto modifica el RIGI",
    "m": "Patagonia Press",
@@ -928,6 +1066,19 @@
     "Pluspetrol",
     "GyP",
     "Bentia"
+   ]
+  },
+  {
+   "f": "2026-11-15",
+   "t": "El gas de Vaca Muerta a USD 2,25 presiona a las cuencas maduras",
+   "m": "EconoJournal",
+   "u": "https://econojournal.com.ar/energia/cambios-en-el-mercado-de-gas-natural-la-expansion-de-vaca-muerta-presiona-sobre-los-costos-de-extraccion-en-cuencas-maduras/",
+   "r": "Pampa contrató gas a unos USD 2,25 por MMBtu para 2028 a 2035, contra unos USD 3,50 que cobran los productores convencionales por el Plan Gas, que vence a fines de 2028. El costo de desarrollo del gas seco de Vaca Muerta se estima entre USD 2,50 y 3. La Cuenca Neuquina aporta cerca del 75% del gas del país y creció 5,1% interanual hasta septiembre.",
+   "b": [],
+   "k": "Precios",
+   "e": [
+    "Pampa Energía",
+    "TGS"
    ]
   },
   {
@@ -972,6 +1123,18 @@
    "k": "GNL",
    "e": [
     "YPF"
+   ]
+  },
+  {
+   "f": "2026-11-12",
+   "t": "Gerold: el salto de 2027 será muy considerable y el crecimiento a 2030 vendrá de áreas nuevas",
+   "m": "EconoJournal",
+   "u": "https://econojournal.com.ar/oilgas/gerold-financiamiento-vaca-muerta-no-estoy-seguro-de-que-el-ano-que-viene-el-mercado-este-abierto/",
+   "r": "En la jornada del IAPG, Daniel Gerold anticipó un salto de producción en 2027 por la suba de equipos activos de los últimos cuatro meses. Hacia 2030 espera que el crecimiento venga de áreas nuevas, porque a las concesiones con 150 a 700 pozos les cuesta más crecer por menor productividad. Advirtió que no está seguro de que el mercado de deuda siga abierto para el sector el año próximo.",
+   "b": [],
+   "k": "Mercado",
+   "e": [
+    "G&G Energy Consultants"
    ]
   },
   {
@@ -1040,6 +1203,22 @@
    ]
   },
   {
+   "f": "2026-11-10",
+   "t": "Refinadoras evalúan importar crudo pesado porque el de Vaca Muerta es demasiado liviano",
+   "m": "EconoJournal",
+   "u": "https://econojournal.com.ar/oilgas/refinadoras-evaluando-petroleo-boom-exportador-vaca-muerta/",
+   "r": "Con siete de cada diez barriles de origen shale (unos 40 API) y las cuencas maduras cayendo 9% en el año, algunas refinerías estudian traer crudo más pesado para equilibrar sus mezclas. Las importaciones entrarían por la terminal de Otamérica en Puerto Rosales y Brasil es un origen posible. La decisión depende de los estudios de factibilidad, del Brent y de los fletes.",
+   "b": [],
+   "k": "Mercado",
+   "e": [
+    "YPF",
+    "Raízen",
+    "Axion",
+    "Trafigura",
+    "Otamérica"
+   ]
+  },
+  {
    "f": "2026-11-06",
    "t": "Quintana Energy compra Señal Picada-Punta Barda a YPF",
    "m": "El Economista",
@@ -1067,6 +1246,28 @@
    "k": "Resultados",
    "e": [
     "Pampa Energía"
+   ]
+  },
+  {
+   "f": "2026-11-02",
+   "t": "Bajo del Choique-La Invernada produjo 46.600 bbl/d con 55 pozos y tiene seis de los diez mejores del país",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/produccion/bajo-del-choique-la-invernada-la-fabrica-petrolera-pluspetrol-vaca-muerta-n1259370",
+   "r": "El bloque de Pluspetrol más que triplicó su producción en un año (de unos 13.000 a 46.600 bbl/d en agosto) y el pozo BdC-1011 lideró el país con 2.722 bbl/d. El RIGI prevé más de 620 pozos con tres equipos; la meta es 50 mil bbl/d en la fase sur y más de 100 mil hacia fines de 2028 o comienzos de 2029. Para 2027 Pluspetrol anunció USD 1.950 millones, con dos equipos más en La Calera.",
+   "b": [
+    "Bajo del Choique-La Invernada",
+    "La Calera",
+    "Loma Campana",
+    "Bandurria Sur",
+    "La Angostura Sur I",
+    "Bajada del Palo Este",
+    "Rincón de Aranda",
+    "El Trapial Este"
+   ],
+   "k": "Producción",
+   "e": [
+    "Pluspetrol",
+    "GyP"
    ]
   },
   {
@@ -1282,6 +1483,67 @@
    "e": [
     "Pluspetrol",
     "GyP"
+   ]
+  },
+  {
+   "f": "2026-10-01",
+   "t": "TotalEnergies prevé hasta USD 5.000 millones para el petróleo de San Roque y ampliar el gas de Aguada Pichana",
+   "m": "Diario Río Negro",
+   "u": "https://www.rionegro.com.ar/energia/totalenergies-ampliara-la-produccion-de-gas-en-vaca-muerta-y-preve-invertir-hasta-us5-000-millones-en-petroleo-4743095/",
+   "r": "La francesa terminó la evaluación técnica del desarrollo petrolero de San Roque, de unos USD 5.000 millones, pero falta la concesión no convencional: Neuquén espera el plan de producción antes de firmarla. También busca ampliar la producción de gas de Aguada Pichana, sin monto informado. El área ya tiene planta, ductos y capacidad contratada en Oldelval.",
+   "b": [
+    "San Roque"
+   ],
+   "k": "Operaciones",
+   "e": [
+    "TotalEnergies"
+   ]
+  },
+  {
+   "f": "2026-09-29",
+   "t": "Mendoza: Venoil toma Valle del Río Grande y Cerro Fortunoso de YPF con USD 91 millones firmes",
+   "m": "iProfesional",
+   "u": "https://www.iprofesional.com/energia/465329-mendoza-reactiva-yacimientos-petroleros-con-mas-de-us700-millones",
+   "r": "Venoil asumió el 100% de las dos concesiones de Malargüe que dejó YPF por el Plan Andes, prorrogadas diez años hasta noviembre de 2037, con USD 91 millones de inversión firme (USD 58,85 millones en Valle del Río Grande y USD 32,15 millones en Cerro Fortunoso) y USD 59 millones contingentes. Petróleos Sudamericanos recibió Atamisqui. La provincia suma más de USD 700 millones de compromisos en las áreas traspasadas.",
+   "b": [
+    "Valle del Rio Grande",
+    "Cerro Fortunoso",
+    "Atamisqui"
+   ],
+   "k": "M&A",
+   "e": [
+    "Venoil",
+    "YPF",
+    "Petróleos Sudamericanos"
+   ]
+  },
+  {
+   "f": "2026-09-23",
+   "t": "El Exim Bank de EE.UU. financiaría unos USD 6.000 millones con eje en Argentina LNG",
+   "m": "Bloomberg Línea",
+   "u": "https://www.bloomberglinea.com/latinoamerica/argentina/vaca-muerta-busca-nuevo-salto-exportador-argentina-y-eeuu-preparan-acuerdo-por-mas-de-us6000-millones/",
+   "r": "Argentina y Estados Unidos prepararon un entendimiento por unos USD 6.000 millones (hasta USD 7.000 millones según Reuters) en préstamos o garantías del Exim Bank para comprar equipos y servicios de proveedores estadounidenses. La primera fase de Argentina LNG necesita cerca de USD 15.500 millones de financiamiento, con JPMorgan y Santander en la estructuración.",
+   "b": [],
+   "k": "Financiamiento",
+   "e": [
+    "YPF",
+    "Exim Bank",
+    "Baker Hughes",
+    "Halliburton"
+   ]
+  },
+  {
+   "f": "2026-09-18",
+   "t": "TGN proyecta el Gasoducto Manuel Belgrano: 753 km de Tratayén a La Carlota por USD 2.200 millones",
+   "m": "Bloomberg Línea",
+   "u": "https://www.bloomberglinea.com/latinoamerica/argentina/nuevo-gasoducto-de-vaca-muerta-inversion-de-us2200-millones-rigi-y-exportaciones-por-us450-millones/",
+   "r": "TGN (controlada por Tecpetrol y CGC a través de Gasinvest) presentará al RIGI un gasoducto de 753 km entre Tratayén y La Carlota, con USD 1.500 millones de caño y USD 700 millones de obras complementarias. Tendría unos 13 MMm³/d de capacidad inicial y entraría en servicio en abril de 2029. Calcula sustituir USD 700 millones al año de importaciones y exportar unos USD 450 millones a países vecinos.",
+   "b": [],
+   "k": "Ductos",
+   "e": [
+    "TGN",
+    "Tecpetrol",
+    "CGC"
    ]
   },
   {
