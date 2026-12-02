@@ -443,7 +443,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796176320";
+window.BV="1796176969";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -526,7 +526,7 @@ D.B.forEach(b=>{ const parts=b.g||[[b.p,[]]], rings=[], shapes=parts.map(([o,hs]
   const e=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x0b1824,transparent:true,opacity:0.85})); m.add(e);
   b.mesh=m; b.col=col; b.h=0.5; b.zi=(blocks.length%37)*0.0007; blocks.push(b); pickables.push(m) });
 // pozos (Venturo)
-const VENC={"Inmaduro":[0.64,0.67,0.71],"Gas":[0.94,0.32,0.32],"Gas condensado":[0.96,0.83,0.3],"Petróleo":[0.18,0.75,0.36],"Petróleo pesado":[0.12,0.49,0.24],"Petróleo negro":[0.18,0.72,0.36],"Petróleo volátil":[0.62,0.92,0.42],"Gas y condensados":[0.96,0.84,0.3],"Gas húmedo":[0.98,0.6,0.24],"Gas seco":[0.95,0.3,0.3]};
+const VENC={"Inmaduro": [0.79, 0.8, 0.82], "Gas": [0.94, 0.54, 0.42], "Gas condensado": [0.96, 0.83, 0.48], "Petróleo volátil": [0.78, 0.94, 0.48], "Petróleo": [0.61, 0.8, 0.42], "Petróleo pesado": [0.37, 0.6, 0.35]};
 const wells=WD.W, hp=[], hc=[], lp=[], lc=[];
 const lr=[];
 const segW=[];
@@ -619,10 +619,10 @@ function fatLine(segs,color,op,w,dash){ const n=segs.length/8, P=new Float32Arra
 const LS={}; // estilos de capas: {key:{op,w,...}}
 // ventanas de fluido (mapa de GyP, Ronda 2/2026, 19-nov-2026)
 const vent=new THREE.Group(); scene.add(vent); const ventLabs=[];
-(function(){ const FC={"Inmaduro":0xa3acb6,"Gas":0xf05252,"Gas condensado":0xf4d44d,"Petróleo":0x2fbf5d,"Petróleo pesado":0x1e7d3e,"Petróleo negro":0x2fbf5d,"Petróleo volátil":0xa6e86a,"Gas y condensados":0xf4d44d,"Gas húmedo":0xf79a3e,"Gas seco":0xf05252}; const seen={};
+(function(){ const FC={"Inmaduro":0xc9ccd1,"Gas":0xf08a6a,"Gas condensado":0xf5d47a,"Petróleo volátil":0xc8f07a,"Petróleo":0x9ccb6b,"Petróleo pesado":0x5f9a5a,"Petróleo negro":0x2fbf5d,"Gas y condensados":0xf4d44d,"Gas húmedo":0xf79a3e,"Gas seco":0xf05252}; const seen={};
   (D.F||[]).forEach(([n,c])=>{ const sg=[]; let L=0; const m2=c.length; for(let i=0;i<m2;i+=2){ const j2=(i+2)%m2; const dl=Math.hypot(c[j2]-c[i],c[j2+1]-c[i+1]); sg.push(c[i],0.72,c[i+1],c[j2],0.72,c[j2+1],L,L+dl); L+=dl } const l=fatLine(sg,FC[n]||0xffffff,1,1.6,2.2); vent.add(l);
     { const pts=[]; for(let i=0;i<m2;i+=2) pts.push(new THREE.Vector2(c[i],-c[i+1])); const fm=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)),new THREE.MeshBasicMaterial({color:FC[n]||0xffffff,transparent:true,opacity:0.35,depthWrite:false,side:THREE.DoubleSide})); fm.rotation.x=-Math.PI/2; fm.position.y=0.71; fm.renderOrder=2; vent.add(fm); (LS.ventF=LS.ventF||{ms:[]}).ms.push(fm.material) } (LS.vent=LS.vent||{ms:[],op0:1,w0:1.6}).ms.push(l.material);
-    if(!seen[n]){ seen[n]=1; let k=0; for(let i=0;i<c.length;i+=2) if(c[i+1]<c[k+1]) k=i; const i0=labs.length; lab("Ventana: "+n.toLowerCase(),"vent",c[k],1,c[k+1],700,null,0.6); labs[i0].el.style.color="#"+(FC[n]||0xffffff).toString(16).padStart(6,"0"); ventLabs.push(labs[i0]) } }) })();
+    if(!seen[n]){ seen[n]=1; let k=0; for(let i=0;i<c.length;i+=2) if(c[i+1]<c[k+1]) k=i; const FLp=(D.FL||{})[n]; const lx=FLp?FLp[0]:c[k], lz=FLp?FLp[1]:c[k+1]; const i0=labs.length; lab("Ventana: "+n.toLowerCase(),"vent",lx,1,lz,700,null,0.6); labs[i0].el.style.color="#"+(FC[n]||0xffffff).toString(16).padStart(6,"0"); ventLabs.push(labs[i0]) } }) })();
 // rutas, ríos y vías (IGN)
 const vias=new THREE.Group(); scene.add(vias); const viaLabs=[];
 (function(){ const V=D.V||{}; const RN={Col:"Río Colorado",Neg:"Río Negro",Neu:"Río Neuquén",Lim:"Río Limay",Agr:"Río Agrio"};
