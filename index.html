@@ -443,7 +443,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796218962";
+window.BV="1796219131";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -550,17 +550,22 @@ const wPickH=(()=>{ const c=document.createElement("canvas"); c.width=c.height=6
 const dimW=on=>{ [heads,wlines].forEach(o=>{ const m=o&&o.material; if(!m) return; if(m.__o==null){ m.__o=m.opacity; m.__t=m.transparent } m.transparent=true; m.opacity=on?Math.min(m.__o,0.18):m.__o; if(!on) m.transparent=m.__t; m.needsUpdate=true }) };
 function wellHL(i){ if(i==null||i<0){ wPick.visible=wPickH.visible=false; dimW(false); return } const a=lr[i]/3*3, e=(i+1<lr.length?lr[i+1]:lc.length); wPick.geometry.setAttribute("position",new THREE.Float32BufferAttribute(lp.slice(a,e),3)); wPick.geometry.computeBoundingSphere(); wPickH.position.set(hp[i*3],hp[i*3+1],hp[i*3+2]); wPick.visible=wPickH.visible=true; dimW(true) }
 window.wellHL=wellHL;
-// pre-selección: al pasar el mouse cerca de un pozo se resalta su traza y se ve el nombre
-{ const CV=renderer.domElement; const wHov=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.95,depthTest:false})); wHov.renderOrder=998; wHov.visible=false; scene.add(wHov);
-  const tip=document.createElement("div"); tip.id="wTip"; tip.hidden=true; document.body.appendChild(tip); let hi=-1, last=0, pend=null;
-  const hv=e=>{ pend=null; if(typeof hmode==="undefined"||hmode!=="sub"||!wlines.visible){ if(hi>=0){ hi=-1; wHov.visible=false; tip.hidden=true; CV.style.cursor="" } return }
+// pre-selección: con zoom cercano, al pasar el mouse cerca de un pozo se le dibuja un aura alrededor de la traza y se ve el nombre
+{ const CV=renderer.domElement; const aura=new THREE.Group(); aura.renderOrder=998; aura.visible=false; scene.add(aura);
+  const mA=new THREE.MeshBasicMaterial({color:0x8fe3ff,transparent:true,opacity:0.28,depthTest:false,depthWrite:false}), mC=new THREE.MeshBasicMaterial({color:0xe8fbff,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
+  const NEAR=38; const tip=document.createElement("div"); tip.id="wTip"; tip.hidden=true; document.body.appendChild(tip); let hi=-1, last=0, pend=null;
+  const clear=()=>{ aura.children.slice().forEach(m=>{ aura.remove(m); m.geometry.dispose() }); aura.visible=false };
+  const off=()=>{ if(hi>=0||aura.visible){ hi=-1; clear(); tip.hidden=true; CV.style.cursor="" } };
+  const build=(i,dist)=>{ clear(); const a=lr[i], b2=(i+1<lr.length?lr[i+1]:lc.length), P=lp.slice(a,b2), path=new THREE.CurvePath(); for(let k=0;k+5<P.length;k+=6){ const p0=new THREE.Vector3(P[k],P[k+1],P[k+2]), p1=new THREE.Vector3(P[k+3],P[k+4],P[k+5]); if(p0.distanceTo(p1)>1e-4) path.add(new THREE.LineCurve3(p0,p1)) } if(!path.curves.length) return;
+    const r=Math.max(0.012,dist*0.0042), seg=Math.min(400,path.curves.length*6); const t1=new THREE.Mesh(new THREE.TubeGeometry(path,seg,r*2.4,10,false),mA), t2=new THREE.Mesh(new THREE.TubeGeometry(path,seg,r*0.55,6,false),mC); t1.renderOrder=998; t2.renderOrder=999; aura.add(t1); aura.add(t2); aura.visible=true };
+  const hv=e=>{ pend=null; if(typeof hmode==="undefined"||hmode!=="sub"||!wlines.visible){ off(); return }
     const r=CV.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
-    let i=-1; const wh=ray.intersectObject(heads,false).sort((a,b)=>a.distanceToRay-b.distanceToRay)[0]; if(wh) i=wh.index; else { ray.params.Line.threshold=0.12; const lh=ray.intersectObject(wlines,false).filter(h=>segW[h.index>>1]>=0).sort((a,b)=>a.distanceToRay-b.distanceToRay)[0]; ray.params.Line.threshold=1; if(lh) i=segW[lh.index>>1] }
-    if(i!==hi){ hi=i; if(i<0){ wHov.visible=false; tip.hidden=true; CV.style.cursor=""; return } const a=lr[i], b2=(i+1<lr.length?lr[i+1]:lc.length); wHov.geometry.setAttribute("position",new THREE.Float32BufferAttribute(lp.slice(a,b2),3)); wHov.geometry.computeBoundingSphere(); wHov.visible=true; CV.style.cursor="pointer";
-      const w=wells[i]; tip.innerHTML="<b class=\"notr\">"+esc(w[0])+"</b><span class=\"notr\">"+esc(WD.con[w[4]]||"")+" · "+esc(WD.op[w[5]]||"")+"</span>"; tip.hidden=false }
-    if(i>=0){ tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px" } };
-  CV.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||e.buttons) { if(hi>=0){ hi=-1; wHov.visible=false; tip.hidden=true } return } const t=performance.now(); if(t-last<45){ if(!pend) pend=setTimeout(()=>hv(e),50); return } last=t; hv(e) });
-  CV.addEventListener("pointerleave",()=>{ hi=-1; wHov.visible=false; tip.hidden=true; CV.style.cursor="" }) }
+    let i=-1, pt=null; const wh=ray.intersectObject(heads,false).sort((a,b)=>a.distanceToRay-b.distanceToRay)[0]; if(wh){ i=wh.index; pt=wh.point } else { ray.params.Line.threshold=0.12; const lh=ray.intersectObject(wlines,false).filter(h=>segW[h.index>>1]>=0).sort((a,b)=>a.distanceToRay-b.distanceToRay)[0]; ray.params.Line.threshold=1; if(lh){ i=segW[lh.index>>1]; pt=lh.point } }
+    const dist=pt?cam.position.distanceTo(pt):1e9; if(i<0||dist>NEAR){ off(); return }
+    if(i!==hi){ hi=i; build(i,dist); CV.style.cursor="pointer"; const w=wells[i]; tip.innerHTML="<b class=\"notr\">"+esc(w[0])+"</b><span class=\"notr\">"+esc(WD.con[w[4]]||"")+" · "+esc(WD.op[w[5]]||"")+"</span>"; tip.hidden=false }
+    tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px" };
+  CV.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||e.buttons){ off(); return } const t=performance.now(); if(t-last<45){ if(!pend) pend=setTimeout(()=>hv(e),50); return } last=t; hv(e) });
+  CV.addEventListener("pointerleave",off); CV.addEventListener("wheel",()=>{ if(hi>=0) setTimeout(off,0) },{passive:true}) }
 window.wellFocus=i=>{ if(i==null||i<0) return; const W=new THREE.Vector3(hp[i*3],0,hp[i*3+2]); const r=cv.getBoundingClientRect();
   // punto de pantalla libre: debajo del panel de producción si tapa el centro
   let sx=r.left+r.width/2, sy=r.top+r.height/2; const px=document.getElementById("pdx"); if(px&&!px.hidden){ const q=px.getBoundingClientRect(); if(sx>q.left&&sx<q.right&&sy>q.top&&sy<q.bottom){ if(innerHeight-q.bottom>120) sy=(q.bottom+innerHeight)/2; else if(q.left>260) sx=q.left/2; else sx=(q.right+innerWidth)/2 } }
