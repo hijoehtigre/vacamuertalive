@@ -463,7 +463,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796228879";
+window.BV="1796229092";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -1849,6 +1849,10 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
       if(own&&y<r.top+TOPB&&!(tg.closest("button,input,a,select,textarea,summary,.mnb,label"))) return {el,d:"mv"};
       return null }
     return null };
+  // límite derecho: no pasar por debajo del panel de la derecha ni pegarse al borde (si no, después no se puede achicar)
+  const rLim=(id,left)=>{ let lim=innerWidth-10; const rp=document.getElementById("right"); if(id!=="right"&&rp&&!rp.hidden&&rp.offsetWidth&&getComputedStyle(rp).display!=="none"){ const q=rp.getBoundingClientRect(); if(q.left>left+260) lim=Math.min(lim,q.left-8) } return lim };
+  const fixW=()=>{ if(innerWidth<761) return; ["prod","top","act","ars","pym","rut","duc","pdx","cmp"].forEach(id=>{ const el=document.getElementById(id); if(!P[id]||!el||el.hidden||!el.offsetWidth) return; const r=el.getBoundingClientRect(), lim=rLim(id,r.left); if(r.right>lim+1&&lim-r.left>=240){ const p={l:Math.round(r.left),t:Math.round(r.top),w:Math.round(lim-r.left),h:Math.round(r.height)}; put(el,p); P[id]=p; save() } }) };
+  setTimeout(fixW,1500); addEventListener("resize",()=>setTimeout(fixW,50));
   let cz=""; const setCur=c=>{ if(c===cz) return; cz=c; document.documentElement.classList.toggle("rzC",!!c); document.documentElement.style.setProperty("--rzc",c||"auto") };
   let act=null;
   document.addEventListener("pointermove",e=>{ if(act||e.pointerType!=="mouse"||e.buttons) return; const h=hit(e.clientX,e.clientY,e.target); setCur(h?CUR[h.d]:"") },true);
@@ -1857,8 +1861,9 @@ window.I18NP=window.I18NP.concat([[/^([\d,]+)\.0$/g,"$1"],[/ de petróleo$/g," o
     e.preventDefault(); e.stopPropagation(); if(id==="prod"){ window.__prodMoved=1; el.classList.remove("dock") }
     const r=el.getBoundingClientRect(), x0=e.clientX, y0=e.clientY, mw=id==="right"?260:240, mh=id==="right"?120:60;
     act=h; el.classList.add("dragging"); put(el,{l:r.left,t:r.top,w:r.width,h:r.height});
+    const lim=rLim(id,r.left);
     const mv=ev=>{ const dx=ev.clientX-x0, dy=ev.clientY-y0; let l=r.left,t=r.top,w=r.width,hh=r.height;
-      if(h.d.includes("e")) w=Math.max(mw,Math.min(innerWidth-l,r.width+dx));
+      if(h.d.includes("e")) w=Math.max(mw,Math.min(lim-l,r.width+dx));
       if(h.d.includes("s")) hh=Math.max(mh,Math.min(innerHeight-t,r.height+dy));
       if(h.d.includes("w")){ w=Math.max(mw,Math.min(r.right,r.width-dx)); l=r.right-w }
       if(h.d.includes("n")){ hh=Math.max(mh,Math.min(r.bottom,r.height-dy)); t=r.bottom-hh }
