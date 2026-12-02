@@ -2,6 +2,64 @@
  "actualizado": "2026-12-01",
  "items": [
   {
+   "f": "2026-12-01",
+   "t": "Central Puerto da a Radius Energy una opción por hasta 13% de Patagonia Energy",
+   "comp": [
+    "Radius Energy"
+   ],
+   "vend": [
+    "Central Puerto"
+   ],
+   "b": [
+    "Aguada del Chivato - Aguada Bocarey",
+    "Corralera Noroeste"
+   ],
+   "pct": "Opción por hasta 13% del capital de Patagonia Energy (incluye a un grupo de empleados)",
+   "usd": null,
+   "usdt": "Sin precio informado",
+   "acre": null,
+   "acrec": false,
+   "tipo": "Corporativa",
+   "est": "Opción de compra firmada, no ejercida",
+   "ven": "Petróleo",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/central-puerto-suma-estadounidense-radius-energy-desarrollar-sus-bloques-vaca-muerta-n2185",
+   "r": "La opción figura en los estados contables de Central Puerto, que mantiene la operación de los bloques. Radius, con experiencia en el Pérmico, arma el equipo petrolero y trabaja en el desarrollo de las áreas.",
+   "tags": [
+    "Entrante nuevo",
+    "Opción"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "GyP lanza la Ronda 2/2026: diez áreas de gas seco",
+   "comp": [],
+   "vend": [
+    "GyP"
+   ],
+   "b": [
+    "Curamhuele",
+    "Loma Ranqueles",
+    "Parva Negra Oeste",
+    "Loma Ancha"
+   ],
+   "pct": "Asociación con GyP en diez áreas",
+   "usd": null,
+   "usdt": "Sin precio informado",
+   "acre": null,
+   "acrec": false,
+   "tipo": "Licitación",
+   "est": "Convocada; ofertas hasta el 7 de abril de 2027",
+   "ven": "Gas",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/neuquen-lanza-una-nueva-convocatoria-explorar-diez-areas-vaca-muerta-apuntadas-al-gas-n1263322",
+   "r": "Neuquén ofrece Curamhuele, Loma Ranqueles, Salinas del Huitrín Sur, Parva Negra Oeste, Cortadera Norte, Loma Ancha, Cerro Arena Sur, Huacalera Sur, Cerro Partido Norte y Santo Domingo I. Las ofertas deben cubrir exploración, producción, evacuación y comercialización del gas.",
+   "tags": [
+    "Ronda GyP",
+    "Gas"
+   ]
+  },
+  {
    "f": "2026-11-12",
    "t": "Tecpetrol compra 40% de Los Toldos I Sur a Pluspetrol y pasa a operar",
    "comp": [

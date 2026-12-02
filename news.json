@@ -25,6 +25,94 @@
    ]
   },
   {
+   "f": "2026-12-01",
+   "t": "GyP lanzó la Ronda 2/2026: diez áreas de gas seco, con ofertas hasta el 7 de abril",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/neuquen-lanza-una-nueva-convocatoria-explorar-diez-areas-vaca-muerta-apuntadas-al-gas-n1263322",
+   "r": "Neuquén convocó a asociarse con GyP en diez bloques de la ventana de gas seco: Curamhuele, Loma Ranqueles, Salinas del Huitrín Sur, Parva Negra Oeste, Cortadera Norte, Loma Ancha, Cerro Arena Sur, Huacalera Sur, Cerro Partido Norte y Santo Domingo I. Las ofertas se reciben hasta el 7 de abril de 2027 y deben incluir un plan de evacuación y comercialización del gas. La Ronda 1 había cerrado con ocho áreas adjudicadas por USD 410,8 millones.",
+   "b": [
+    "Curamhuele",
+    "Loma Ranqueles",
+    "Parva Negra Oeste",
+    "Loma Ancha"
+   ],
+   "k": "Ronda",
+   "e": [
+    "GyP"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "El comité del RIGI aprobó el proyecto de GeoPark por USD 1.068 millones",
+   "m": "El Cronista",
+   "u": "https://www.cronista.com/negocios/vaca-muerte-sigue-de-racha-y-suma-un-nuevo-rigi-la-colombiana-geopark-invertira-mas-de-us-1000-millones/",
+   "r": "Caputo confirmó la aprobación del desarrollo de Loma Jarillosa Este y Puesto Silva Oeste (GeoPark 90%, GyP 10%), con una meseta de 20 mil bbl/d en unos tres años y exportaciones de más de USD 400 millones anuales en el pico. Falta la resolución de Economía que formaliza el ingreso.",
+   "b": [
+    "Loma Jarillosa Este",
+    "Puesto Silva Oeste"
+   ],
+   "k": "RIGI",
+   "e": [
+    "GeoPark",
+    "GyP"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "Central Puerto le dio a Radius Energy una opción por hasta 13% de Patagonia Energy",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/central-puerto-suma-estadounidense-radius-energy-desarrollar-sus-bloques-vaca-muerta-n2185",
+   "r": "Patagonia Energy, la petrolera de Central Puerto, firmó una opción de compra sobre acciones propias a favor de la estadounidense Radius Energy (con experiencia en el Pérmico) y de un grupo de empleados, por hasta 13% del capital. Central Puerto mantiene la operación de Aguada del Chivato, Aguada Bocarey y Corralera Noroeste, tramita la concesión no convencional y prevé pedir el RIGI entre fin de 2026 y el primer trimestre de 2027, con un piso de USD 240 millones en dos años.",
+   "b": [
+    "Aguada del Chivato - Aguada Bocarey",
+    "Corralera Noroeste"
+   ],
+   "k": "M&A",
+   "e": [
+    "Central Puerto",
+    "Patagonia Energy",
+    "Radius Energy"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "Camuzzi venderá GNC para los sets de fractura con una planta de USD 12 millones",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/camuzzi-lleva-gnc-sets-fractura-una-planta-compresora-us-12-millones-n2176",
+   "r": "La distribuidora instalará una planta compresora sobre la Ruta 8 y el gasoducto Neuba II, con 240 mil m³/d iniciales ampliables a 1 MMm³/d y seis tráileres de alta presión. Estaría operativa en el segundo semestre de 2027 y promete un costo de energía de alrededor de un tercio del gasoil.",
+   "b": [],
+   "k": "Operaciones",
+   "e": [
+    "Camuzzi"
+   ]
+  },
+  {
+   "f": "2026-12-01",
+   "t": "La Angostura Sur I sumó 11 mil bbl/d en octubre, más que todo el crecimiento de Neuquén",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/la-angostura-sur-i-sumo-mas-barriles-todo-crecimiento-petrolero-neuquen-octubre-n2174",
+   "r": "El bloque de YPF pasó de 50.951 a 62.003 bbl/d, contra una suba provincial de 9.840 bbl/d. También crecieron La Angostura Sur II (+2.571) y Mata Mora Norte (+3.240), mientras que cayeron Rincón de Aranda (-4.437, a 21.670), Bandurria Sur (-3.281) y Bajo del Toro Norte (-2.386).",
+   "b": [
+    "La Angostura Sur I",
+    "La Angostura Sur II",
+    "Mata Mora Norte",
+    "Bajo del Choique-La Invernada",
+    "Cruz de Lorena",
+    "Bajada del Palo Oeste",
+    "Rincón de Aranda",
+    "Bandurria Sur",
+    "Bajo del Toro Norte",
+    "Lindero Atravesado",
+    "Loma Campana"
+   ],
+   "k": "Producción",
+   "e": [
+    "YPF",
+    "Phoenix",
+    "Pampa Energía"
+   ]
+  },
+  {
    "f": "2026-11-30",
    "t": "Se firmó la FID de Argentina LNG: USD 50.750 millones, YPF 36%, Eni y XRG 32% cada una",
    "m": "Infobae",
@@ -95,6 +183,54 @@
    "k": "Ductos",
    "e": [
     "TGN"
+   ]
+  },
+  {
+   "f": "2026-11-30",
+   "t": "La planta separadora de Argentina LNG en Cutral Co y Plaza Huincul arranca en febrero",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/figueroa-le-puso-fecha-planta-separadora-argentina-lng-construccion-cutral-co-plaza-huincul-arranca-febrero-n2168",
+   "r": "Figueroa anunció que la obra, de USD 7.000 millones según la provincia, empleará a unas 5.000 personas durante dos años. Desde ahí saldrán un gasoducto de 48 pulgadas y un poliducto de 24 pulgadas de 524 km hasta la costa rionegrina, donde las obras empezarían a mediados de 2027.",
+   "b": [
+    "Aguada Villanueva Norte",
+    "Las Tacanas I",
+    "Meseta Buena Esperanza",
+    "Meseta Buena Esperanza II"
+   ],
+   "k": "GNL",
+   "e": [
+    "YPF",
+    "Eni",
+    "XRG"
+   ]
+  },
+  {
+   "f": "2026-11-30",
+   "t": "Cómo se financia Argentina LNG: 70% deuda, puente de hasta USD 5.000 millones y garantía de YPF",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/como-financia-argentina-lng-cartas-bancos-us-4500-millones-prestamo-puente-us-5000-m-lineas-ypf-us-2000-m-n2164",
+   "r": "La primera etapa necesita USD 15.500 millones de préstamos. Hay cartas de bancos por hasta USD 4.500 millones sin cobertura de agencias, un préstamo puente de USD 4.000 a 5.000 millones y una propuesta no vinculante del EXIM de hasta USD 6.000 millones. YPF aporta líneas por USD 2.000 millones y una garantía corporativa de unos USD 7.600 millones; la deuda de largo plazo se firmaría en 2027.",
+   "b": [],
+   "k": "Financiamiento",
+   "e": [
+    "YPF",
+    "Eni",
+    "XRG"
+   ]
+  },
+  {
+   "f": "2026-11-30",
+   "t": "La alemana SEFE quiere más GNL argentino además de su contrato con Southern Energy",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/la-alemana-sefe-va-mas-gnl-argentino-estamos-apenas-comienzo-dijo-su-vicepresidente-buenos-aires-n2170",
+   "r": "SEFE ya tiene comprometidas 2 millones de toneladas anuales por ocho años desde octubre de 2027, más del 80% de la capacidad del Hilli Episeyo, y busca sumar volumen. Southern Energy (PAE, YPF, Pampa, Harbour y Golar) todavía tiene unas 4 millones de toneladas para colocar entre el saldo del Hilli y el segundo buque.",
+   "b": [],
+   "k": "GNL",
+   "e": [
+    "SEFE",
+    "Southern Energy",
+    "PAE",
+    "Golar LNG"
    ]
   },
   {
@@ -526,6 +662,46 @@
    ]
   },
   {
+   "f": "2026-11-25",
+   "t": "Los pozos ya superan los 7.000 metros y se perforan en 15 días promedio",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/los-pozos-vaca-muerta-ya-superan-los-7000-metros-y-se-perforan-15-dias-n1262290",
+   "r": "Hay cinco pozos programados por encima de 7.000 metros, cuatro de YPF y uno de Chevron, con un máximo previsto de 7.900 metros en La Angostura y 7.488 metros ya perforados en La Amarga Chica. En el tercer trimestre 42 equipos hicieron 138 pozos y se proyectan unos 540 en todo 2026.",
+   "b": [
+    "La Amarga Chica",
+    "Bajo del Choique-La Invernada",
+    "La Calera",
+    "Charco del Palenque",
+    "Puesto Rojas"
+   ],
+   "k": "Operaciones",
+   "e": [
+    "YPF",
+    "Chevron",
+    "Pluspetrol",
+    "Tango Energy",
+    "PCR"
+   ]
+  },
+  {
+   "f": "2026-11-25",
+   "t": "La Escalonada y Rincón la Ceniza: el tercer RIGI del Hub Norte, por unos USD 23.000 millones",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/la-escalonada-rincon-ceniza-proyecto-us-23000-millones-ypf-completara-sus-tres-rigi-hub-norte-n2137",
+   "r": "Es el proyecto que a YPF le falta presentar: unos 1.150 pozos en 26 años, meseta de 110 mil bbl/d desde 2031 y 22 MMm³/d de gas. Los socios son Shell 45%, YPF 25%, Pluspetrol 20% y GyP 10%.",
+   "b": [
+    "La Escalonada",
+    "Rincón la Ceniza"
+   ],
+   "k": "RIGI",
+   "e": [
+    "YPF",
+    "Shell",
+    "Pluspetrol",
+    "GyP"
+   ]
+  },
+  {
    "f": "2026-11-24",
    "t": "YPF y Chevron pidieron el RIGI para Narambuena por USD 11.688 millones",
    "m": "iProfesional",
@@ -539,6 +715,16 @@
     "YPF",
     "Chevron"
    ]
+  },
+  {
+   "f": "2026-11-24",
+   "t": "El Senado dio media sanción a la ley de arenas: la brecha logística supera USD 1.100 millones al año",
+   "m": "Ámbito",
+   "u": "https://www.ambito.com/energia/arenas-vaca-muerta-una-ley-puede-cerrar-una-brecha-us1650-millones-anuales-n6348660",
+   "r": "El proyecto se votó 42 a 24 el 20 de noviembre. La arena cuesta unos USD 22 por tonelada en la cantera de Entre Ríos y llega a USD 160 en locación, contra unos USD 60 en el Pérmico; con una demanda de 10 a 12 millones de toneladas hacia 2030 la brecha podría acercarse a USD 1.650 millones.",
+   "b": [],
+   "k": "Logística",
+   "e": []
   },
   {
    "f": "2026-11-23",
@@ -565,6 +751,56 @@
    "k": "Producción",
    "e": [
     "Pampa Energía"
+   ]
+  },
+  {
+   "f": "2026-11-23",
+   "t": "Quién tiene los 49 equipos de perforación: YPF concentra 21",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/radiografia-perforadores-quien-tiene-y-donde-estan-los-equipos-vaca-muerta-n1262088",
+   "r": "Al 18 de noviembre había 49 equipos activos: YPF 21, Vista 5, Tecpetrol 4, Pluspetrol 4, Phoenix 3, Pampa 3, PAE 2, Chevron 2 y uno cada una Shell, Tango y GeoPark. Por contratista lideran H&P (15), Nabors (14) y DLS Archer (8); se esperan 50 equipos durante 2027.",
+   "b": [
+    "La Amarga Chica",
+    "Loma Campana",
+    "Bajada del Palo Este",
+    "Bajada del Palo Oeste",
+    "Bajo del Choique-La Invernada",
+    "Bandurria Sur",
+    "Loma Amarilla Sur",
+    "La Escalonada",
+    "Bajo del Toro",
+    "Confluencia Sur",
+    "El Mangrullo",
+    "Fortín de Piedra",
+    "Charco del Palenque",
+    "Águila Mora",
+    "Aguada Pichana Oeste",
+    "Rincón de Aranda",
+    "Bajada de Añelo",
+    "La Calera",
+    "Coirón Amargo Sur Este",
+    "Puesto Rojas"
+   ],
+   "k": "Operaciones",
+   "e": [
+    "YPF",
+    "Vista",
+    "Tecpetrol",
+    "Pluspetrol",
+    "Phoenix",
+    "Pampa Energía"
+   ]
+  },
+  {
+   "f": "2026-11-23",
+   "t": "Las pymes de Añelo denuncian rebajas de contratos y demoras en los pagos",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/vaca-muerta/pymes-vaca-muerta-denuncian-rebajas-contratos-y-demoras-los-pagos-el-reclamo-ceisa-n1262300",
+   "r": "La cámara CEISA pidió a las operadoras un anticipo financiero del 20% para iniciar trabajos, conocer la planificación del primer trimestre de 2027 y una mesa con el gobierno neuquino por el Compre Neuquino.",
+   "b": [],
+   "k": "Mercado",
+   "e": [
+    "CEISA"
    ]
   },
   {
@@ -625,6 +861,18 @@
    ]
   },
   {
+   "f": "2026-11-19",
+   "t": "TGS completó la mitad de la ampliación del Perito Moreno y habilitó el primer loop",
+   "m": "Más Energía (LM Neuquén)",
+   "u": "https://mase.lmneuquen.com/gas/tgs-ya-completo-el-50-la-ampliacion-y-habilito-el-primer-loop-del-gasoducto-perito-moreno-n1261854",
+   "r": "La obra suma 14 MMm³/d y lleva el gasoducto de 21 a 35 MMm³/d; las transferencias de invierno a TGN pasarían de unos 7 a 16 MMm³/d. La nueva capacidad tiene que estar operativa el 1 de mayo.",
+   "b": [],
+   "k": "Ductos",
+   "e": [
+    "TGS"
+   ]
+  },
+  {
    "f": "2026-11-18",
    "t": "VMOS cargará su primer buque en Punta Colorada a fines de marzo",
    "m": "Shale24",
@@ -658,6 +906,22 @@
     "YPF",
     "Vista",
     "Pampa Energía"
+   ]
+  },
+  {
+   "f": "2026-11-16",
+   "t": "Diez operadoras ofrecen USD 24,6 millones en riego para descontar el nuevo canon del agua",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/diez-petroleras-comprometen-us-246-millones-riego-acceder-descuentos-nuevo-canon-agua-neuquen-n2066",
+   "r": "El Decreto 792/2026 ató el canon del agua de fractura al gasoil: hoy ronda USD 4,50 por m³ y sube a unos USD 5,41 desde el 1 de enero de 2027. Las operadoras pueden bajar el aumento con proyectos agroindustriales (11 presentados, 903 hectáreas) y con pilotos de reúso de al menos 10% del agua de fractura.",
+   "b": [
+    "Bajo del Choique-La Invernada"
+   ],
+   "k": "Regulación",
+   "e": [
+    "Pluspetrol",
+    "GyP",
+    "Bentia"
    ]
   },
   {
@@ -921,6 +1185,23 @@
    ]
   },
   {
+   "f": "2026-10-21",
+   "t": "Neuquén acordó con TotalEnergies un bono de USD 150 millones por San Roque",
+   "m": "ADNSUR",
+   "u": "https://www.adnsur.com.ar/pulso-energetico/figueroa-acordo-un-bono-millonario-con-totalenergies-por-la-inversion-rigi-en-san-roque_a6ad8242b653ae36a701461ae",
+   "r": "Figueroa dijo en la AOG Patagonia que los términos económicos están cerrados para convertir el área de 1.040 km² en no convencional, con un plan de shale oil de USD 5.000 millones que iría al RIGI. La firma depende de un trámite legal ligado a la participación de Harbour; la concesión convencional vence a fines de noviembre de 2027.",
+   "b": [
+    "San Roque"
+   ],
+   "k": "Regulación",
+   "e": [
+    "TotalEnergies",
+    "YPF",
+    "Harbour",
+    "PAE"
+   ]
+  },
+  {
    "f": "2026-10-19",
    "t": "Aprobado el RIGI de Pluspetrol para Bajo del Choique por USD 12.240 millones",
    "m": "El Economista",
@@ -963,6 +1244,23 @@
    "k": "Regulación",
    "e": [
     "Phoenix"
+   ]
+  },
+  {
+   "f": "2026-10-05",
+   "t": "Tango perforó su primer pozo shale en Charco del Palenque",
+   "m": "Shale24",
+   "u": "https://www.shale24.com/oil-gas/tango-energy-perforo-su-primer-pozo-vaca-muerta-espera-producir-rio-negro-diciembre-n1791",
+   "r": "Es el primero de un pad de cuatro pozos con una inversión piloto de USD 66 millones, con rama de 3.500 metros y unas 50 etapas. Tango (50%, socio de Vista) esperaba los primeros barriles en diciembre y apunta a 60 mil bbl/d en sus tres concesiones rionegrinas, con un RIGI proyectado de USD 1.000 millones.",
+   "b": [
+    "Charco del Palenque",
+    "Entre Lomas",
+    "Jarilla Quemada"
+   ],
+   "k": "Operaciones",
+   "e": [
+    "Tango Energy",
+    "Vista"
    ]
   },
   {
