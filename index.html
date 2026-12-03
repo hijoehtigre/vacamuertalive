@@ -472,7 +472,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796301389";
+window.BV="1796303147";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -969,7 +969,7 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
 (()=>{ const PMg=new THREE.Group(); scene.add(PMg); const L=(D.PM||[]).filter(d=>d.c!=="L"); const pos={oil:[],gas:[],Y:[]}; const vis={oil:true,gas:true,Y:false}; const G={}; const kOf=d=>d.c==="Y"?"Y":(d.f==="gas"?"gas":"oil"); const any=()=>vis.oil||vis.gas||vis.Y;
   L.forEach(d=>{ d.w=d.p.map(c=>{ const q=P(c[0],c[1]); return [q[0],q[1]] }); const a=pos[kOf(d)]; let Ls=0; for(let i=1;i<d.w.length;i++){ const l=Math.hypot(d.w[i][0]-d.w[i-1][0],d.w[i][1]-d.w[i-1][1]); a.push(d.w[i-1][0],1.25,d.w[i-1][1],d.w[i][0],1.25,d.w[i][1],Ls,Ls+l); Ls+=l } });
   [["oil",0x8fe39a],["gas",0xff8f7a],["Y",0xe3cf8a]].forEach(([k,c])=>{ if(!pos[k].length) return; const l=fatLine(pos[k],c,0.85,1.3,0); l.frustumCulled=false; l.material.uniforms.zf.value=1; l.visible=vis[k]; G[k]=l; PMg.add(l) });
-  window.pmSet=(k,on)=>{ vis[k]=on; if(G[k]) G[k].visible=on; if(!on) tip.hidden=true }; window.pmOn=on=>window.pmSet("Y",on);
+  window.pmSet=(k,on)=>{ vis[k]=on; if(G[k]) G[k].visible=on; if(!on) tip.hidden=true }; window.pmOn=on=>window.pmSet("Y",on); window.pmSty=(k,op,w)=>{ const l=G[k]; if(l){ l.material.uniforms.op.value=0.85*op; l.material.uniforms.w.value=1.3*w } };
   const tip=document.createElement("div"); tip.id="pmTip"; tip.hidden=true; document.body.appendChild(tip);
   const near=(cx,cy)=>{ if(!any()) return null; const r=cv.getBoundingClientRect(), v=new THREE.Vector3(); let best=null, bd=7;
     for(const d of L){ if(!vis[kOf(d)]) continue; let px=null,py=null; for(const w of d.w){ v.set(w[0],1.25,w[1]).project(cam); if(v.z>1){ px=null; continue } const sx=(v.x+1)/2*r.width+r.left, sy=(1-v.y)/2*r.height+r.top;
@@ -1533,7 +1533,7 @@ function applyBlkOp(){ const sub=!!window.__sub, RA=window.RIGON||{}, AO=!!windo
 const pipeGeo={};
 function applySty(k){ const S=STY[k], op=S.op/100, w=(S.w||100)/100;
   if(k==="blk"||k==="anon") applyBlkOp();
-  else if(k==="oil"||k==="gas"){ pipes.filter(p=>p.f===k).forEach(p=>{ p.tube.material.opacity=p.op0*op; p.inst.material.opacity=op; if(Math.abs(p.rad-p.rad0*w)>1e-6){ p.rad=p.rad0*w; const g=p.tube.geometry; p.tube.geometry=new THREE.TubeGeometry(p.curve,p.tseg,p.rad,8,false); g.dispose() } }) }
+  else if(k==="oil"||k==="gas"){ pipes.filter(p=>p.f===k).forEach(p=>{ p.tube.material.opacity=p.op0*op; p.inst.material.opacity=op; if(Math.abs(p.rad-p.rad0*w)>1e-6){ p.rad=p.rad0*w; const g=p.tube.geometry; p.tube.geometry=new THREE.TubeGeometry(p.curve,p.tseg,p.rad,8,false); g.dispose() } }); if(window.pmSty) window.pmSty(k,op,w) }
   else if(k!=="vent"&&k!=="ventF"&&k[0]==="v"&&LS[k]){ LS[k].m.uniforms.op.value=LS[k].op0*op; LS[k].m.uniforms.w.value=LS[k].w0*w }
   else if(k==="vent"&&LS.vent){ LS.vent.ms.forEach(m=>{ m.uniforms.op.value=op; m.uniforms.w.value=1.6*w }) }
   else if(k==="ventF"&&LS.ventF){ const o2=op*(window.RELON?0.5:1); LS.ventF.ms.forEach(m=>{ m.opacity=o2; m.visible=o2>0 }) }
