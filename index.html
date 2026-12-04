@@ -501,7 +501,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796397381";
+window.BV="1796397541";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -1310,7 +1310,7 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
   function add(it){ if(IT.length>=MAX||IT.some(x=>key(x)===key(it))) return; it.c=COL.find(c=>!IT.some(x=>x.c===c)); IT.push(it); hashSave(); draw() }
   window.cmpRedraw=()=>{ try{ if(IT.length) draw() }catch(_){} };
   window.cmpAdd=(k,v)=>{ if(k==="w"){ const i=typeof v==="number"?v:wells.findIndex(w=>w[0]===v); if(i>=0) add({k:"w",w:i}); return } if(k==="b"){ const b=typeof v==="object"?v:BLK.find(x=>nrm(x.n)===nrm(v)); if(b) add({k:"b",b}) } else if(OPS.includes(v)) add({k:"e",o:v}) };
-  function hashSave(){ try{ const h=IT.map(key).join("|"); history.replaceState(null,"",h?"#cmp="+encodeURIComponent(h):location.pathname+location.search) }catch(_){} }
+  function hashSave(force){ if(!force){ try{ if(/^#cmp=/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search) }catch(_){} return } try{ const h=IT.map(key).join("|"); history.replaceState(null,"",h?"#cmp="+encodeURIComponent(h):location.pathname+location.search) }catch(_){} }
   const opOfIt=it=>{ if(it.k==="e") return it.o; if(it.k==="b") return it.b.op||""; const o=WD.op[wells[it.w][5]]||""; return OPC[o]?o:((wb[it.w]&&wb[it.w].op)||o) };
   function recolor(){ const cnt={}; IT.forEach(it=>{ const o=opOfIt(it)||"?"; const k=cnt[o]=(cnt[o]==null?0:cnt[o]+1); const c=new THREE.Color(opc(o)), h={}; c.getHSL(h); c.setHSL(h.h,Math.min(0.85,Math.max(0.5,h.s)),[0.6,0.78,0.42,0.88,0.34][k%5]); it.c="#"+c.getHexString(); it.d=["","8 4","2 3","10 3 2 3","5 5"][k%5] }) }
   function draw(){ recolor(); const tray=document.getElementById("cmT"), body=document.getElementById("cmB");
@@ -1345,7 +1345,7 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
     document.getElementById("cmE").onclick=()=>{ const q=v=>{ v=v==null?"":String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v }; const out=["serie,tipo,mes,petroleo_m3_d,petroleo_bbl_d,gas_miles_m3_d"]; C.forEach(x=>{ const hh=x.c.h; if(!hh) return; for(let j=0;j<hh.oil.length;j++){ if(!hh.oil[j]&&!hh.gas[j]) continue; out.push([nmIt(x.it),x.it.k==="b"?"bloque":x.it.k==="w"?"pozo":(wiC?"empresa (neto WI%)":"empresa (operado)"),ymI(hh.s+j),hh.oil[j].toFixed(1),(hh.oil[j]*6.2898).toFixed(0),hh.gas[j].toFixed(1)].map(q).join(",")) } });
       out.push(""); out.push(["indicador"].concat(C.map(x=>nmIt(x.it))).map(q).join(",")); rows.forEach(([t,f])=>out.push([t].concat(C.map((x,i)=>String(f(x,i)).replace(/<[^>]+>/g,""))).map(q).join(",")));
       const csv="﻿"+out.join("\n"), nm="vaca_muerta_comparacion.csv"; window.saveCSV(nm,csv) };
-    document.getElementById("cmL").onclick=async()=>{ hashSave(); const u="https://vacamuertalive.com/"+location.hash; try{ await navigator.clipboard.writeText(u); document.getElementById("cmM").textContent="Link copiado" }catch(_){ document.getElementById("cmM").textContent=u } } }
+    document.getElementById("cmL").onclick=async()=>{ hashSave(true); const u="https://vacamuertalive.com/"+location.hash; try{ await navigator.clipboard.writeText(u); document.getElementById("cmM").textContent="Link copiado" }catch(_){ document.getElementById("cmM").textContent=u } } }
   // buscador del comparador
   function sug(){ const q=nb(document.getElementById("cmQ").value.trim()), out=document.getElementById("cmS"); if(q.length<2){ out.innerHTML=""; out.hidden=true; return }
     const qq=q.replace(/[^a-z0-9]/g,""), hit=n=>{ const a=nb(n); if(a.startsWith(q)||a.split(/[\s.\-_/()]+/).some(w=>w.startsWith(q))) return 2; return (a.includes(q)||a.replace(/[^a-z0-9]/g,"").includes(qq))?1:0 };
@@ -1386,12 +1386,12 @@ window.showPym=function(t){ tabSet(false); if(window.bxOpen&&!window.__home) win
   let tW=0, pB=null; window.cmpOnWell=i=>{ if(el.hidden||i==null||i<0) return; tW=Date.now(); if(pB){ clearTimeout(pB); pB=null } add({k:"w",w:i}) };
   window.cmpOnBlock=b=>{ if(el.hidden||!b||b.anon) return; if(Date.now()-tW<700) return; if(pB) clearTimeout(pB); pB=setTimeout(()=>{ pB=null; if(Date.now()-tW<700) return; window.cmpAdd("b",b) },250) };
   const set=o=>{ el.hidden=!o; bt.setAttribute("aria-pressed",o); if(o){ init(); draw() } };
-  bt.onclick=e=>{ e.stopPropagation(); const o=el.hidden; set(o); if(o){ [["act","xA"],["duc","xD"],["ars","xAr"],["rut","xRt"],["pym","xPy"],["pdx","xPx"]].forEach(([p,x])=>{ const qq=document.getElementById(p); if(qq&&!qq.hidden){ const xb=document.getElementById(x); if(xb) xb.click() } }) } };
+  bt.onclick=e=>{ e.stopPropagation(); const o=el.hidden; if(o){ IT.length=0; hashSave() } set(o); if(o){ [["act","xA"],["duc","xD"],["ars","xAr"],["rut","xRt"],["pym","xPy"],["pdx","xPx"]].forEach(([p,x])=>{ const qq=document.getElementById(p); if(qq&&!qq.hidden){ const xb=document.getElementById(x); if(xb) xb.click() } }) } };
   document.getElementById("xCm").onclick=e=>{ e.stopPropagation(); set(false) };
   document.getElementById("mCm").onclick=e=>{ e.stopPropagation(); const m=el.classList.toggle("min"); e.currentTarget.setAttribute("aria-expanded",!m) };
   document.getElementById("cmClr").onclick=e=>{ e.stopPropagation(); IT.length=0; hashSave(); draw() };
   // link compartido: #cmp=b:Loma Campana|e:Vista
-  try{ const m=location.hash.match(/^#cmp=(.+)$/); if(m){ const op=()=>document.body.classList.contains("ready")?setTimeout(()=>{ try{ decodeURIComponent(m[1]).split("|").forEach(x=>{ const k=x.slice(0,1), v=x.slice(2); window.cmpAdd(k,v) }) }catch(_){} set(true) },200):setTimeout(op,150); op() } }catch(_){}
+  try{ const m=location.hash.match(/^#cmp=(.+)$/); if(m){ const op=()=>document.body.classList.contains("ready")?setTimeout(()=>{ try{ decodeURIComponent(m[1]).split("|").forEach(x=>{ const k=x.slice(0,1), v=x.slice(2); window.cmpAdd(k,v) }) }catch(_){} set(true); hashSave() },200):setTimeout(op,150); op() } }catch(_){}
 })();
 (function(){ const el=document.getElementById("pym"), bt=document.getElementById("bPy"); let done=false;
   const hb=(rows,unit)=>{ const mx=Math.max(...rows.map(r=>r[1])); return rows.map(r=>"<div class=\"hb\"><span>"+esc(r[0])+"</span><i style=\"width:"+(r[1]/mx*100).toFixed(1)+"%\"></i><span class=\"v\">"+fmt(r[1],0)+unit+"</span></div>").join("") };
@@ -1758,7 +1758,7 @@ const chipRow=(title,dim,arr,max)=>{ const top=arr.slice(0,max||99); if(FL[dim]&
 const tabSet=t=>{ const k=t===true?"n":t===false?"f":t; curTab=k; [["tF","f"],["tN","n"],["tM","m"]].forEach(([id,v])=>document.getElementById(id).setAttribute("aria-pressed",k===v)) };
 
 const BX={T:document.getElementById("top"),R:document.getElementById("right")};
-let BS={}; try{BS=JSON.parse(localStorage.getItem("vmBox")||"{}")}catch(e){}
+let BS={}; try{BS=JSON.parse(localStorage.getItem("vmBox")||"{}")}catch(e){} BS.mR=false;
 const bxSave=()=>{try{localStorage.setItem("vmBox",JSON.stringify(BS))}catch(e){}};
 function bxApply(){ ["T","R"].forEach(k=>{ const mi=!!BS["m"+k], wi=!!BS["w"+k]; BX[k].classList.toggle("min",mi); BX[k].classList.toggle("wide",wi);
   const m=document.getElementById("m"+k), w=document.getElementById("w"+k); m.textContent=mi?"+":"–"; m.title=mi?"Expandir la caja":"Achicar la caja"; m.setAttribute("aria-expanded",!mi); w.setAttribute("aria-pressed",wi); w.title=wi?"Volver al ancho normal":"Ensanchar la caja"; }) }
