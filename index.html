@@ -21,9 +21,11 @@
 <meta name="twitter:title" content="VM - Argentina Shale">
 <meta name="twitter:image" content="https://vacamuertalive.com/og.jpg">
 
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <style>
 /* Plan: una sola escena nocturna a pantalla completa. Controles arriba a la izquierda, ficha a la derecha, ayuda abajo. Tema único, oscuro. */
 :root{ --bg:#07101a; --panel:rgba(13,24,36,.9); --ink:#e9f0f4; --muted:#9db0bd; --line:#27394a; --oil:#3ddc84; --gas:#ff6b57; --accent:#5cc8ff;
@@ -58,6 +60,7 @@ button.oil{border-left:4px solid var(--oil)} button.gas{border-left:4px solid va
 #tgl button[aria-pressed="true"]{background:#e9f0f4;border-color:#e9f0f4;color:#04121c}
 .mn{font-family:var(--display);font-weight:700;font-size:13px;line-height:1;padding:5px 9px;background:transparent;flex:none}
 #top{position:absolute}#top>.mnb{position:absolute;top:8px;right:8px;display:flex;gap:4px}#top h1{padding-right:70px}
+.vmH{display:flex;align-items:center;gap:9px}.vmLogo{width:20px;height:28px;flex:none}.vmBoot{width:46px;height:64px;display:block;margin:0 auto 12px}
 #top.min .sub,#top.min .row{display:none}#top.min{padding:9px 12px}
 #tabs .mn{flex:none;padding:5px 9px;font-size:13px}
 #right.min #info{display:none}#right.min #caps{display:none}#right.min{max-height:none}
@@ -449,7 +452,7 @@ body.escDr,body.escDr *{cursor:grabbing!important}canvas.escMe{cursor:crosshair!
 #pmTip{position:fixed;z-index:50;padding:3px 8px;border-radius:6px;background:rgba(12,20,28,.94);border:1px solid var(--line);color:#e6edf2;font-size:11.5px;pointer-events:none;white-space:nowrap}#pmTip[hidden]{display:none}canvas.pmHov{cursor:pointer}
 </style>
 </head>
-<body><div id="boot" aria-live="polite"><div><b>Vaca Muerta live</b><span>Loading data sets…</span><i><em id="bootF"></em></i><button id="bootGo" hidden>Entrar</button></div></div><script>
+<body><div id="boot" aria-live="polite"><div><svg class="vmLogo vmBoot" viewBox="10 2 44 62" aria-hidden="true"><defs><clipPath id="vmC2"><path id="vmP2" d="M32 4C32 4 12 28 12 42A20 20 0 0 0 52 42C52 28 32 4 32 4Z"/></clipPath></defs><g clip-path="url(#vmC2)"><rect width="64" height="64" fill="#2fbf5d"/><use href="#vmP2" fill="#c8f07a" transform="translate(-4 3)"/><use href="#vmP2" fill="#f5d47a" transform="translate(-8 6)"/><use href="#vmP2" fill="#f79a3e" transform="translate(-12 9)"/><use href="#vmP2" fill="#f05252" transform="translate(-16 12)"/></g></svg><b>Vaca Muerta live</b><span>Loading data sets…</span><i><em id="bootF"></em></i><button id="bootGo" hidden>Entrar</button></div></div><script>
 window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blob([data],{type:"text/csv;charset=utf-8"}); const mob=innerWidth<761||matchMedia("(pointer:coarse)").matches; if(mob&&navigator.canShare){ try{ const f=new File([blob],name,{type:"text/csv"}); if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); return } }catch(e){ if(e&&e.name==="AbortError") return } } try{ const dl=window.claude&&window.claude.use?await Promise.race([window.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),1500))]):null; if(dl){ await dl.save({filename:name,data:data}); return } }catch(_){} const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000) };
 (function(){ const AC=window.AudioContext||window.webkitAudioContext; let ac=null;
   // sonido propio de entrada: graves que crecen, aire que sube y un acorde brillante con eco
@@ -467,7 +470,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="tgl"><button id="tL" aria-pressed="true" aria-controls="top">Field Selection</button><button id="tNm" aria-controls="right">Noticias</button><button id="tR" aria-pressed="true" aria-controls="right">Layers y configuración</button></div>
 <div class="ui" id="top">
   <div class="mnb"><button class="mn" id="wT" title="Ensanchar la caja" aria-pressed="false">⤢</button><button class="mn" id="mT" title="Achicar la caja" aria-expanded="true">–</button></div>
-  <div><h1>Vaca Muerta live</h1><p id="h1s">Petróleo y gas, <b>exclusivamente</b> shale</p><p id="h1t"><i>Producción, noticias, M&amp;A y datasets de hidrocarburos y energía. Información <b>abierta</b> para la industria.</i></p><div id="qs" hidden></div></div>
+  <div><h1 class="vmH"><svg class="vmLogo" viewBox="10 2 44 62" aria-hidden="true"><defs><clipPath id="vmC1"><path id="vmP1" d="M32 4C32 4 12 28 12 42A20 20 0 0 0 52 42C52 28 32 4 32 4Z"/></clipPath></defs><g clip-path="url(#vmC1)"><rect width="64" height="64" fill="#2fbf5d"/><use href="#vmP1" fill="#c8f07a" transform="translate(-4 3)"/><use href="#vmP1" fill="#f5d47a" transform="translate(-8 6)"/><use href="#vmP1" fill="#f79a3e" transform="translate(-12 9)"/><use href="#vmP1" fill="#f05252" transform="translate(-16 12)"/></g></svg><span>Vaca Muerta live</span></h1><p id="h1s">Petróleo y gas, <b>exclusivamente</b> shale</p><p id="h1t"><i>Producción, noticias, M&amp;A y datasets de hidrocarburos y energía. Información <b>abierta</b> para la industria.</i></p><div id="qs" hidden></div></div>
   <div class="row" id="rH"><span>Altura</span></div>
   <div class="row" id="rV"><span>Ir a</span></div>
   <div class="row" id="rT"><span>Volar con</span></div>
@@ -490,7 +493,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796349048";
+window.BV="1796388083";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
