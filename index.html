@@ -506,7 +506,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796523792";
+window.BV="1796524116";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -2179,9 +2179,9 @@ window.I18NP=(window.I18NP||[]).concat([[/^Sumá hasta (\d+) más: buscá o arra
 })();</script>
 <script>(function(){ const x=document.createElement("button"); x.id="venX"; x.type="button"; x.textContent="✕"; x.title="Apagar las ventanas de fluido (se prenden desde Layers & Settings)"; x.setAttribute("aria-label","Apagar las ventanas de fluido"); document.body.appendChild(x);
   const ck=()=>{ const r=[...document.querySelectorAll("#capL label")].find(l=>l.textContent.includes("Ventanas de fluido")); return r&&r.querySelector("input[type=checkbox]") };
-  let end=0, raf=0, done=false; const tick=()=>{ raf=0; const c=ck(); if(Date.now()>end||!c||!c.checked){ x.classList.remove("in"); return } const p=window.__ventTL&&window.__ventTL(); if(p){ const L=Math.max(8,Math.min(innerWidth-32,p[0]-12)), T=Math.max(60,Math.min(innerHeight-170,p[1]-12)); x.style.transform="translate("+Math.round(L)+"px,"+Math.round(T)+"px)"; x.classList.add("in") } raf=requestAnimationFrame(tick) };
-  window.__venCross=()=>{ if(done) return; done=true; const c=ck(); if(!c||!c.checked) return; end=Date.now()+3000; if(!raf) raf=requestAnimationFrame(tick) };
-  x.onclick=e=>{ e.stopPropagation(); const c=ck(); if(c&&c.checked) c.click(); end=0; x.classList.remove("in") };
+  let done=false, hideT=0; const hide=()=>{ x.classList.remove("in") };
+  window.__venCross=()=>{ if(done) return; const c=ck(); if(!c||!c.checked){ done=true; return } const p=window.__ventTL&&window.__ventTL(); if(!p){ setTimeout(window.__venCross,300); return } done=true; const L=Math.max(8,Math.min(innerWidth-32,p[0]-12)), T=Math.max(60,Math.min(innerHeight-170,p[1]-12)); x.style.transform="translate("+Math.round(L)+"px,"+Math.round(T)+"px)"; requestAnimationFrame(()=>x.classList.add("in")); hideT=setTimeout(hide,5000) };
+  x.onclick=e=>{ e.stopPropagation(); const c=ck(); if(c&&c.checked) c.click(); clearTimeout(hideT); hide() };
   let k=0; const w=setInterval(()=>{ k++; if((document.body.classList.contains("ready")&&!document.getElementById("boot"))||k>80){ clearInterval(w); if(innerWidth>=761||location.hash) setTimeout(()=>window.__venCross(),700) } },250);
 })();</script>
 <script>// ningún campo del sitio es de pago ni de datos personales: se le avisa al navegador para que no ofrezca tarjetas, direcciones ni contraseñas guardadas
