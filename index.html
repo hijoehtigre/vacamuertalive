@@ -502,7 +502,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796515787";
+window.BV="1796516195";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -1904,14 +1904,7 @@ setTimeout(barLayout,0);
 { let h0="flat"; try{ h0=localStorage.getItem("vmH")||"flat" }catch(_){} if(h0!=="sub") h0="flat"; if(h0==="sub") window.__lastH="flat"; setH(h0) } blocks.forEach(b=>{ b.h=b.th; b.mesh.scale.z=b.h }); home();
 // cámara: cada uno vuelve a donde la dejó
 try{ const c=JSON.parse(localStorage.getItem("vmCam")||"null"); if(c&&c.p&&c.p.length===3&&c.p.every(isFinite)){ pos.set(c.p[0],c.p[1],c.p[2]); yaw=c.y; pitch=c.q } }catch(_){}
-window.__argFly=()=>{ try{ const v=VIEWS["Todo el país"], h0=hmode, P3=[new THREE.Vector3(-62,38,-8),0,-0.52], PF=[new THREE.Vector3(-51,340,-64),0,-1.5607]; let stop=false, tm=[];
-  pos.copy(v[0]); yaw=v[1]; pitch=v[2]; look(); flyTo(P3[0].clone(),P3[1],P3[2],2.4); tween.lg=1;
-  const end=()=>{ if(hmode==="sub"&&h0!=="sub") setH(h0) }; const cancel=()=>{ if(stop) return; stop=true; tm.forEach(clearTimeout); end() };
-  ["pointerdown","wheel","keydown"].forEach(ev=>addEventListener(ev,cancel,{once:true,capture:true}));
-  tm.push(setTimeout(()=>{ if(!stop&&hmode!=="sub") setH("sub") },1300));
-  const wait=(f)=>{ const w=()=>{ if(stop) return; if(tween) tm.push(setTimeout(w,80)); else f() }; w() };
-  tm.push(setTimeout(()=>wait(()=>{ flyTo(new THREE.Vector3(-50,34,-14),0.12,-0.5,1.0); tm.push(setTimeout(()=>wait(()=>{ flyTo(PF[0].clone(),PF[1],PF[2],1.7); tween.lg=1; tm.push(setTimeout(()=>{ if(!stop){ stop=true; end() } },1200)) }),150)) }),2100));
- }catch(_){} }; window.__introFly=()=>{ try{ const p0=pos.clone(), y0=yaw, q0=pitch; pos.y=Math.min(6500,pos.y*1.9); pos.x+=(Math.random()-.5)*20; look(); flyTo(p0,y0,q0,1.7) }catch(_){} };
+window.__argFly=()=>{ try{ const v=VIEWS["Todo el país"], PF=new THREE.Vector3(VIEWS["Vaca Muerta"][0].x+6,VIEWS["Vaca Muerta"][0].y*1.9,VIEWS["Vaca Muerta"][0].z); pos.copy(v[0]); yaw=v[1]; pitch=v[2]; look(); flyTo(PF,0,-1.5607,3.2); tween.lg=1 }catch(_){} }; window.__introFly=()=>{ try{ const p0=pos.clone(), y0=yaw, q0=pitch; pos.y=Math.min(6500,pos.y*1.9); pos.x+=(Math.random()-.5)*20; look(); flyTo(p0,y0,q0,1.7) }catch(_){} };
 { let last=""; setInterval(()=>{ const k=[pos.x,pos.y,pos.z,yaw,pitch].map(v=>v.toFixed(2)).join(","); if(k===last) return; last=k; try{ localStorage.setItem("vmCam",JSON.stringify({p:[pos.x,pos.y,pos.z],y:yaw,q:pitch})) }catch(_){} },1500) }
 { let n0=0; const iv=setInterval(()=>{ n0++; try{ if(PR.open||n0>40){ clearInterval(iv); return } if(!HI) return; window.__qvStartMin=mobQ.matches; openProd({tot:true}); window.__qvStartMin=false; if(PR.open) clearInterval(iv) }catch(_){} },500) }
 requestAnimationFrame(frame);
