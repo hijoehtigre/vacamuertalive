@@ -513,7 +513,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796776474";
+window.BV="1796776666";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -2012,7 +2012,7 @@ setTimeout(barLayout,0);
     const m=new THREE.Matrix4(), RM=7*(S.w||100)/100, HM=45*(S.w||100)/100;
     if(D3){ yM.color.set(V[1]); yM.emissive.set(V[1]).multiplyScalar(0.18); yM.opacity=Math.min(0.92,0.15+S.op/100); YI=new THREE.InstancedMesh(yG,yM,Math.max(1,L.length)); YI.count=L.length; YI.frustumCulled=false; YI.renderOrder=6 }
     FI.visible=!D3; fM.depthTest=rM.depthTest=!D3;
-    L.forEach(([b,v],i)=>{ const r=Math.max(0.5,RM*Math.sqrt(v/mx)*(D3?0.55:1)), base=(b.h||0.5)+0.08+i*0.0004, hh=D3?Math.max(0.6,HM*v/mx):0, y=base+hh; if(D3){ m.makeScale(r,hh,r); m.setPosition(b.c[0],base,-b.c[1]); YI.setMatrixAt(i,m) } m.makeScale(r,1,r); m.setPosition(b.c[0],y+(D3?0.02:0),-b.c[1]); FI.setMatrixAt(i,m); RI.setMatrixAt(i,m);
+    L.forEach(([b,v],i)=>{ const r=D3?2.2*(S.w||100)/100:Math.max(0.5,RM*Math.sqrt(v/mx)), base=(b.h||0.5)+0.08+i*0.0004, hh=D3?Math.max(0.6,HM*v/mx):0, y=base+hh; if(D3){ m.makeScale(r,hh,r); m.setPosition(b.c[0],base,-b.c[1]); YI.setMatrixAt(i,m) } m.makeScale(r,1,r); m.setPosition(b.c[0],y+(D3?0.02:0),-b.c[1]); FI.setMatrixAt(i,m); RI.setMatrixAt(i,m);
       if(S.lb){ const el=document.createElement("span"); const fv=V[3](v); el.innerHTML=esc(fv[0])+"<small>"+esc(fv[1])+"</small>"; TB.appendChild(el); SP.push({el,v:new THREE.Vector3(b.c[0],y,-b.c[1]),r}) } });
     G.add(FI); G.add(RI); if(YI) G.add(YI);
     const top=L[0], per=S.v==="nw"?(" en los últimos "+(S.m||12)+" meses"):"";
