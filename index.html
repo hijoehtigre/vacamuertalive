@@ -514,7 +514,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1796954330";
+window.BV="1796985587";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -898,7 +898,7 @@ function zoomAt(cx,cy,f){ stopAuto(); const g=groundAt(cx,cy)||centerPt(); const
 function setTilt(pi,ya){ const pv=centerPt(), d=pos.distanceTo(pv); flyTo(pv.clone().addScaledVector(fwd(ya,pi),-d),ya,pi,0.9) }
 const ptrs=new Map(); let pinch=null, PX=0, PY=0;
 cv.addEventListener("contextmenu",e=>e.preventDefault());
-function cvDown(e){ try{ cv.setPointerCapture(e.pointerId) }catch(_){} ptrs.set(e.pointerId,[e.clientX,e.clientY]); moved=false;
+function cvDown(e){ if(e.pointerType==="touch"&&e.isPrimary&&ptrs.size){ ptrs.clear(); pinch=null; drag=null } try{ cv.setPointerCapture(e.pointerId) }catch(_){} ptrs.set(e.pointerId,[e.clientX,e.clientY]); moved=false;
   if(ptrs.size===2){ const p=[...ptrs.values()]; pinch={d:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]),mx:(p[0][0]+p[1][0])/2,my:(p[0][1]+p[1][1])/2}; drag=null; moved=true; return }
   const rot=e.ctrlKey||e.metaKey||e.shiftKey||e.button===2; drag={rot,x:e.clientX,y:e.clientY,yaw,pitch,g:rot?null:groundAt(e.clientX,e.clientY),pv:rot?centerPt():null}; if(rot) drag.d=pos.distanceTo(drag.pv) }
 cv.addEventListener("pointerdown",cvDown);
@@ -909,6 +909,11 @@ cv.addEventListener("pointermove",e=>{ PX=e.clientX; PY=e.clientY; if(!ptrs.has(
   else if(drag.g){ const g=groundAt(e.clientX,e.clientY); if(g){ pos.x+=drag.g.x-g.x; pos.z+=drag.g.z-g.z } } });
 function endPtr(e){ if(!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); const wasP=!!pinch; if(ptrs.size<2) pinch=null; if(wasP&&ptrs.size===1){ const [x,y]=[...ptrs.values()][0]; drag={rot:false,x,y,yaw,pitch,g:groundAt(x,y),pv:null}; moved=true; return } cv.classList.remove("drag"); if(!moved&&drag&&drag.lab&&e.type==="pointerup"){ const L=drag.lab; drag=null; L.click(); return } if(!moved&&drag&&!drag.rot&&e.type==="pointerup"&&!window.__escEat){ if(!(window.escTap&&window.escTap(e))&&!(window.pmTap&&window.pmTap(e))) clickAt(e) } window.__escEat=false; drag=null }
 cv.addEventListener("pointerup",endPtr); cv.addEventListener("pointercancel",endPtr); cv.addEventListener("lostpointercapture",e=>{ if(ptrs.has(e.pointerId)) endPtr({pointerId:e.pointerId,type:"pointercancel"}) });
+// Dedos fantasma: si el navegador no avisa que un dedo se levantó, queda anotado y un solo dedo pasa a comportarse como pellizco. Sin dedos en pantalla no puede quedar ninguno anotado.
+window.__ptrN=()=>ptrs.size;
+["touchend","touchcancel"].forEach(t=>document.addEventListener(t,e=>{ if(e.touches.length) return; setTimeout(()=>{ if(ptrs.size){ ptrs.clear(); pinch=null; drag=null; cv.classList.remove("drag") } },0) },{passive:true,capture:true}));
+document.addEventListener("touchstart",e=>{ if(e.touches.length===1&&ptrs.size>1){ const k=[...ptrs.keys()].pop(), v=ptrs.get(k); ptrs.clear(); ptrs.set(k,v); pinch=null; drag={rot:false,x:v[0],y:v[1],yaw,pitch,g:groundAt(v[0],v[1]),pv:null} } },{passive:true,capture:true});
+window.addEventListener("blur",()=>{ ptrs.clear(); pinch=null; drag=null }); document.addEventListener("visibilitychange",()=>{ if(document.hidden){ ptrs.clear(); pinch=null; drag=null } });
 // Gestos táctiles: el pellizco y el arrastre siguen aunque un dedo caiga sobre una etiqueta; nunca se hace zoom a la página entera
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{ if(e.touches.length>1) e.preventDefault() },{passive:false});
