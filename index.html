@@ -514,7 +514,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1797030634";
+window.BV="1797030988";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const pD=tk(fetch('data.json?v='+(window.BV||'')).then(r=>r.json())), pW=tk(fetch('wells.json?v='+(window.BV||'')).then(r=>r.json())); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.textContent='No se pudieron cargar los datos del mapa.'; el.style.display='block'; return; }
@@ -741,6 +741,7 @@ const labs=[]; function lab(txt,cls,x,y,z,maxd,ref,pr){ const el=document.create
 D.C.forEach(c=>{ const q=P(c[1],c[2]); lab(c[0],"city",q[0],1,q[1],[6000,1500,420][c[3]],null,3-c[3]) });
 { const q=P(-37.738,-68.94); lab("Volcán Auca Mahuida","city",q[0],1,q[1],1500,null,1); window.__aucaLab=labs[labs.length-1] }
 { const q=P(-52.5,-59.6); lab("Islas Malvinas","city malv",q[0],1,q[1],9000,null,3); const L=labs[labs.length-1]; L.el.innerHTML="<span>Islas Malvinas</span>"; L.w=95 }
+{ const q=P(-54.95,-36.85); lab("Islas Georgias del Sur","city malv",q[0],1,q[1],9000,null,3); const L=labs[labs.length-1]; L.el.innerHTML="<span>Islas Georgias del Sur</span>"; L.w=130 }
 // GNL y exportación (proyectos: semitransparentes)
 const gnl=new THREE.Group(); scene.add(gnl); const gnlLabs=[];
 function hullGeo(L,W,H){ const sh=new THREE.Shape(); sh.moveTo(-L/2,-W/2); sh.lineTo(L/2-W*1.1,-W/2); sh.quadraticCurveTo(L/2-W*0.2,-W*0.36,L/2,0); sh.quadraticCurveTo(L/2-W*0.2,W*0.36,L/2-W*1.1,W/2); sh.lineTo(-L/2+W*0.18,W/2); sh.quadraticCurveTo(-L/2,W/2,-L/2,W*0.3); sh.lineTo(-L/2,-W*0.3); sh.quadraticCurveTo(-L/2,-W/2,-L/2+W*0.18,-W/2); const g=new THREE.ExtrudeGeometry(sh,{depth:H,bevelEnabled:false,curveSegments:10}); g.rotateX(-Math.PI/2); g.translate(0,-H/2,0); return g }
