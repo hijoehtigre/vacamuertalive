@@ -514,7 +514,7 @@ window.saveCSV=async(name,data)=>{ if(innerWidth<761) return; const blob=new Blo
 <div class="ui" id="err">No se pudo iniciar la vista 3D en este navegador. Probá en una computadora con aceleración gráfica activada.</div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="preload" href="data.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="wells.json" as="fetch" crossorigin="anonymous"><link rel="preload" href="hist.json" as="fetch" crossorigin="anonymous"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-window.BV="1797252371";
+window.BV="1797253012";
 window.LANG="es"; try{ if(localStorage.getItem("vmLang")==="en") window.LANG="en" }catch(e){}
 (async function main(){
 let D,WD,HI=null; try{ const BP=window.__bootP||(()=>{}); const tk=pr=>pr.then(r=>{ BP(); return r }); const gJ=async(u)=>{ let e0; for(let k=0;k<4;k++){ try{ const r=await fetch(k?u+'&r='+Date.now():u,k?{cache:'no-store'}:{}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json() }catch(e){ e0=e; await new Promise(z=>setTimeout(z,800*(k+1))) } } throw e0 }; const pD=tk(gJ('data.json?v='+(window.BV||''))), pW=tk(gJ('wells.json?v='+(window.BV||''))); window.__pH=tk(fetch('hist.json?v='+(window.BV||'')).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pN=tk(fetch('news.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); window.__pDe=tk(fetch('deals.json?d='+new Date().toISOString().slice(0,13),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)); [D,WD]=await Promise.all([pD,pW]); }catch(e){ const el=document.getElementById('err'); el.innerHTML='No se pudieron cargar los datos del mapa. Puede ser la conexión.<br><button id="errR" style="margin-top:10px;padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:inherit;cursor:pointer">Reintentar</button>'; el.style.display='block'; const bR=document.getElementById('errR'); if(bR) bR.onclick=()=>location.reload(); return; }
@@ -1088,7 +1088,12 @@ function moveKeys(dt){ const f=(keys["w"]||keys["arrowup"]?1:0)-(keys["s"]||keys
   document.body.appendChild(P); let t=null;
   const show=()=>{ clearTimeout(t); const r=b.getBoundingClientRect(); P.hidden=false; P.style.width=Math.round(r.width)+"px"; P.style.left=Math.round(r.left)+"px"; P.style.top=Math.round(r.top-P.offsetHeight-8)+"px" };
   const hide=()=>{ clearTimeout(t); t=setTimeout(()=>{ P.hidden=true },220) };
-  b.addEventListener("mouseenter",show); b.addEventListener("mouseleave",hide); P.addEventListener("mouseenter",()=>clearTimeout(t)); P.addEventListener("mouseleave",hide);
+  const touch=e=>e&&e.pointerType&&e.pointerType!=="mouse"; let lastPT="mouse", wasOpen=false;
+  b.addEventListener("pointerenter",e=>{ if(!touch(e)) show() }); b.addEventListener("pointerleave",e=>{ if(!touch(e)) hide() }); P.addEventListener("pointerenter",e=>{ if(!touch(e)) clearTimeout(t) }); P.addEventListener("pointerleave",e=>{ if(!touch(e)) hide() });
+  b.addEventListener("pointerdown",e=>{ lastPT=e.pointerType||"mouse"; wasOpen=!P.hidden },true);
+  b.addEventListener("click",()=>{ if(lastPT==="mouse") return; clearTimeout(t); if(wasOpen) P.hidden=true; else requestAnimationFrame(show) });
+  document.addEventListener("pointerdown",e=>{ if(P.hidden) return; if(b.contains(e.target)||P.contains(e.target)) return; clearTimeout(t); P.hidden=true },true);
+  addEventListener("resize",()=>{ P.hidden=true });
   P.querySelectorAll("button").forEach(x=>x.onclick=e=>{ e.stopPropagation(); const v=VIEWS[x.dataset.v]; if(v){ const p=v[0].clone(); if(x.dataset.v==="Vaca Muerta"){ if(innerWidth<761) p.set(-57,520,-60); else p.set(-58,380,-64) } flyTo(p,0,-1.5607,1.2) } P.hidden=true }) })();
 
 // Acomodar ventanas: 3 configuraciones que rotan con cada toque
