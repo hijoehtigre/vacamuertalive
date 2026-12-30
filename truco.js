@@ -23,11 +23,11 @@
   /* ---- el rival. No mira las cartas del otro: imagina manos posibles, las pesa según lo que el otro cantó y elige lo que más lo acerca a ganar la partida */
   const NP=[[1,.45],[2,.38],[3,.12],[4,.05]],TW={},W=(a,b)=>{ /* chance de ganar la partida con a puntos contra b */ if(a>=15) return 1; if(b>=15) return 0; const k=a*16+b; if(TW[k]!=null) return TW[k]; let s=0; for(const [n,p] of NP) s+=p*.5*(W(a+n,b)+W(a,b+n)); return TW[k]=s };
   const co=(x,a,b)=>x<a?a:x>b?b:x,poder=h=>{ const f=h.map(fuerza).sort((a,b)=>b-a); return (f[0]*1.15+(f[1]||0)*.85)/28 };
-  /* calibrado jugando miles de partidas contra la versión anterior */ const K0={uE:25,uR:28,uF:30.5,an:3,cE:-.004,cR:.02,cF:.03,sT:.034,uT:.2,uS:.25,wT:.34,pc:.08,ec:26,ew:1.6,bl:.7,ue2:27,me:.13,mr:.045};
-  function rival(rnd=Math.random,yo=1,K1){ const K=Object.assign({},K0,K1); const ella=1-yo, /* unos mienten más que otros */ tem=K.tem||.5+rnd()*1.1, mem={c:4,m:K.bl}; /* mem: cuántas veces cantó truco y cuántas mentía; arranca creyendo que miente 1 de cada 4 */
+  /* calibrado jugando miles de partidas contra la versión anterior */ const K0={uE:25,uR:28,uF:30.5,an:3,cE:-.004,cR:.02,cF:.03,sT:.034,uT:.2,uS:.25,wT:.34,pc:.08,ec:26,ew:1.6,bl:.7,ue2:27,me:.13,mr:.045,p31:.3,p29:.22,p27:.1,mE:.075,e14:1,g0:.85};
+  function rival(rnd=Math.random,yo=1,K1){ const K=Object.assign({},K0,K1); const ella=1-yo, /* unos mienten más que otros */ tem=K.tem||.5+rnd()*1.1, mem={c:4,m:K.bl,ec:4,em:4*K.pc,hn:6,hc:2.1}; /* mem: cuántas veces cantó truco y cuántas mentía; arranca creyendo que miente 1 de cada 4 */
     const D=(S,d,e)=>W(S.P[yo]+d,S.P[ella]+e);
     /* cuánto pega esta mano con lo que el otro hizo */
-    let fz=0; /* cuánto más alto imagina el tanto del otro si reviró, cantó real o la falta */ const pega=(S,full,x)=>{ const b=mem.m/mem.c; let w=1; const t=tanto(full); if(S.tantoDe[ella]==null){ if(S.cE[ella]) w*=K.pc+(1-K.pc)/(1+Math.exp((K.ec+fz-t)/K.ew)); if(S.noE===ella&&t>=27) w*=.25 } if(S.cT[ella]) w*=Math.pow(b+(1-b)*co((poder(full)-.42)/.33,0,1),S.cT[ella]>1?1.500:1)+.02; return w };
+    let fz=0; /* cuánto más alto imagina el tanto del otro si reviró, cantó real o la falta */ const pega=(S,full,x)=>{ const b=mem.m/mem.c, pc=co(mem.em/mem.ec,.04,.4); /* cuánto miente en el tanto, según lo que mostró */ let w=1; const t=tanto(full); if(S.tantoDe[ella]==null){ if(S.cE[ella]) w*=pc+(1-pc)/(1+Math.exp((K.ec+fz-t)/K.ew)); if(S.noE===ella&&t>=27) w*=.25 } /* si vos ya perdías con esta mano, cantar truco te sale gratis: no dice nada */ if(S.cT[ella]&&S.P[yo]<S.META-1) w*=Math.pow(b+(1-b)*co((poder(full)-.42)/.33,0,1),S.cT[ella]>1?1.500:1)+.02; return w };
     /* lo que se sabe del tanto del otro: el número que cantó, o que era menor si dijo "son buenas" */
     const sabe=S=>{ const v=S.tantoDe[ella], m=S.tantoDe[yo], q=v==null&&m!=null&&S.ganaE===yo; return f=>{ if(v!=null) return tanto(f)===v; if(!q) return true; const t=tanto(f); return S.mano===ella?t<m:t<=m } };
     /* cómo fue tirando: si pudo matar y no mató, si mató con más de lo necesario o si entregó una carta que no era la peor, esa mano es menos probable */
@@ -48,22 +48,27 @@
     /* cómo se canta de verdad: de 27 para arriba es un envido cantable; con 23 a 26, a veces; con menos, mentira cada tanto. Perdiendo sobre el final se miente más; ganando cómodo, menos */
     const suerte=S=>S.P[ella]>=12&&S.P[yo]<S.P[ella]?1.7:S.P[yo]-S.P[ella]>5?.6:1, va=t=>t>=31?.88:t>=29?.94:t>=27?.88:t>=25?.42:t>=23?.24:t>=20?.09:.06;
     const elige=L=>{ let q=rnd()*L.reduce((a,b)=>a+b[1],0); for(const [k,w] of L) if((q-=w)<0) return k; return L[0][0] };
-    const abreE=S=>{ const t=tanto(S.full[yo]),p=va(t); if(rnd()>(t<27?p*suerte(S):p)) return null; const F=faltaOk(S)?1:0; return elige(t>=31?[["E",60],["R",30],["F",10*F]]:t>=29?[["E",76],["R",22],["F",3*F]]:t>=27?[["E",90],["R",10]]:[["E",80],["R",18],["F",S.P[ella]>=13?12:0]]) };
+    /* perdido por perdido: si con lo que ya vale la mano el otro llega a 15, subir la apuesta sale gratis */
+    const gratis=(S,v)=>S.P[ella]+v>=S.META&&S.P[yo]+v<S.META;
+    /* irse a la pesca: siendo mano y con buen tanto, a veces se calla para que cante el otro y ahí revirarle. Se decide una vez por mano */
+    const pesca=(S,t)=>{ const k="pesca"+yo; if(S[k]==null) S[k]=t>=27&&rnd()<(t>=31?K.p31:t>=29?K.p29:K.p27)*co(mem.hc/mem.hn/.35,.3,1.8); /* más pesca contra el que canta seguido */ return S[k] };
+    const abreE=(S,calla)=>{ const t=tanto(S.full[yo]),p=va(t); if(calla&&pesca(S,t)) return null; if(K.e14&&S.P[ella]>=S.META-1&&S.P[yo]<S.META-1){ /* al otro le falta una: si el tanto se pierde, se termina. Solo si da la cuenta, y ahí por más */ const M=manos(S,160),g=media(M,o=>vence(S,o)?1:0); return g*D(S,3,0)>D(S,0,0)?elige([["R",70],["E",30]]):null } if(rnd()>(t<27?p*suerte(S):p)) return null; const F=faltaOk(S)?1:0; return elige(t>=31?[["E",60],["R",30],["F",10*F]]:t>=29?[["E",76],["R",22],["F",3*F]]:t>=27?[["E",90],["R",10]]:[["E",80],["R",18],["F",S.P[ella]>=13?12:0]]) };
     /* revirar el tanto: con 29 o más seguido, con 27 y 28 a veces, y una mentira de vez en cuando */
-    const revira=(S,L)=>{ const o=subeE(L),t=tanto(S.full[yo]),F=faltaOk(S)&&o.includes("F")?1:0; if(!o.length||S.P[yo]+valeE(L,tope(S))>=S.META) return null; const u=L[L.length-1],m=.065*suerte(S);
+    const revira=(S,L)=>{ const o=subeE(L),t=tanto(S.full[yo]),F=faltaOk(S)&&o.includes("F")?1:0; if(!o.length||S.P[yo]+valeE(L,tope(S))>=S.META) return null; const u=L[L.length-1],m=K.mE*suerte(S)*tem;
       if(u==="R") return F&&rnd()<(t>=32?.45:t===31?.22:t>=30?.08:m*.3)?"F":null;
       if(L.length>1) return rnd()<(t>=31?.5:t>=29?.16:m*.5)?elige([["R",85],["F",(t>=32?15:0)*F]]):null;
-      return rnd()<(t>=31?.72:t>=29?.46:t>=27?.15:m)?elige([["E",40],["R",t>=31?52:38],["F",(t>=32?10:t<27&&S.P[ella]>=13?10:0)*F]]):null };
+      const pe=S["pesca"+yo]; return rnd()<(pe?(t>=29?.9:.6):t>=31?.72:t>=29?.46:t>=27?.15:m)?elige([["E",40],["R",t>=31?52:38],["F",(t>=32?10:t<27&&S.P[ella]>=13?10:0)*F]]):null };
     const f=(tipo,op,S,x)=>{ f.seg=null;
       if(tipo==="envido"){ const u=x[x.length-1]; fz=u==="F"?3:u==="R"||x.length>1?2:0; const M=manos(S,160); fz=0; const v=valeE(x,tope(S)),no=D(S,0,noE(x)),si=media(M,o=>vence(S,o)?D(S,v,0):D(S,0,v))+(rnd()-.5)*.012; f.seg=media(M,o=>vence(S,o)?1:0); const r=revira(S,x); if(r) return r; return si>no||no<=0?"quiero":"no" }
       if(tipo==="truco"){ if(op.includes("E")){ const e=abreE(S); if(e) return e } const M=mira(S),p=M.p; f.seg=p; const v=VT[x],no=D(S,0,VT[x-1]),si=p*D(S,v,0)+(1-p)*D(S,0,v)+(rnd()-.5)*.012;
-        if(op.includes("sube")){ const u=VT[x+1],su=media(M,o=>{ const ac=co((poder(o.f)-K.uS)/K.wT,.12,.97); return ac*(o.g?D(S,u,0):D(S,0,u))+(1-ac)*D(S,v,0) })-.014; if(p>.96&&S.P[yo]+v<S.META||su>si&&su>no&&rnd()<.85) return "sube" }
+        if(op.includes("sube")&&gratis(S,VT[x-1])&&S.P[yo]+v<S.META&&rnd()<.94) return "sube"; if(op.includes("sube")){ const u=VT[x+1],su=media(M,o=>{ const ac=co((poder(o.f)-K.uS)/K.wT,.12,.97); return ac*(o.g?D(S,u,0):D(S,0,u))+(1-ac)*D(S,v,0) })-.014; if(p>.96&&S.P[yo]+v<S.META||su>si&&su>no&&rnd()<.85) return "sube" }
         /* mentira a la carta: revirar sin tener, cuando el otro puede haber mentido */ if(op.includes("sube")&&p<.4&&S.P[yo]+v<S.META&&S.P[ella]+v<S.META&&rnd()<K.mr*tem*suerte(S)) return "sube"; return si>no||no<=0?"quiero":"no" }
-      if(op.includes("E")){ const e=abreE(S); if(e) return e }
+      if(op.includes("E")){ const e=abreE(S,!S.mesa[ella]); if(e) return e }
+      if(op.includes("T")&&gratis(S,VT[S.nv])&&rnd()<(S.baza?.98:K.g0)) return "T";
       /* usos y costumbres: en la última, al 4 no se le canta truco. Antes sí: puede ser una trampa */ if(op.includes("T")&&!(S.baza===2&&S.mesa[ella]&&S.mesa[ella].n===4)&&S.P[yo]+VT[S.nv]<S.META){ const M=mira(S),p=M.p,v=VT[S.nv],u=VT[S.nv+1],t=S.baza; f.seg=p; if(t&&p>.96) return "T"; const cal=p*D(S,v,0)+(1-p)*D(S,0,v),can=media(M,o=>{ const ac=co((poder(o.f)-K.uT)/K.wT,.12,.97); return ac*(o.g?D(S,u,0):D(S,0,u))+(1-ac)*D(S,v,0) })-(t?.012:K.sT)+(rnd()-.5)*.02; if(can>cal&&rnd()<(t?.92:.6)) return "T"; /* una mentira cada tanto, si el otro no mostró fuerza */ if(p<(t?.34:.38)&&!S.cT[ella]&&rnd()<K.me*tem*(t?1:.35)*suerte(S)) return "T" }
       return carta(S) };
     /* al terminar la mano aprende: solo con las cartas que el otro mostró en la mesa */
-    f.aprende=S=>{ if(S.cT[ella]&&S.T[ella].length>1){ mem.c++; if(poder(S.T[ella])<.5) mem.m++; if(mem.c>14){ mem.c*=.8; mem.m*=.8 } } }; f.mem=mem;
+    f.aprende=S=>{ mem.hn++; if(S.cE[ella]) mem.hc++; if(mem.hn>16){ mem.hn*=.8; mem.hc*=.8 } if(S.cE[ella]&&S.tantoDe[ella]!=null){ mem.ec++; if(S.tantoDe[ella]<25) mem.em++; if(mem.ec>14){ mem.ec*=.8; mem.em*=.8 } } if(S.cT[ella]&&S.T[ella].length>1){ mem.c++; if(poder(S.T[ella])<.5) mem.m++; if(mem.c>14){ mem.c*=.8; mem.m*=.8 } } }; f.mem=mem;
     return f }
   R.Truco={PALOS,MAZO,poder,fuerza,tanto,ganador,mano,rival,subeE,valeE,noE,NT,mezcla} })(typeof window==="undefined"?module.exports:window);
 /* Escondido en la gota del logo: una partida de truco contra un petrolero inventado. Colores e iniciales, sin logos */
